@@ -131,7 +131,7 @@
     <ul class="mt-1 space-y-1">
       <li v-for="item in experience" :key="item" class="flex gap-2"><span aria-hidden="true">◆</span>{{ item }}</li>
     </ul>
-    <h3 class="mt-4 font-bold">歓迎</h3>
+    <h3 class="mt-4 font-bold">歓迎されるスキル</h3>
     <ul class="mt-1 space-y-1">
       <li v-for="item in welcome" :key="item" class="flex gap-2"><span aria-hidden="true">□</span>{{ item }}</li>
     </ul>
@@ -273,6 +273,8 @@ createApp({
       '裁判所の決定に真摯に向き合う方',
       '違憲判断に従う方',
       '法に基づかない弾劾裁判をしない方',
+      '学者など専門家の意見に真摯に向き合う方',
+      '馴れ合いの有識者会議をしない方',
     ];
 
     const faq = [
