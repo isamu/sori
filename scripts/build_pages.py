@@ -121,6 +121,7 @@ def build_kyujin():
 
 
 def build_sitemap():
+    SITE_DIR.mkdir(exist_ok=True)
     (SITE_DIR / "sitemap.xml").write_text(sitemap_xml(), encoding="utf-8")
     print("wrote", SITE_DIR / "sitemap.xml")
 

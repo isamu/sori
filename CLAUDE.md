@@ -43,7 +43,7 @@ python3 build_pages.py zaisei         # site/zaisei.html（税と保険料の 10
 python3 build_pages.py tedori         # site/tedori.html（記事「手取りは激減したのか」。zaisei/*.csv を読む）
 python3 build_pages.py kyujin         # site/kyujin.html（求人「国会議員」）
 python3 build_pages.py sitemap        # site/sitemap.xml
-python3 -m unittest discover -s test -p 'test_*.py'   # by_year.py と events.py の検証
+python3 -m unittest discover -s test -p 'test_*.py'   # by_year.py・events.py・site_nav.py と、生成したページのリンクの検証
 python3 build_og.py                   # site/og-grass.png（代替 OGP 画像。og.png は手製なので触らない）
 python3 parse_days.py <raw/html/.../x.html.gz>   # 1 ページ分の解析結果を眺める（デバッグ用）
 python3 zaisei_fetch.py               # 財政データの元資料を raw/zaisei/ へ（xls は soffice で xlsx に変換）
