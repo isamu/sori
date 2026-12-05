@@ -5,12 +5,15 @@
   python3 build_pages.py all      # site/all.html（2011 年以降の全期間を暦年ごとに。dousei/ を直接読む）
   python3 build_pages.py zaisei   # site/zaisei.html（税と保険料の 100 円。zaisei/ の CSV を読む）
   python3 build_pages.py tedori   # site/tedori.html（記事「手取りは激減したのか」。zaisei/ の CSV を読む）
+  python3 build_pages.py kyujin   # site/kyujin.html（求人「国会議員」。データは埋めない）
+  python3 build_pages.py sitemap  # site/sitemap.xml（site_nav.PAGES から）
 """
 import csv, datetime, json, re, sys
 from by_year import days_in_year, event_list, events_in, group_by_year, pm_id_of, segments_in, terms_of, year_span, years_covered
 from config import PARSED_DIR, PMS, ROOT, SITE_DIR, TEMPLATE_DIR
 from events import EVENTS, KINDS
 from parse_days import load_dousei
+from site_nav import site_nav_html, sitemap_xml
 from tedori_payload import tedori_payload
 from zaisei_payload import pay_payload, spending_payload
 
@@ -25,6 +28,7 @@ def render(template_name, payload, out_name):
     page = (TEMPLATE_DIR / template_name).read_text(encoding="utf-8")
     page = page.replace("__STACKED_COLUMNS__\n", (TEMPLATE_DIR / "stacked_columns.js").read_text(encoding="utf-8"))
     page = page.replace("__DATA__", text)
+    page = page.replace("__SITE_NAV__", site_nav_html(out_name))
     SITE_DIR.mkdir(exist_ok=True)
     (SITE_DIR / out_name).write_text(page, encoding="utf-8")
     print("wrote", SITE_DIR / out_name, len(page.encode("utf-8")), "bytes")
@@ -111,5 +115,15 @@ def build_tedori():
     render("vue_tedori_template.html", payload, "tedori.html")
 
 
+
+def build_kyujin():
+    render("kyujin_template.html", {}, "kyujin.html")
+
+
+def build_sitemap():
+    (SITE_DIR / "sitemap.xml").write_text(sitemap_xml(), encoding="utf-8")
+    print("wrote", SITE_DIR / "sitemap.xml")
+
 if __name__ == "__main__":
-    {"index": build_index, "multi": build_multi, "all": build_all, "zaisei": build_zaisei, "tedori": build_tedori}[sys.argv[1]]()
+    {"index": build_index, "multi": build_multi, "all": build_all, "zaisei": build_zaisei, "tedori": build_tedori,
+     "kyujin": build_kyujin, "sitemap": build_sitemap}[sys.argv[1]]()
