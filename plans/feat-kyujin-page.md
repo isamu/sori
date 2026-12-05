@@ -11,7 +11,7 @@
 - 「うまみ」は福利厚生のタイル（活動費・JR・飛行機・秘書・個室・社宅・不逮捕・発言の免責）で見せる。
 - 休日は「年俸制なので勤務日以外は自由」。年金・退職金・応募資格の欄は置かない（ユーザー指示）。
 - 特定の個人・政党は名指ししない。「アート作品」の説明文と求人番号は置かない（ユーザー指示）。
-- 生成スクリプトは通さない単体の HTML（埋めるデータがないため）。Vue と Tailwind は他ページと同じ CDN。
+- データは埋めないが、ページ間リンクを入れるため `templates/kyujin_template.html` から `build_pages.py kyujin` で生成する。Vue と Tailwind は他ページと同じ CDN。
 
 - 検索と SNS: description・canonical・OGP（専用画像 `site/og-kyujin.png`）・Twitter カード・JSON-LD。JSON-LD は `WebPage`（genre 風刺）にし、`JobPosting` は使わない（Google の求人検索に本物の求人として載ってしまうため）。JS が動かない読み手向けに `<noscript>` で要点。`site/sitemap.xml` を追加（robots.txt はドメイン直下にしか置けないので置かない）。
 
@@ -20,5 +20,4 @@
 
 ## 未決
 
-- トップや他ページからリンクするか。
 - 期末手当の額を議院の公式資料で確かめられたら差し替える。
