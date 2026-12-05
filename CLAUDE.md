@@ -20,6 +20,9 @@
 | `site/all.html` | 「総理の毎年」。2011-03-11 以降の全期間を暦年ごとに 1 枚の草で並べ、草の下に在任バー、年ごとに 5 タイル。`build_pages.py all` で生成。`parsed/` を経由せず `dousei/` を直接読む |
 | `site/zaisei.html` | 「税と保険料の 100 円」。払う（勤労者世帯の収入 100 円から引かれる税と社会保険料、年収 10 段階）と使う（政府全体の支出＋利払いを 100 円とした使い道、1995 年度〜）を、最新年は 10×10 のマス、年ごとの変化は 1 年 1 本の積み上げ棒で（切り替えのボタンなし）。`build_pages.py zaisei` で生成。計画は `plans/feat-zaisei-page.md` |
 | `site/tedori.html` | 記事「手取りは激減したのか」。給料明細で引かれる割合（家計調査）、国民負担率と潜在的国民負担率、消費税と会社負担の社会保険料（対国民所得比）、物価を差し引いた手取りと実質賃金、世帯主と配偶者の稼ぎ、世帯主の年齢をそろえた比較、年収 10 段階ごとの実質手取りの変化、食料とエネルギーの物価を並べ、だれが苦しくなったかの考察と、本当の部分と違う部分を書く。文中の数字はすべてデータからテンプレートで組み立てる。`build_pages.py tedori` で生成。計画は `plans/feat-tedori-article.md` |
+| `site/kyujin.html` | 「求人：国会議員」。国会議員の待遇（歳費・期末手当・活動費・JR・秘書・議員宿舎）を求人票の形で見せ、求める人物像で皮肉を書くアート作品。データを埋めない単体の HTML（`build_pages.py` は通さない）。数字の出典はページ下部、計画は `plans/feat-kyujin-page.md` |
+| `site/og-kyujin.png` | `kyujin.html` の OGP 画像（1200×630）。`templates/og_kyujin.html` をヘッドレスの Chrome で撮る（下のパイプライン） |
+| `site/sitemap.xml` | 公開ページの一覧（手で保守。ページを足したら追記） |
 | `scripts/` | 取り込み → 解析 → 生成。`by_year.py` は暦年への振り分け・在任区間・出来事の窓の純粋関数。`events.py` は草の色を変える出来事の一覧（選挙・震度 7 の地震・豪雨、出典 URL つき）|
 | `test/` | `python3 -m unittest discover -s test -p 'test_*.py'` |
 
@@ -43,6 +46,8 @@ python3 build_og.py                   # site/og-grass.png（代替 OGP 画像。
 python3 parse_days.py <raw/html/.../x.html.gz>   # 1 ページ分の解析結果を眺める（デバッグ用）
 python3 zaisei_fetch.py               # 財政データの元資料を raw/zaisei/ へ（xls は soffice で xlsx に変換）
 python3 zaisei_extract.py             # raw/zaisei/ → zaisei/*.csv（pdftotext も使う）
+# kyujin.html の OGP 画像（リポジトリ直下で http.server を立ててから）
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1200,630 --virtual-time-budget=8000 --screenshot=site/og-kyujin.png http://localhost:8765/templates/og_kyujin.html
 ```
 
 ページはブラウザで `site/*.html` を直接開けば動く（CDN に届く必要あり）。
