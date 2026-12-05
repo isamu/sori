@@ -4,7 +4,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from site_nav import PAGES, other_pages, site_nav_html, sitemap_xml
 
-SITE_DIR = Path(__file__).resolve().parents[1] / "site"
+ROOT = Path(__file__).resolve().parents[1]
+SITE_DIR = ROOT / "site"
+TEMPLATE_DIR = ROOT / "templates"
 
 
 class SiteNavTest(unittest.TestCase):
@@ -42,6 +44,23 @@ class SiteNavTest(unittest.TestCase):
         self.assertEqual(xml.count("<url>"), len(PAGES))
         self.assertIn("<loc>https://isamu.github.io/sori/</loc>", xml)
         self.assertIn("<loc>https://isamu.github.io/sori/kyujin.html</loc>", xml)
+
+
+    def test_every_template_has_nav_placeholder(self):
+        build = (ROOT / "scripts" / "build_pages.py").read_text(encoding="utf-8")
+        templates = re.findall(r'render\("([^"]+)"', build)
+        self.assertEqual(len(templates), len(PAGES))
+        for name in templates:
+            self.assertIn("__SITE_NAV__", (TEMPLATE_DIR / name).read_text(encoding="utf-8"), name)
+
+    def test_built_pages_have_nav_and_no_placeholder(self):
+        for p in PAGES:
+            html = (SITE_DIR / p["file"]).read_text(encoding="utf-8")
+            self.assertNotIn("__SITE_NAV__", html, p["file"])
+            self.assertIn(site_nav_html(p["file"]), html, p["file"])
+
+    def test_built_sitemap_is_current(self):
+        self.assertEqual((SITE_DIR / "sitemap.xml").read_text(encoding="utf-8"), sitemap_xml())
 
 
 if __name__ == "__main__":
