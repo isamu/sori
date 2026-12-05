@@ -8,21 +8,21 @@
 <link rel="canonical" href="https://isamu.github.io/sori/kyujin.html">
 <meta name="theme-color" content="#b45309">
 <meta property="og:type" content="article">
-<meta property="og:title" content="求人：国会議員（未経験歓迎・学歴不問）">
-<meta property="og:description" content="年収約2,191万円＋活動費月100万円。JR乗り放題、秘書3人（家族OK）、社宅 赤坂3LDK月12.5万円、定年なし。必須：日本国憲法を遵守される方。">
+<meta property="og:title" content="【急募】年収約2,191万円・未経験OK・学歴不問・定年なし">
+<meta property="og:description" content="年収約2,191万円＋活動費月100万円。JR乗り放題、秘書3人（家族OK）、都心の社宅 月12.5万円、成果で減給なし。必須条件は「日本国憲法を遵守される方」。">
 <meta property="og:url" content="https://isamu.github.io/sori/kyujin.html">
 <meta property="og:image" content="https://isamu.github.io/sori/og-kyujin.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="求人票の形の画像。国会議員、年収約2,191万円＋活動費月100万円、JR乗り放題・秘書3人・社宅 赤坂3LDK月12.5万円、必須：日本国憲法を遵守される方">
+<meta property="og:image:alt" content="求人票の形の画像。年収約2,191万円＋活動費月100万円、JR乗り放題・秘書3人（家族OK）・社宅 赤坂3LDK 月12.5万円、必須：日本国憲法を遵守される方">
 <meta property="og:locale" content="ja_JP">
 <meta property="article:modified_time" content="2026-12-06">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="求人：国会議員（未経験歓迎・学歴不問）">
-<meta name="twitter:description" content="年収約2,191万円＋活動費月100万円。JR乗り放題、秘書3人（家族OK）、社宅 赤坂3LDK月12.5万円、定年なし。必須：日本国憲法を遵守される方。">
+<meta name="twitter:title" content="【急募】年収約2,191万円・未経験OK・学歴不問・定年なし">
+<meta name="twitter:description" content="年収約2,191万円＋活動費月100万円。JR乗り放題、秘書3人（家族OK）、都心の社宅 月12.5万円、成果で減給なし。必須条件は「日本国憲法を遵守される方」。">
 <meta name="twitter:image" content="https://isamu.github.io/sori/og-kyujin.png">
-<meta name="twitter:image:alt" content="求人票の形の画像。国会議員、年収約2,191万円＋活動費月100万円、JR乗り放題・秘書3人・社宅 赤坂3LDK月12.5万円、必須：日本国憲法を遵守される方">
+<meta name="twitter:image:alt" content="求人票の形の画像。年収約2,191万円＋活動費月100万円、JR乗り放題・秘書3人（家族OK）・社宅 赤坂3LDK 月12.5万円、必須：日本国憲法を遵守される方">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "求人：国会議員（未経験歓迎・学歴不問）", "url": "https://isamu.github.io/sori/kyujin.html", "inLanguage": "ja", "description": "国会議員の待遇を求人票にしてみました。年収約2,191万円（歳費と期末手当）、活動費月100万円（非課税）、JR乗り放題、秘書3人（家族OK）、社宅（赤坂の議員宿舎3LDK）月12.5万円、定年なし。必須条件は日本国憲法を遵守される方。", "genre": "風刺", "image": "https://isamu.github.io/sori/og-kyujin.png", "dateModified": "2026-12-06", "about": [{"@type": "Thing", "name": "国会議員の歳費"}, {"@type": "Thing", "name": "国会議員の待遇"}], "license": "https://opensource.org/licenses/MIT"}</script>
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <style type="text/tailwindcss">
@@ -109,6 +109,16 @@
       </tbody>
     </table>
     <p class="mt-2 text-xs text-muted dark:text-mutedd">勤務日＝国会が開いている期間の平日（土日・祝日を除く）。{{ lastYear }} 年は 12 月 12 日までの予定をふくむ。</p>
+  </section>
+
+  <section class="mt-5 rounded-lg border border-rule bg-paper p-5 dark:border-ruled dark:bg-paneld">
+    <h2 class="text-lg font-bold">職場の雰囲気</h2>
+    <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+      <li v-for="mood in moods" :key="mood[0]" class="rounded-md bg-panel p-3 dark:bg-paperd">
+        <p class="font-bold">★ {{ mood[0] }}</p>
+        <p class="mt-0.5 text-sm text-muted dark:text-mutedd">{{ mood[1] }}</p>
+      </li>
+    </ul>
   </section>
 
   <section class="mt-5 rounded-lg border-2 border-hot bg-paper p-5 dark:border-hotd dark:bg-paneld">
@@ -211,6 +221,17 @@ createApp({
       ] },
     ];
 
+    const moods = [
+      ['アットホームな職場です', '親から子へ、代々この仕事を続けているご家族も多数。'],
+      ['先輩が手厚くサポート', '派閥・グループで、先輩がしっかりご指導します。'],
+      ['年功序列でポストも安心', '当選回数に応じて、委員長・大臣の声がかかります。'],
+      ['活気のある職場', '会議中はヤジが飛び交い、毎日にぎやかです。'],
+      ['会食・飲み会多め', '料亭での打ち合わせもあります。'],
+      ['ノルマあり', 'パーティー券の販売など、資金集めにもご協力ください。経費を差し引いた残りは、政治団体のお金として税金はかかりません。'],
+      ['休日も地元で交流', 'お祭り・運動会・冠婚葬祭へのご参加をお願いします。'],
+      ['やる気次第で総理大臣も', '最後は同じ職場の仲間による投票で決まります。'],
+    ];
+
     const required = [
       '法令をきちんと守れる方',
       '日本国憲法を遵守される方',
@@ -267,7 +288,7 @@ createApp({
 
     return {
       asOf: '2026年12月6日',
-      salaryYear, salaryWithKatsudouYear, sessionRecord, lastYear, man, tags, perks, blocks, required, experience, welcome, faq, sources,
+      salaryYear, salaryWithKatsudouYear, sessionRecord, lastYear, man, tags, perks, blocks, moods, required, experience, welcome, faq, sources,
     };
   },
 }).mount('#app');
