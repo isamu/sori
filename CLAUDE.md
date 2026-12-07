@@ -126,7 +126,7 @@ mulmoclaude の画面に出すときは `~/mulmoclaude/artifacts/html/2026/10/` 
 ## 公開（GitHub Pages）
 
 `site/` を GitHub Pages で公開している: https://isamu.github.io/sori/ 。
-`.github/workflows/pages.yml` が main への push（`site/**` の変更）で `site/` をそのまま配信する。Pages の配信元は「GitHub Actions」に設定済み。
+`.github/workflows/pages.yml` が main への push のたびに `site/` をそのまま配信する（変更ファイルの絞り込みは、GitHub が先頭 300 件しか見ないうえ小さな変更でも走らないことがあったので外した）。Pages の配信元は「GitHub Actions」に設定済み。
 ページを更新したら `build_pages.py` で生成 → コミット → push で自動反映。
 
 ## git
