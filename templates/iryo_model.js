@@ -5,23 +5,29 @@ const CHILD_COPAY = 0.25;
 const ALL_THREE = 0.3;
 const AGE70_NOW = 0.2;
 
-const DEFAULTS = { workPct: 0, companyPct: 0, richLine: 2000, richRate: 0, finTax: 0, finIns: 0, koki: 'now', age70all3: false, noKogaku: false, noChild: false, tenWari: false };
+const DEFAULTS = { y2040: false, workPct: 0, companyPct: 0, richLine: 2000, richRate: 0, finTax: 0, finIns: 0, koki: 'now', age70all3: false, noKogaku: false, noChild: false, tenWari: false };
 const COPAY_KEYS = ['koki', 'age70all3', 'noKogaku', 'noChild'];
 
 // set: 押したときの値。同じつまみを使うボタンどうしは 1 つしか選べない。clears のつまみは押したときに元に戻す
+// group: 画面でまとめて並べる組（PRESET_GROUPS の key）
+const PRESET_GROUPS = [
+  { key: 'pay', label: '保険料や税金を変える' },
+  { key: 'copay', label: '病院の窓口で払う額を変える' },
+  { key: 'extreme', label: '思い切った案' },
+];
 const PRESETS = [
-  { key: 'work2', label: '現役世代の保険料を 2 倍に！！', set: { workPct: 100, companyPct: 100 } },
-  { key: 'workHalf', label: '現役世代の保険料を半分に', set: { workPct: -50, companyPct: -50 } },
-  { key: 'company2', label: '会社の負担だけ 2 倍に', set: { companyPct: 100 } },
-  { key: 'rich', label: '年収 2000 万円超に +10%', set: { richLine: 2000, richRate: 10 } },
-  { key: 'rich1000', label: '年収 1000 万円超に +10%', set: { richLine: 1000, richRate: 10 } },
-  { key: 'finIns', label: '株の利益に保険料 5%', set: { finIns: 5 } },
-  { key: 'finTax', label: '株の利益の税を +10%', set: { finTax: 10 } },
-  { key: 'line', label: '75 歳以上の 3 割の線を下げる', set: { koki: 'lower' }, clears: ['tenWari'] },
-  { key: 'all3', label: '70 歳以上はみんな 3 割', set: { koki: 'all3', age70all3: true }, clears: ['tenWari'] },
-  { key: 'kogaku', label: '高額療養費をなくす', set: { noKogaku: true }, clears: ['tenWari'] },
-  { key: 'child', label: '子どもの医療費助成をやめる', set: { noChild: true }, clears: ['tenWari'] },
-  { key: 'ten', label: '医療費 10 割負担！！', set: { tenWari: true }, clears: COPAY_KEYS },
+  { key: 'workHalf', group: 'pay', label: '現役世代の保険料を半分に', set: { workPct: -50, companyPct: -50 } },
+  { key: 'company2', group: 'pay', label: '会社の負担だけ 2 倍に', set: { companyPct: 100 } },
+  { key: 'rich', group: 'pay', label: '年収 2000 万円超に +10%', set: { richLine: 2000, richRate: 10 } },
+  { key: 'rich1000', group: 'pay', label: '年収 1000 万円超に +10%', set: { richLine: 1000, richRate: 10 } },
+  { key: 'finIns', group: 'pay', label: '株の利益に保険料 5%', set: { finIns: 5 } },
+  { key: 'finTax', group: 'pay', label: '株の利益の税を +10%', set: { finTax: 10 } },
+  { key: 'line', group: 'copay', label: '75 歳以上の 3 割の線を下げる', set: { koki: 'lower' }, clears: ['tenWari'] },
+  { key: 'all3', group: 'copay', label: '70 歳以上はみんな 3 割', set: { koki: 'all3', age70all3: true }, clears: ['tenWari'] },
+  { key: 'kogaku', group: 'copay', label: '高額療養費をなくす', set: { noKogaku: true }, clears: ['tenWari'] },
+  { key: 'child', group: 'copay', label: '子どもの医療費助成をやめる', set: { noChild: true }, clears: ['tenWari'] },
+  { key: 'work2', group: 'extreme', label: '現役世代の保険料を 2 倍に！！', set: { workPct: 100, companyPct: 100 } },
+  { key: 'ten', group: 'extreme', label: '医療費 10 割負担！！', set: { tenWari: true }, clears: COPAY_KEYS },
 ];
 
 const fmtInt = n => Math.round(n).toLocaleString('ja-JP');
@@ -43,6 +49,27 @@ const perPerson = (cho, peopleMan) => fmtMan(Math.abs(cho) * YEN_PER_CHO / (peop
 
 const baseOf = data => Object.fromEntries(data.sources.map(p => [p.key, p.cho]));
 const totalOf = data => sum(data.uses);
+const peopleOf = (data, when) => Object.entries(data.future.people_man).filter(([k]) => k !== 'age85').reduce((t, [, p]) => t + p[when], 0);
+
+// 2040 年: 年齢ごとの 1 人あたり医療費は今のまま、人の数だけ変える。保険料と働く人は 15〜64 歳の人数に、窓口負担と高額療養費は医療費の総額に合わせる。税金は今のまま
+function scenarioOf(data, s) {
+  if (!s.y2040) return data;
+  const f = data.future;
+  const grow = key => f.people_man[key].future / f.people_man[key].now;
+  const costGrow = sum(f.uses) / totalOf(data);
+  const m = data.medical;
+  const paid = data.sources.filter(p => p.key !== 'debt').map(p => ({ ...p,
+    cho: p.key.startsWith('premium') ? p.cho * grow('age15') : p.key === 'patient' ? p.cho * costGrow : p.cho }));
+  return { ...data, year: f.year, uses: f.uses,
+    sources: [...paid, { key: 'debt', label: '借金（次の世代へ）', cho: sum(f.uses) - sum(paid) }],
+    medical: { ...m,
+      age75_cho: m.age75_cho * grow('age75'), age75_people_man: m.age75_people_man * grow('age75'),
+      age70to74_cho: m.age70to74_cho * grow('age65'), age70to74_people_man: m.age70to74_people_man * grow('age65'),
+      child_cho: m.child_cho * grow('age0'), child_people_man: m.child_people_man * grow('age0'),
+      kogaku_cho: m.kogaku_cho * costGrow, kogaku_cases_man: m.kogaku_cases_man * costGrow },
+    workers_man: data.workers_man * grow('age15'),
+    population_man: peopleOf(data, 'future') };
+}
 
 const kokiRates = shares => ({
   all1: 0.1,
@@ -106,11 +133,12 @@ function moneyEffects(data, s) {
 }
 
 function effectsOf(data, s) {
-  return moneyEffects(data, s).concat(copayEffects(data, s).map(e => ({ ...e, source: 'patient' })));
+  const d = scenarioOf(data, s);
+  return moneyEffects(d, s).concat(copayEffects(d, s).map(e => ({ ...e, source: 'patient' })));
 }
 
 function paidPartsOf(data, s) {
-  const base = baseOf(data);
+  const base = baseOf(scenarioOf(data, s));
   const effects = effectsOf(data, s);
   const added = source => effects.filter(e => e.source === source).reduce((t, e) => t + e.cho, 0);
   return [
@@ -125,7 +153,14 @@ function paidPartsOf(data, s) {
 
 // 医療のお金の収支。マイナスは借金（次の世代へ）、プラスはあまり
 function balanceOf(data, s) {
-  return sum(paidPartsOf(data, s)) - totalOf(data);
+  return sum(paidPartsOf(data, s)) - totalOf(scenarioOf(data, s));
+}
+
+// ボタンを押したら収支がいくら変わるか（押してあるボタンなら、戻したときの変わり方）
+function presetDelta(data, s, p) {
+  const next = { ...s };
+  togglePresetIn(next, p);
+  return balanceOf(data, next) - balanceOf(data, s);
 }
 
 // 同じつまみを使うボタンの組。ボタンはその組のつまみ全部が自分の値のときだけ選ばれている
@@ -151,5 +186,5 @@ function togglePresetIn(s, p, presets = PRESETS) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { DEFAULTS, PRESETS, effectsOf, paidPartsOf, balanceOf, isPresetActive, togglePresetIn, presetKeys, kokiRates, fmtSigned, fmtCho };
+  module.exports = { DEFAULTS, PRESETS, PRESET_GROUPS, scenarioOf, presetDelta, effectsOf, paidPartsOf, balanceOf, isPresetActive, togglePresetIn, presetKeys, kokiRates, fmtSigned, fmtCho };
 }

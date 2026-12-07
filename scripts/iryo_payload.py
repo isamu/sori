@@ -91,12 +91,32 @@ def medical_payload(v):
     }
 
 
+FUTURE_YEAR = 2040
+THOUSAND_PER_MAN = 10
+
+
+def population_man(v, year, key):
+    """比の計算に使うので丸めない（千人単位の 1 桁まで残す）。表示はページで丸める。"""
+    return round(v[f"pop{year}_{key}"] / THOUSAND_PER_MAN, 1)
+
+
+def future_payload(v, uses_now):
+    """年齢ごとの 1 人あたり医療費は今のまま、人の数だけ 2040 年にした医療費。"""
+    groups = [g["key"] for g in uses_now]
+    people = {k: {"now": population_man(v, MEDICAL_YEAR, k), "future": population_man(v, FUTURE_YEAR, k)} for k in groups + ["age85"]}
+    uses_future = [{**g, "cho": round(g["cho"] * v[f"pop{FUTURE_YEAR}_{g['key']}"] / v[f"pop{MEDICAL_YEAR}_{g['key']}"], DECIMALS)}
+                   for g in uses_now]
+    return {"year": FUTURE_YEAR, "uses": uses_future, "people_man": people}
+
+
 def iryo_payload(burden_rows, input_rows):
     v = inputs_by_key(input_rows)
     share = borrowed_share(next(r for r in burden_rows if int(r["fiscal_year"]) == MEDICAL_YEAR))
+    uses_now = uses(v)
     return {
         "year": MEDICAL_YEAR,
-        "uses": uses(v),
+        "uses": uses_now,
+        "future": future_payload(v, uses_now),
         "sources": sources(v, share),
         "borrowed_share": share,
         "medical": medical_payload(v),

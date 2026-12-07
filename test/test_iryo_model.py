@@ -4,11 +4,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from iryo_payload import iryo_payload
+from iryo_payload import inputs_by_key, iryo_payload
 
 MODEL = ROOT / "templates" / "iryo_model.js"
 NODE = shutil.which("node")
 TOLERANCE_CHO = 0.05
+SMALL_TOLERANCE_CHO = 0.005
 RANDOM_RUNS = 500
 RANDOM_SEED = 20261207
 
@@ -24,6 +25,9 @@ const out = runs.map(run => {
     state: s,
     active: m.PRESETS.filter(p => m.isPresetActive(s, p)).map(p => p.key),
     balance: m.balanceOf(data, s),
+    deltas: Object.fromEntries(m.PRESETS.map(p => [p.key, m.presetDelta(data, s, p)])),
+    total: m.scenarioOf(data, s).uses.reduce((t, u) => t + u.cho, 0),
+    sources_total: m.scenarioOf(data, s).sources.reduce((t, u) => t + u.cho, 0),
     effects_sum: m.effectsOf(data, s).reduce((t, e) => t + e.cho, 0),
     effects: m.effectsOf(data, s).map(e => e.key),
   };
@@ -40,6 +44,23 @@ def rows(name):
 DATA = iryo_payload(rows("burden_ratio.csv"), rows("simulation_inputs.csv"))
 BASE = {p["key"]: p["cho"] for p in DATA["sources"]}
 TOTAL = sum(p["cho"] for p in DATA["uses"])
+
+
+V = inputs_by_key(rows("simulation_inputs.csv"))
+OKU_PER_CHO = 10_000
+
+
+def future_by_hand():
+    """CSV の人口と医療費から、モデルを通さずに 2040 年の医療費と収支を出す。"""
+    grow = {k: V[f"pop2040_{k}"] / V[f"pop2023_{k}"] for k in ("age0", "age15", "age65", "age75")}
+    cost_now = {"age0": V["medical_0to14"], "age15": V["medical_15to44"] + V["medical_45to64"],
+                "age65": V["medical_65plus"] - V["medical_75plus"], "age75": V["medical_75plus"]}
+    total = sum(cost_now[k] * grow[k] for k in grow) / OKU_PER_CHO
+    cost_grow = total / (V["medical_total"] / OKU_PER_CHO)
+    premiums = (V["fund_premium_insured"] + V["fund_premium_employer"]) / OKU_PER_CHO * grow["age15"]
+    patient = V["fund_other"] / OKU_PER_CHO * cost_grow
+    return {"grow": grow, "total": total, "cost_grow": cost_grow, "premiums": premiums, "patient": patient,
+            "balance": premiums + BASE["tax"] + patient - total}
 
 
 def run_model(runs):
@@ -89,6 +110,45 @@ class BalanceTest(unittest.TestCase):
 
     def test_all_one_lowers_balance(self):
         self.assertLess(one(state={"koki": "all1"})["balance"], -BASE["debt"])
+
+
+@unittest.skipUnless(NODE, "node がない")
+class FutureTest(unittest.TestCase):
+    def test_future_sources_still_cover_uses(self):
+        r = one(state={"y2040": True})
+        self.assertAlmostEqual(r["sources_total"], r["total"], delta=TOLERANCE_CHO)
+
+    def test_future_balance_from_csv(self):
+        expected = future_by_hand()
+        r = one(state={"y2040": True})
+        self.assertAlmostEqual(r["total"], expected["total"], delta=TOLERANCE_CHO)
+        self.assertAlmostEqual(r["balance"], expected["balance"], delta=TOLERANCE_CHO)
+        self.assertLess(r["balance"], one()["balance"])
+
+    def test_future_button_effects_from_csv(self):
+        expected = future_by_hand()
+        deltas = one(state={"y2040": True})["deltas"]
+        self.assertAlmostEqual(deltas["work2"], expected["premiums"], delta=TOLERANCE_CHO)
+        self.assertAlmostEqual(deltas["kogaku"], V["kogaku_total"] * expected["cost_grow"], delta=SMALL_TOLERANCE_CHO)
+        self.assertAlmostEqual(deltas["child"], V["medical_0to14"] / OKU_PER_CHO * 0.25 * expected["grow"]["age0"], delta=SMALL_TOLERANCE_CHO)
+        self.assertAlmostEqual(deltas["ten"], expected["total"] - expected["patient"], delta=TOLERANCE_CHO)
+
+    def test_future_keeps_presets_working(self):
+        self.assertEqual(one(press=["kogaku"], state={"y2040": True})["active"], ["kogaku"])
+
+
+@unittest.skipUnless(NODE, "node がない")
+class DeltaTest(unittest.TestCase):
+    def test_delta_is_balance_after_press_minus_now(self):
+        runs = [{"press": [], "state": st} for st in ({}, {"y2040": True}, {"workPct": 100, "companyPct": 100})]
+        for run, r in zip(runs, run_model(runs)):
+            for key, d in r["deltas"].items():
+                after = one(press=[key], state=run["state"])["balance"]
+                self.assertAlmostEqual(d, after - r["balance"], places=9, msg=(run["state"], key))
+
+    def test_active_preset_delta_undoes_it(self):
+        r = one(press=["kogaku"])
+        self.assertAlmostEqual(r["deltas"]["kogaku"], -DATA["medical"]["kogaku_cho"], delta=TOLERANCE_CHO)
 
 
 @unittest.skipUnless(NODE, "node がない")
