@@ -6,6 +6,7 @@
   python3 build_pages.py zaisei   # site/zaisei.html（税と保険料の 100 円。zaisei/ の CSV を読む）
   python3 build_pages.py tedori   # site/tedori.html（記事「手取りは激減したのか」。zaisei/ の CSV を読む）
   python3 build_pages.py kyujin   # site/kyujin.html（求人「国会議員」。データは埋めない）
+  python3 build_pages.py iryo     # site/iryo.html（医療費シミュレーター。zaisei/ の CSV を読む）
   python3 build_pages.py sitemap  # site/sitemap.xml（site_nav.PAGES から）
 """
 import csv, datetime, json, re, sys
@@ -15,6 +16,7 @@ from events import EVENTS, KINDS
 from parse_days import load_dousei
 from site_nav import site_nav_html, sitemap_xml
 from tedori_payload import tedori_payload
+from iryo_payload import iryo_payload
 from zaisei_payload import pay_payload, spending_payload
 
 
@@ -120,6 +122,12 @@ def build_kyujin():
     render("kyujin_template.html", {}, "kyujin.html")
 
 
+def build_iryo():
+    payload = iryo_payload(zaisei_rows("burden_ratio.csv"), zaisei_rows("simulation_inputs.csv"))
+    payload["generated"] = datetime.date.today().isoformat()
+    render("vue_iryo_template.html", payload, "iryo.html")
+
+
 def build_sitemap():
     SITE_DIR.mkdir(exist_ok=True)
     (SITE_DIR / "sitemap.xml").write_text(sitemap_xml(), encoding="utf-8")
@@ -127,4 +135,4 @@ def build_sitemap():
 
 if __name__ == "__main__":
     {"index": build_index, "multi": build_multi, "all": build_all, "zaisei": build_zaisei, "tedori": build_tedori,
-     "kyujin": build_kyujin, "sitemap": build_sitemap}[sys.argv[1]]()
+     "kyujin": build_kyujin, "iryo": build_iryo, "sitemap": build_sitemap}[sys.argv[1]]()

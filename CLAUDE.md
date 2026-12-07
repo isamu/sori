@@ -21,6 +21,7 @@
 | `site/zaisei.html` | 「税と保険料の 100 円」。払う（勤労者世帯の収入 100 円から引かれる税と社会保険料、年収 10 段階）と使う（政府全体の支出＋利払いを 100 円とした使い道、1995 年度〜）を、最新年は 10×10 のマス、年ごとの変化は 1 年 1 本の積み上げ棒で（切り替えのボタンなし）。`build_pages.py zaisei` で生成。計画は `plans/feat-zaisei-page.md` |
 | `site/tedori.html` | 記事「手取りは激減したのか」。給料明細で引かれる割合（家計調査）、国民負担率と潜在的国民負担率、消費税と会社負担の社会保険料（対国民所得比）、物価を差し引いた手取りと実質賃金、世帯主と配偶者の稼ぎ、世帯主の年齢をそろえた比較、年収 10 段階ごとの実質手取りの変化、食料とエネルギーの物価を並べ、だれが苦しくなったかの考察と、本当の部分と違う部分を書く。文中の数字はすべてデータからテンプレートで組み立てる。`build_pages.py tedori` で生成。計画は `plans/feat-tedori-article.md` |
 | `site/kyujin.html` | 「求人：国会議員」。国会議員の待遇（歳費・期末手当・活動費・JR・秘書・議員宿舎）を求人票の形で見せ、求める人物像で皮肉を書くアート作品。データは埋めないが、ページ間リンクを差し込むため `templates/kyujin_template.html` から `build_pages.py kyujin` で生成。数字の出典はページ下部、計画は `plans/feat-kyujin-page.md` |
+| `site/iryo.html` | 「医療費シミュレーター」。1 年の国民医療費を、出どころ（保険料・税金・借金・窓口負担）と使い道（年齢ごと）の 2 本の帯で見せ、現役世代の保険料・高い給料への税・株の利益への税と保険料・高齢者の窓口負担・高額療養費・子どもの医療費助成・医療費 10 割負担をボタン（組み合わせられる）とつまみで変えると、医療費のための借金がすぐ変わる。手で写した数字は `zaisei/simulation_inputs.csv`（出典つき）。`build_pages.py iryo` で生成。計画は `plans/feat-iryo-simulator.md` |
 | `site/og-kyujin.png` | `kyujin.html` の OGP 画像（1200×630）。`templates/og_kyujin.html` をヘッドレスの Chrome で撮る（下のパイプライン） |
 | `site/sitemap.xml` | 公開ページの一覧。`build_pages.py sitemap` で `scripts/site_nav.py` の `PAGES` から生成 |
 | `scripts/` | 取り込み → 解析 → 生成。`by_year.py` は暦年への振り分け・在任区間・出来事の窓の純粋関数。`events.py` は草の色を変える出来事の一覧（選挙・震度 7 の地震・豪雨、出典 URL つき）。`site_nav.py` は公開ページの一覧（`PAGES`）と、各ページのフッター（とトップの見出し）に `__SITE_NAV__` として差し込むページ間リンク・サイトマップ。ページを足したら `PAGES` に足して全ページを作り直す |
@@ -42,8 +43,9 @@ python3 build_pages.py all            # site/all.html（全期間を暦年ごと
 python3 build_pages.py zaisei         # site/zaisei.html（税と保険料の 100 円。zaisei/*.csv を読む）
 python3 build_pages.py tedori         # site/tedori.html（記事「手取りは激減したのか」。zaisei/*.csv を読む）
 python3 build_pages.py kyujin         # site/kyujin.html（求人「国会議員」）
+python3 build_pages.py iryo           # site/iryo.html（医療費シミュレーター。zaisei/*.csv を読む）
 python3 build_pages.py sitemap        # site/sitemap.xml
-python3 -m unittest discover -s test -p 'test_*.py'   # by_year.py・events.py・site_nav.py と、生成したページのリンクの検証
+python3 -m unittest discover -s test -p 'test_*.py'   # by_year.py・events.py・site_nav.py・iryo_payload.py と、生成したページのリンクの検証
 python3 build_og.py                   # site/og-grass.png（代替 OGP 画像。og.png は手製なので触らない）
 python3 parse_days.py <raw/html/.../x.html.gz>   # 1 ページ分の解析結果を眺める（デバッグ用）
 python3 zaisei_fetch.py               # 財政データの元資料を raw/zaisei/ へ（xls は soffice で xlsx に変換）
@@ -77,6 +79,7 @@ mulmoclaude の画面に出すときは `~/mulmoclaude/artifacts/html/2026/10/` 
 | `social_contributions.csv` | 社会保障負担の雇主（会社）と家計の分。10 億円、年度 | 内閣府 国民経済計算 付表 10 社会保障負担の明細表（2020 年基準）。家計の分には自営業や年金生活の人の保険料も入る |
 | `consumption_tax.csv` | 消費税収: 国（一般会計の決算）と地方消費税。億円、年度 | 財務省「税収の推移」（zeisyu.xls）、総務省「地方税に関する参考計数資料」の税目別収入額。地方消費税は丸 1 年分そろう 1998 年度から |
 | `prices_wages.csv` | 消費者物価指数（総合・食料・エネルギー）と実質賃金指数（毎月勤労統計、現金給与総額、5 人以上）。2020 年＝100、暦年 | 総務省 消費者物価指数（e-Stat、2020 年基準の長期時系列）、厚生労働省 毎月勤労統計（e-Stat） |
+| `simulation_inputs.csv` | 医療費シミュレーターの数字: 年齢別の国民医療費と財源、窓口負担の割合別の人数、高額療養費、年収 1000 万円超の人数と給与、住民税の配当割・株式等譲渡所得割、就業者数・人口・出生数 | 厚生労働省 国民医療費・後期高齢者医療の資料、国税庁 民間給与実態統計、総務省 地方税の税目別収入額ほか（行ごとに出典と年度） |
 
 - 機能別支出の表には利払いが入っていない（予算書の「国債費」は元本の借り換えが大半で、利払いはその一部）。政府の内部どうしの利払いを差し引いていないので OECD の連結値より多め
 - 新旧の基準は 2005〜2009 年度が重なり、分類の仕方の違いで割合がずれる。CSV には両方をそのまま入れてある

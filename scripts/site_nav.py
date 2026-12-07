@@ -9,6 +9,7 @@ PAGES = [
     {"file": "pm-first-year-grass.html", "href": "pm-first-year-grass.html", "title": "歴代総理 1 年目の草（詳細）"},
     {"file": "zaisei.html", "href": "zaisei.html", "title": "税と保険料の 100 円"},
     {"file": "tedori.html", "href": "tedori.html", "title": "手取りは激減したのか"},
+    {"file": "iryo.html", "href": "iryo.html", "title": "医療費シミュレーター"},
     {"file": "kyujin.html", "href": "kyujin.html", "title": "求人：国会議員"},
 ]
 
