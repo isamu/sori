@@ -65,5 +65,21 @@ class ShakaiPayloadTest(unittest.TestCase):
         self.assertGreater(m["total_cho"], m["patient_cho"])
 
 
+    def test_future_uses_scale_each_age_by_its_people(self):
+        p = payload()
+        for now, future in zip(p["uses"], p["future"]["uses"]):
+            people = p["future"]["people_man"][now["key"]]
+            self.assertAlmostEqual(future["cho"], now["cho"] * people["future"] / people["now"], delta=0.01)
+
+    def test_future_people_by_hand(self):
+        from iryo_payload import future_payload
+        v = {"pop2023_age0": 1000, "pop2040_age0": 500, "pop2023_age85": 10, "pop2040_age85": 20}
+        f = future_payload(v, [{"key": "age0", "label": "0〜14 歳", "cho": 2.0}])
+        self.assertEqual(f["uses"][0]["cho"], 1.0)
+        self.assertEqual(f["people_man"]["age0"], {"now": 100.0, "future": 50.0})
+        self.assertEqual(future_payload({"pop2023_age0": 1234, "pop2040_age0": 1, "pop2023_age85": 1, "pop2040_age85": 1},
+                                        [{"key": "age0", "label": "", "cho": 1.0}])["people_man"]["age0"]["now"], 123.4)
+
+
 if __name__ == "__main__":
     unittest.main()
