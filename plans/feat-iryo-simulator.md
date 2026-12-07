@@ -49,6 +49,7 @@ PDF や Excel から手で写した数字。出典と年度は CSV の列に持�
 
 - `scripts/iryo_payload.py`（純粋関数）→ `build_pages.py iryo` → `site/iryo.html`
 - `test/test_iryo_payload.py`: 出どころ・使い道・総額の一致、年齢階級の数え漏れと重複、借金の割合、年収の線の計算、配当割からの逆算
+- `test/test_iryo_model.py`: ページの計算（`templates/iryo_model.js`）を node で動かす。収支の手計算、同じつまみを使うボタンは 1 つしか選べないこと、10 割とほかの窓口負担のボタンが打ち消し合うこと、乱数で押す順番を変えても収支 = −借金 + 効果の合計。node がなければ飛ばす
 - ヘッドレスの Chrome でボタンを押し、組み合わせと結果、横のはみ出し（360px・1024px）を確かめた
 
 ## 範囲外

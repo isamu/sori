@@ -12,7 +12,7 @@
 | `zaisei/` | 財政のデータ（CSV）。政府全体の使い道（機能別支出と利払い）、国民負担率、勤労者世帯の年収別の税と社会保険料。出典と決め事は下の「財政データ」 |
 | `raw/zaisei/` | 財政データの元の Excel / PDF（手元だけ、`.gitignore` 済み）。`zaisei_fetch.py` で取り直せる |
 | `parsed/pms-first-year.json` | 総理ごとに就任日から 365 日分を `dousei/` からまとめたもの |
-| `templates/` | Vue 3 + Tailwind v4（どちらも CDN）の単一 HTML テンプレート。`__DATA__` に JSON を埋める。`stacked_columns.js`（1 年 1 本の積み上げ棒）は `__STACKED_COLUMNS__` の位置に差し込む共通部品。高市単独版は削除済み（タイトルや OGP に個人名を出さず「歴代」で通す方針） |
+| `templates/` | Vue 3 + Tailwind v4（どちらも CDN）の単一 HTML テンプレート。`__DATA__` に JSON を埋める。`stacked_columns.js`（1 年 1 本の積み上げ棒）は `__STACKED_COLUMNS__` の位置に差し込む共通部品。`iryo_model.js`（医療費シミュレーターの計算）は `__IRYO_MODEL__` の位置に差し込み、テストは node で動かす。高市単独版は削除済み（タイトルや OGP に個人名を出さず「歴代」で通す方針） |
 | `site/index.html` | 公開用トップ「総理の１年」。歴代 1 年目の草と各総理の統計行、決め方だけ（比較表・commit log なし、時系列データも埋めない）。SEO/OGP/JSON-LD 入り。`build_pages.py index` で生成 |
 | `site/og.png` | OGP 画像（2000×1414）。ユーザーが用意した草とタイルのスクリーンショット。上書きしない |
 | `site/og-grass.png` | `build_og.py` が作る代替の OGP 画像（1200×630、7 人分の草を 2 列）。使うなら index の og:image を差し替える |
@@ -45,7 +45,7 @@ python3 build_pages.py tedori         # site/tedori.html（記事「手取りは
 python3 build_pages.py kyujin         # site/kyujin.html（求人「国会議員」）
 python3 build_pages.py iryo           # site/iryo.html（医療費シミュレーター。zaisei/*.csv を読む）
 python3 build_pages.py sitemap        # site/sitemap.xml
-python3 -m unittest discover -s test -p 'test_*.py'   # by_year.py・events.py・site_nav.py・iryo_payload.py と、生成したページのリンクの検証
+python3 -m unittest discover -s test -p 'test_*.py'   # by_year.py・events.py・site_nav.py・iryo_payload.py・iryo_model.js（node があれば）と、生成したページのリンクの検証
 python3 build_og.py                   # site/og-grass.png（代替 OGP 画像。og.png は手製なので触らない）
 python3 parse_days.py <raw/html/.../x.html.gz>   # 1 ページ分の解析結果を眺める（デバッグ用）
 python3 zaisei_fetch.py               # 財政データの元資料を raw/zaisei/ へ（xls は soffice で xlsx に変換）

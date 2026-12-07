@@ -29,6 +29,7 @@ def render(template_name, payload, out_name):
     text = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = (TEMPLATE_DIR / template_name).read_text(encoding="utf-8")
     page = page.replace("__STACKED_COLUMNS__\n", (TEMPLATE_DIR / "stacked_columns.js").read_text(encoding="utf-8"))
+    page = page.replace("__IRYO_MODEL__\n", (TEMPLATE_DIR / "iryo_model.js").read_text(encoding="utf-8"))
     page = page.replace("__DATA__", text)
     page = page.replace("__SITE_NAV__", site_nav_html(out_name))
     SITE_DIR.mkdir(exist_ok=True)
