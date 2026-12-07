@@ -38,7 +38,7 @@
 
   <header class="border-b border-rule pb-4 dark:border-ruled">
     <h1 class="text-2xl font-semibold leading-tight">医療費シミュレーター</h1>
-    <p class="mt-2 text-muted dark:text-mutedd">{{ year }} 年度の医療費は 1 年で {{ fmtCho(total) }}兆円。保険料・税金・窓口負担でまかない、税金の足りない分は借金（次の世代への先送り）です。ボタンやつまみを動かすと、その借金がすぐ変わります。</p>
+    <p class="mt-2 text-muted dark:text-mutedd">{{ year }} 年度の医療費は 1 年で {{ fmtCho(total) }}兆円。保険料・税金・窓口負担でまかない、税金の足りない分は借金（次の世代への先送り、国全体の借金の割合から按分した試算）です。ボタンやつまみを動かすと、その借金がすぐ変わります。</p>
   </header>
 
   <div class="sticky top-0 z-10 -mx-4 mt-4 border-b border-rule bg-paper/95 px-4 py-3 backdrop-blur dark:border-ruled dark:bg-paperd/95" aria-live="polite">
@@ -139,7 +139,7 @@
       <label class="flex items-start gap-2 text-sm"><input type="checkbox" class="mt-1.5" v-model="s.noKogaku"><span>高額療養費（1 か月の窓口負担に上限をつける制度、年 約 {{ fmtCho(medical.kogaku_cho) }}兆円）をなくす</span></label>
       <label class="mt-2 flex items-start gap-2 text-sm"><input type="checkbox" class="mt-1.5" v-model="s.noChild"><span>子どもの医療費の助成（市町村がほぼ無料にしている分）をやめて、2〜3 割を払ってもらう（0〜14 歳 {{ fmtInt(medical.child_people_man) }}万人）</span></label>
     </fieldset>
-    <label class="flex items-start gap-2 rounded-md border border-rose-300 p-4 text-sm dark:border-rose-800"><input type="checkbox" class="mt-1.5" v-model="s.tenWari"><span><b>医療費は全部自分で払う（10 割負担）</b>。保険も税金も医療には使わない。</span></label>
+    <label class="flex items-start gap-2 rounded-md border border-rose-300 p-4 text-sm dark:border-rose-800"><input type="checkbox" class="mt-1.5" v-model="s.tenWari"><span><b>医療費は全部自分で払う（10 割負担）</b>。保険料と税金は今のまま集めるので、医療に使っていた分があまります。</span></label>
   </section>
 
   <section class="mt-10" aria-labelledby="line-title">
@@ -147,14 +147,14 @@
     <ul class="mt-2 list-disc space-y-1 pl-5">
       <li>75 歳以上は、収入で 1 割・2 割・3 割に分かれます。3 割は「現役並み」の収入がある人（単身で年収約 383 万円以上、夫婦などで約 520 万円以上）で、全体の約 {{ medical.koki_shares['30'] }}%。2 割は単身で年収約 200 万円以上の約 {{ medical.koki_shares['20'] }}%。残りの約 {{ medical.koki_shares['10'] }}% は 1 割。</li>
       <li>70〜74 歳は 2 割で、現役並みの収入があれば 3 割です。</li>
-      <li>2026 年 12 月、政府・与党が 70 歳以上で 3 割になる収入の線を引き下げる検討に入ったと報じられました。問われているのは「高齢者か若い世代か」ではなく、「どのくらいの収入があれば払えると言えるか」です。</li>
+      <li>2026 年 12 月 7 日、政府・与党が 70 歳以上で 3 割になる収入の線を引き下げる検討に入ったと報じられました（<a class="text-link underline-offset-2 hover:underline dark:text-linkd" href="https://www.47news.jp/15340107.html">共同通信</a>）。まだ決まってはいません。問われているのは「高齢者か若い世代か」ではなく、「どのくらいの収入があれば払えると言えるか」です。</li>
     </ul>
   </section>
 
   <section class="mt-10" aria-labelledby="note-title">
     <h2 id="note-title" class="text-xl font-semibold">計算の決め事</h2>
     <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">
-      <li>医療費とその出どころは {{ year }} 年度の国民医療費（厚生労働省）。国と地方が出す分（公費）のうち、国と地方が税金でまかなうはずの支出を借金で埋めている割合（{{ year }} 年度で約 {{ Math.round(borrowed_share * 100) }}%、財務省の国民負担率から）を「借金」としました。</li>
+      <li>医療費とその出どころは {{ year }} 年度の国民医療費（厚生労働省）。国と地方が出す分（公費）のうち、国と地方が税金でまかなうはずの支出を借金で埋めている割合（{{ year }} 年度で約 {{ Math.round(borrowed_share * 100) }}%、財務省の国民負担率から）を「借金」としました。医療費だけに借金の目印がついているわけではないので、按分した試算です。</li>
       <li>介護は入っていません（介護保険の費用と保険料は、国民医療費とは別）。</li>
       <li>医療費の総額は変えません。保険料・窓口負担・医療にあてるお金が増えたり減ったりした分は、すべて借金で調整します。</li>
       <li>ボタンで変わるのはお金の額だけです。値上げで働く人や投資が減る、窓口負担が増えて受診が減る、といった人の動きは入れていません。</li>
@@ -174,9 +174,10 @@
 </div>
 
 <script>
-const DATA = {"year":2023,"uses":[{"key":"age0","label":"0〜14 歳","cho":2.77},{"key":"age15","label":"15〜64 歳","cho":16.44},{"key":"age65","label":"65〜74 歳","cho":9.73},{"key":"age75","label":"75 歳以上","cho":19.15}],"sources":[{"key":"premium_worker","label":"保険料（本人）","cho":13.58},{"key":"premium_company","label":"保険料（会社）","cho":10.56},{"key":"tax","label":"税金","cho":15.7},{"key":"debt","label":"借金（次の世代へ）","cho":2.33},{"key":"patient","label":"窓口負担など","cho":5.92}],"borrowed_share":0.129,"medical":{"total_cho":48.09,"patient_cho":5.69,"age75_cho":19.15,"age75_people_man":2010.0,"age70to74_cho":5.84,"age70to74_people_man":880.0,"child_cho":2.77,"child_people_man":1420.0,"cap_factor":0.62,"koki_shares":{"30":7.0,"20":20.0,"10":73.0},"kogaku_cho":2.97,"kogaku_cases_man":7102.0},"salary":[{"line_man":1000,"people_man":320.3,"above_cho":15.62},{"line_man":1500,"people_man":89.7,"above_cho":6.89},{"line_man":2000,"people_man":32.1,"above_cho":3.98},{"line_man":2500,"people_man":17.4,"above_cho":2.79}],"salary_all_man":5137,"finance_cho":16.0,"workers_man":6781.0,"population_man":12380.0,"births_man":68.6,"citations":[{"item":"国民医療費","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表1"},{"item":"国民医療費のうち患者負担","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表3"},{"item":"75歳以上の国民医療費","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表5"},{"item":"75歳以上の人口一人当たり国民医療費","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表5"},{"item":"70歳以上の国民医療費","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表5"},{"item":"70歳以上の人口一人当たり国民医療費","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表5"},{"item":"0〜14歳の国民医療費","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表5"},{"item":"0〜14歳の人口一人当たり国民医療費","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表5"},{"item":"後期高齢者医療費","year":"2025年度予算","source":"厚生労働省 後期高齢者医療の保険料（令和6・7年度）資料"},{"item":"後期高齢者医療の患者負担","year":"2025年度予算","source":"厚生労働省 後期高齢者医療の保険料（令和6・7年度）資料"},{"item":"75歳以上で窓口3割（現役並み所得：課税所得145万円以上、単身で年収約383万円以上）","year":"2020年7月","source":"厚生労働省 後期高齢者の窓口負担割合及び高額療養費自己負担限度額"},{"item":"75歳以上で窓口2割（単身で年収約200万円以上）","year":"2020年7月","source":"厚生労働省 後期高齢者の窓口負担割合及び高額療養費自己負担限度額"},{"item":"75歳以上で窓口1割","year":"2020年7月","source":"厚生労働省 後期高齢者の窓口負担割合及び高額療養費自己負担限度額"},{"item":"高額療養費の支給額（医療保険計）","year":"2022年度","source":"厚生労働省 第1回高額療養費制度の在り方に関する専門委員会 資料2"},{"item":"年間給与1000万円超1500万円以下の人数","year":"2024年分","source":"国税庁 令和6年分 民間給与実態統計調査 第21表"},{"item":"年間給与1000万円超1500万円以下の給与総額","year":"2024年分","source":"国税庁 令和6年分 民間給与実態統計調査 第21表"},{"item":"年間給与1500万円超2000万円以下の人数","year":"2024年分","source":"国税庁 令和6年分 民間給与実態統計調査 第21表"},{"item":"年間給与1500万円超2000万円以下の給与総額","year":"2024年分","source":"国税庁 令和6年分 民間給与実態統計調査 第21表"},{"item":"年間給与2000万円超2500万円以下の人数","year":"2024年分","source":"国税庁 令和6年分 民間給与実態統計調査 第21表"},{"item":"年間給与2000万円超2500万円以下の給与総額","year":"2024年分","source":"国税庁 令和6年分 民間給与実態統計調査 第21表"},{"item":"年間給与2500万円超の人数","year":"2024年分","source":"国税庁 令和6年分 民間給与実態統計調査 第21表"},{"item":"年間給与2500万円超の給与総額","year":"2024年分","source":"国税庁 令和6年分 民間給与実態統計調査 第21表"},{"item":"1年を通じて勤務した給与所得者","year":"2024年分","source":"国税庁 令和6年分 民間給与実態統計調査 第21表"},{"item":"配当割（住民税、個人の上場株式等の配当に5%）","year":"2024年度","source":"総務省 地方税の税目別収入額及びその割合の推移"},{"item":"株式等譲渡所得割（住民税、個人の源泉徴収口座の売却益に5%）","year":"2024年度","source":"総務省 地方税の税目別収入額及びその割合の推移"},{"item":"就業者数","year":"2024年","source":"総務省 労働力調査 2024年平均"},{"item":"総人口","year":"2024年10月","source":"総務省 人口推計"},{"item":"出生数","year":"2024年","source":"厚生労働省 人口動態統計（2024年）"},{"item":"高額療養費の支給件数（医療保険計）","year":"2022年度","source":"厚生労働省 第1回高額療養費制度の在り方に関する専門委員会 資料2"},{"item":"15〜44歳の国民医療費","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表5"},{"item":"45〜64歳の国民医療費","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表5"},{"item":"65歳以上の国民医療費","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表5"},{"item":"国民医療費の財源 公費（国庫）","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表3"},{"item":"国民医療費の財源 公費（地方）","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表3"},{"item":"国民医療費の財源 保険料（事業主）","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表3"},{"item":"国民医療費の財源 保険料（被保険者）","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表3"},{"item":"国民医療費の財源 その他（患者負担と原因者負担）","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表3"}],"generated":"2026-12-07"};
+const DATA = {"year":2023,"uses":[{"key":"age0","label":"0〜14 歳","cho":2.77},{"key":"age15","label":"15〜64 歳","cho":16.44},{"key":"age65","label":"65〜74 歳","cho":9.73},{"key":"age75","label":"75 歳以上","cho":19.15}],"sources":[{"key":"premium_worker","label":"保険料（本人）","cho":13.58},{"key":"premium_company","label":"保険料（会社）","cho":10.56},{"key":"tax","label":"税金","cho":15.7},{"key":"debt","label":"借金（次の世代へ）","cho":2.33},{"key":"patient","label":"窓口負担など","cho":5.92}],"borrowed_share":0.129,"medical":{"total_cho":48.09,"patient_cho":5.69,"age75_cho":19.15,"age75_people_man":2010.0,"age70to74_cho":5.84,"age70to74_people_man":880.0,"child_cho":2.77,"child_people_man":1420.0,"cap_factor":0.62,"koki_shares":{"30":7.0,"20":20.0,"10":73.0},"kogaku_cho":2.97,"kogaku_cases_man":7102.0},"salary":[{"line_man":1000,"people_man":320.3,"above_cho":15.62},{"line_man":1500,"people_man":89.7,"above_cho":6.89},{"line_man":2000,"people_man":32.1,"above_cho":3.98},{"line_man":2500,"people_man":17.4,"above_cho":2.79}],"salary_all_man":5137,"finance_cho":16.0,"workers_man":6781.0,"population_man":12380.0,"births_man":68.6,"citations":[{"item":"国民医療費","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表1"},{"item":"国民医療費のうち患者負担","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表3"},{"item":"75歳以上の国民医療費","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表5"},{"item":"75歳以上の人口一人当たり国民医療費","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表5"},{"item":"70歳以上の国民医療費","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表5"},{"item":"70歳以上の人口一人当たり国民医療費","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表5"},{"item":"0〜14歳の国民医療費","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表5"},{"item":"0〜14歳の人口一人当たり国民医療費","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表5"},{"item":"後期高齢者医療費","year":"2025年度予算","source":"厚生労働省 後期高齢者医療の保険料（令和6・7年度）資料"},{"item":"後期高齢者医療の患者負担","year":"2025年度予算","source":"厚生労働省 後期高齢者医療の保険料（令和6・7年度）資料"},{"item":"75歳以上で窓口3割（現役並み所得：課税所得145万円以上、単身で年収約383万円以上）","year":"2020年7月","source":"厚生労働省 後期高齢者の窓口負担割合及び高額療養費自己負担限度額"},{"item":"75歳以上で窓口2割（単身で年収約200万円以上）","year":"2020年7月","source":"厚生労働省 後期高齢者の窓口負担割合及び高額療養費自己負担限度額"},{"item":"75歳以上で窓口1割","year":"2020年7月","source":"厚生労働省 後期高齢者の窓口負担割合及び高額療養費自己負担限度額"},{"item":"高額療養費の支給額（医療保険計）","year":"2022年度","source":"厚生労働省 第1回高額療養費制度の在り方に関する専門委員会 資料2"},{"item":"年間給与1000万円超1500万円以下の人数","year":"2024年分","source":"国税庁 令和6年分 民間給与実態統計調査 第21表"},{"item":"年間給与1000万円超1500万円以下の給与総額","year":"2024年分","source":"国税庁 令和6年分 民間給与実態統計調査 第21表"},{"item":"年間給与1500万円超2000万円以下の人数","year":"2024年分","source":"国税庁 令和6年分 民間給与実態統計調査 第21表"},{"item":"年間給与1500万円超2000万円以下の給与総額","year":"2024年分","source":"国税庁 令和6年分 民間給与実態統計調査 第21表"},{"item":"年間給与2000万円超2500万円以下の人数","year":"2024年分","source":"国税庁 令和6年分 民間給与実態統計調査 第21表"},{"item":"年間給与2000万円超2500万円以下の給与総額","year":"2024年分","source":"国税庁 令和6年分 民間給与実態統計調査 第21表"},{"item":"年間給与2500万円超の人数","year":"2024年分","source":"国税庁 令和6年分 民間給与実態統計調査 第21表"},{"item":"年間給与2500万円超の給与総額","year":"2024年分","source":"国税庁 令和6年分 民間給与実態統計調査 第21表"},{"item":"1年を通じて勤務した給与所得者","year":"2024年分","source":"国税庁 令和6年分 民間給与実態統計調査 第21表"},{"item":"配当割（住民税、個人の上場株式等の配当に5%）","year":"2024年度","source":"総務省 地方税の税目別収入額及びその割合の推移（シート「⑧R1～」の令和6年度）"},{"item":"株式等譲渡所得割（住民税、個人の源泉徴収口座の売却益に5%）","year":"2024年度","source":"総務省 地方税の税目別収入額及びその割合の推移（シート「⑧R1～」の令和6年度）"},{"item":"就業者数","year":"2024年","source":"総務省 労働力調査 2024年平均"},{"item":"総人口","year":"2024年10月","source":"総務省 人口推計"},{"item":"出生数","year":"2024年","source":"厚生労働省 人口動態統計（2024年）"},{"item":"高額療養費の支給件数（医療保険計）","year":"2022年度","source":"厚生労働省 第1回高額療養費制度の在り方に関する専門委員会 資料2"},{"item":"15〜44歳の国民医療費","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表5"},{"item":"45〜64歳の国民医療費","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表5"},{"item":"65歳以上の国民医療費","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表5"},{"item":"国民医療費の財源 公費（国庫）","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表3"},{"item":"国民医療費の財源 公費（地方）","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表3"},{"item":"国民医療費の財源 保険料（事業主）","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表3"},{"item":"国民医療費の財源 保険料（被保険者）","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表3"},{"item":"国民医療費の財源 その他（患者負担と原因者負担）","year":"2023年度","source":"厚生労働省 令和5年度 国民医療費の概況 表3"}],"generated":"2026-12-07"};
 const { createApp, computed, reactive } = Vue;
 
+// 医療費シミュレーターの計算（Vue に依存しない）。build_pages.py が __IRYO_MODEL__ の位置に差し込み、test/test_iryo_model.py が node で動かす。
 const YEN_PER_CHO = 1e12;
 const PEOPLE_PER_MAN = 1e4;
 const CHILD_COPAY = 0.25;
@@ -186,11 +187,11 @@ const AGE70_NOW = 0.2;
 const DEFAULTS = { workPct: 0, companyPct: 0, richLine: 2000, richRate: 0, finTax: 0, finIns: 0, koki: 'now', age70all3: false, noKogaku: false, noChild: false, tenWari: false };
 const COPAY_KEYS = ['koki', 'age70all3', 'noKogaku', 'noChild'];
 
-// set: 押したときの値。同じつまみを使うボタンどうしと、clears に書いたつまみは同時に選べない
+// set: 押したときの値。同じつまみを使うボタンどうしは 1 つしか選べない。clears のつまみは押したときに元に戻す
 const PRESETS = [
   { key: 'work2', label: '現役世代の保険料を 2 倍に！！', set: { workPct: 100, companyPct: 100 } },
   { key: 'workHalf', label: '現役世代の保険料を半分に', set: { workPct: -50, companyPct: -50 } },
-  { key: 'company2', label: '会社の負担を 2 倍に', set: { companyPct: 100 } },
+  { key: 'company2', label: '会社の負担だけ 2 倍に', set: { companyPct: 100 } },
   { key: 'rich', label: '年収 2000 万円超に +10%', set: { richLine: 2000, richRate: 10 } },
   { key: 'rich1000', label: '年収 1000 万円超に +10%', set: { richLine: 1000, richRate: 10 } },
   { key: 'finIns', label: '株の利益に保険料 5%', set: { finIns: 5 } },
@@ -201,14 +202,6 @@ const PRESETS = [
   { key: 'child', label: '子どもの医療費助成をやめる', set: { noChild: true }, clears: ['tenWari'] },
   { key: 'ten', label: '医療費 10 割負担！！', set: { tenWari: true }, clears: COPAY_KEYS },
 ];
-
-const COLORS = {
-  premium_worker: 'bg-sky-500 text-white', premium_company: 'bg-sky-300 text-sky-950', tax: 'bg-amber-400 text-amber-950',
-  debt: 'bg-rose-500 text-white', patient: 'bg-orange-200 text-orange-950', rich: 'bg-violet-500 text-white', finance: 'bg-fuchsia-400 text-fuchsia-950',
-  surplus: 'bg-green-500 text-white',
-  age0: 'bg-pink-300 text-pink-950', age15: 'bg-teal-400 text-teal-950', age65: 'bg-indigo-300 text-indigo-950', age75: 'bg-indigo-600 text-white',
-};
-const SHORT = { premium_worker: '保険料', premium_company: '会社', tax: '税金', debt: '借金', patient: '窓口', rich: '高い給料', finance: '株', surplus: 'あまり' };
 
 const fmtInt = n => Math.round(n).toLocaleString('ja-JP');
 const fmtCho = n => (Math.abs(n) < 9.95 ? n.toFixed(1) : fmtInt(n));
@@ -225,24 +218,139 @@ const sign = n => (n > 0 ? '+' : n < 0 ? MINUS : '');
 const fmtSigned = n => sign(Math.round(n * 10) / 10) + fmtCho(Math.abs(n));
 const fmtSignedMan = yen => sign(Math.round(yen)) + fmtMan(Math.abs(yen));
 const sum = parts => parts.reduce((t, p) => t + p.cho, 0);
+const perPerson = (cho, peopleMan) => fmtMan(Math.abs(cho) * YEN_PER_CHO / (peopleMan * PEOPLE_PER_MAN));
+
+const baseOf = data => Object.fromEntries(data.sources.map(p => [p.key, p.cho]));
+const totalOf = data => sum(data.uses);
+
+const kokiRates = shares => ({
+  all1: 0.1,
+  now: (0.3 * shares['30'] + 0.2 * shares['20'] + 0.1 * shares['10']) / 100,
+  lower: (0.3 * (shares['30'] + shares['20']) + 0.1 * shares['10']) / 100,
+  all3: ALL_THREE,
+});
+
+// 窓口負担が増える分（プラス）。医療費の総額は変えず、保険と税金の分から家計に移る
+function copayEffects(data, s) {
+  const m = data.medical;
+  const base = baseOf(data);
+  const rate = kokiRates(m.koki_shares);
+  if (s.tenWari) {
+    const cho = totalOf(data) - base.patient;
+    return [{ key: 'ten', label: '医療費 10 割負担', cho,
+      who: `保険と税金が払っていた ${fmtCho(cho)}兆円を、病院にかかった人が払う。国民 1 人あたり平均 年 ${perPerson(cho, data.population_man)}円、75 歳以上は 1 人平均 年 ${perPerson(m.age75_cho * (1 - rate.now * m.cap_factor), m.age75_people_man)}円。保険料と税金は今のまま集めるので、医療に使っていた分があまる。` }];
+  }
+  const list = [];
+  const koki = (rate[s.koki] - rate.now) * m.age75_cho * m.cap_factor;
+  if (koki) list.push({ key: 'koki', label: '75 歳以上の窓口負担', cho: koki,
+    who: `75 歳以上 ${fmtInt(m.age75_people_man)}万人の窓口負担が、1 人平均 年 ${perPerson(koki, m.age75_people_man)}円 ${koki > 0 ? '増える' : '減る'}。` });
+  if (s.age70all3) {
+    const cho = (ALL_THREE - AGE70_NOW) * m.age70to74_cho * m.cap_factor;
+    list.push({ key: 'age70', label: '70〜74 歳もみんな 3 割', cho, who: `70〜74 歳 ${fmtInt(m.age70to74_people_man)}万人の窓口負担が、1 人平均 年 ${perPerson(cho, m.age70to74_people_man)}円 増える。` });
+  }
+  if (s.noKogaku) list.push({ key: 'kogaku', label: '高額療養費をなくす', cho: m.kogaku_cho,
+    who: `大きな病気やけがの人に集中。上限を超えて払う額は、1 か月 1 件あたり平均 ${perPerson(m.kogaku_cho, m.kogaku_cases_man)}円（年 ${fmtInt(m.kogaku_cases_man)}万件）。` });
+  if (s.noChild) {
+    const cho = m.child_cho * CHILD_COPAY;
+    list.push({ key: 'child', label: '子どもの医療費助成をやめる', cho, who: `0〜14 歳 ${fmtInt(m.child_people_man)}万人の家庭が、1 人平均 年 ${perPerson(cho, m.child_people_man)}円 払う。` });
+  }
+  return list;
+}
+
+function moneyEffects(data, s) {
+  const base = baseOf(data);
+  const list = [];
+  if (s.workPct) {
+    const cho = base.premium_worker * s.workPct / 100;
+    list.push({ key: 'work', source: 'premium', label: `本人の医療保険料 ${signed(s.workPct)}%`, cho,
+      who: `働く人 ${fmtInt(data.workers_man)}万人で割ると、1 人あたり 年 ${perPerson(cho, data.workers_man)}円 ${cho > 0 ? '多く' : '少なく'}払う。` });
+  }
+  if (s.companyPct) {
+    const cho = base.premium_company * s.companyPct / 100;
+    list.push({ key: 'company', source: 'premium', label: `会社の医療保険料 ${signed(s.companyPct)}%`, cho,
+      who: `会社が、働く人 1 人あたり 年 ${perPerson(cho, data.workers_man)}円 ${cho > 0 ? '多く' : '少なく'}払う。` });
+  }
+  if (s.richRate) {
+    const b = data.salary.find(x => x.line_man === s.richLine);
+    const cho = b.above_cho * s.richRate / 100;
+    list.push({ key: 'rich', source: 'rich', label: `給料 ${fmtInt(b.line_man)}万円超の部分に +${s.richRate}%`, cho,
+      who: `対象は ${fmtMan(b.people_man * PEOPLE_PER_MAN)}人だけ。1 人あたり 年 ${perPerson(cho, b.people_man)}円 多く払う。` });
+  }
+  if (s.finTax || s.finIns) {
+    const cho = data.finance_cho * (s.finTax + s.finIns) / 100;
+    list.push({ key: 'finance', source: 'finance', label: '株の利益への税と保険料', cho,
+      who: `配当と売却益 約 ${fmtCho(data.finance_cho)}兆円の ${s.finTax + s.finIns}%。株や投資信託を持つ人が払う（NISA は別）。` });
+  }
+  return list;
+}
+
+function effectsOf(data, s) {
+  return moneyEffects(data, s).concat(copayEffects(data, s).map(e => ({ ...e, source: 'patient' })));
+}
+
+function paidPartsOf(data, s) {
+  const base = baseOf(data);
+  const effects = effectsOf(data, s);
+  const added = source => effects.filter(e => e.source === source).reduce((t, e) => t + e.cho, 0);
+  return [
+    { key: 'premium_worker', label: '保険料（本人）', cho: base.premium_worker * (1 + s.workPct / 100) },
+    { key: 'premium_company', label: '保険料（会社）', cho: base.premium_company * (1 + s.companyPct / 100) },
+    { key: 'tax', label: '税金', cho: base.tax },
+    { key: 'patient', label: '窓口負担など', cho: base.patient + added('patient') },
+    { key: 'rich', label: '高い給料への税', cho: added('rich') },
+    { key: 'finance', label: '株の利益から', cho: added('finance') },
+  ].filter(p => p.cho > 0);
+}
+
+// 医療のお金の収支。マイナスは借金（次の世代へ）、プラスはあまり
+function balanceOf(data, s) {
+  return sum(paidPartsOf(data, s)) - totalOf(data);
+}
+
+// 同じつまみを使うボタンの組。ボタンはその組のつまみ全部が自分の値のときだけ選ばれている
+function presetKeys(p, presets = PRESETS) {
+  const own = Object.keys(p.set);
+  const keys = new Set(own);
+  presets.filter(q => Object.keys(q.set).some(k => own.includes(k))).forEach(q => Object.keys(q.set).forEach(k => keys.add(k)));
+  return [...keys];
+}
+
+function isPresetActive(s, p, presets = PRESETS) {
+  const want = { ...DEFAULTS, ...p.set };
+  return presetKeys(p, presets).every(k => s[k] === want[k]);
+}
+
+function togglePresetIn(s, p, presets = PRESETS) {
+  const keys = presetKeys(p, presets);
+  const active = isPresetActive(s, p, presets);
+  keys.forEach(k => { s[k] = DEFAULTS[k]; });
+  if (active) return;
+  (p.clears || []).forEach(k => { s[k] = DEFAULTS[k]; });
+  Object.assign(s, p.set);
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = { DEFAULTS, PRESETS, effectsOf, paidPartsOf, balanceOf, isPresetActive, togglePresetIn, presetKeys, kokiRates, fmtSigned, fmtCho };
+}
+const COLORS = {
+  premium_worker: 'bg-sky-500 text-white', premium_company: 'bg-sky-300 text-sky-950', tax: 'bg-amber-400 text-amber-950',
+  debt: 'bg-rose-500 text-white', patient: 'bg-orange-200 text-orange-950', rich: 'bg-violet-500 text-white', finance: 'bg-fuchsia-400 text-fuchsia-950',
+  surplus: 'bg-green-500 text-white',
+  age0: 'bg-pink-300 text-pink-950', age15: 'bg-teal-400 text-teal-950', age65: 'bg-indigo-300 text-indigo-950', age75: 'bg-indigo-600 text-white',
+};
+const SHORT = { premium_worker: '保険料', premium_company: '会社', tax: '税金', debt: '借金', patient: '窓口', rich: '高い給料', finance: '株', surplus: 'あまり' };
 
 createApp({
   setup() {
     const { year, medical, salary, finance_cho, workers_man, population_man, births_man, salary_all_man, borrowed_share, citations, generated } = DATA;
     const s = reactive({ ...DEFAULTS });
-    const base = Object.fromEntries(DATA.sources.map(p => [p.key, p.cho]));
-    const total = sum(DATA.uses);
+    const base = baseOf(DATA);
+    const total = totalOf(DATA);
     const premiumWorker = base.premium_worker;
     const premiumCompany = base.premium_company;
-    const baseBalance = -base.debt;
+    const baseBalance = balanceOf(DATA, DEFAULTS);
 
     const shares = medical.koki_shares;
-    const kokiRate = {
-      all1: 0.1,
-      now: (0.3 * shares['30'] + 0.2 * shares['20'] + 0.1 * shares['10']) / 100,
-      lower: (0.3 * (shares['30'] + shares['20']) + 0.1 * shares['10']) / 100,
-      all3: ALL_THREE,
-    };
     const kokiOptions = [
       { key: 'all1', label: 'みんな 1 割' },
       { key: 'now', label: `今のまま（3 割は年収約 383 万円以上の ${shares['30']}%、2 割は約 200 万円以上の ${shares['20']}%）` },
@@ -251,74 +359,13 @@ createApp({
     ];
 
     const richBand = computed(() => salary.find(b => b.line_man === s.richLine));
-    const perPerson = (cho, peopleMan) => fmtMan(Math.abs(cho) * YEN_PER_CHO / (peopleMan * PEOPLE_PER_MAN));
-
-    const copayEffects = () => copayList().map(e => ({ ...e, source: 'patient' }));
-    const copayList = () => {
-      if (s.tenWari) {
-        const cho = total - base.patient;
-        return [{ key: 'ten', label: '医療費 10 割負担', cho,
-          who: `保険と税金が払っていた ${fmtCho(cho)}兆円を、病院にかかった人が払う。国民 1 人あたり平均 年 ${perPerson(cho, population_man)}円、75 歳以上は 1 人平均 年 ${perPerson(medical.age75_cho * (1 - kokiRate.now * medical.cap_factor), medical.age75_people_man)}円。` }];
-      }
-      const list = [];
-      const koki = (kokiRate[s.koki] - kokiRate.now) * medical.age75_cho * medical.cap_factor;
-      if (koki) list.push({ key: 'koki', label: '75 歳以上の窓口負担', cho: koki,
-        who: `75 歳以上 ${fmtInt(medical.age75_people_man)}万人の窓口負担が、1 人平均 年 ${perPerson(koki, medical.age75_people_man)}円 ${koki > 0 ? '増える' : '減る'}。` });
-      if (s.age70all3) {
-        const cho = (ALL_THREE - AGE70_NOW) * medical.age70to74_cho * medical.cap_factor;
-        list.push({ key: 'age70', label: '70〜74 歳もみんな 3 割', cho, who: `70〜74 歳 ${fmtInt(medical.age70to74_people_man)}万人の窓口負担が、1 人平均 年 ${perPerson(cho, medical.age70to74_people_man)}円 増える。` });
-      }
-      if (s.noKogaku) list.push({ key: 'kogaku', label: '高額療養費をなくす', cho: medical.kogaku_cho,
-        who: `大きな病気やけがの人に集中。上限を超えて払う額は、1 か月 1 件あたり平均 ${perPerson(medical.kogaku_cho, medical.kogaku_cases_man)}円（年 ${fmtInt(medical.kogaku_cases_man)}万件）。` });
-      if (s.noChild) {
-        const cho = medical.child_cho * CHILD_COPAY;
-        list.push({ key: 'child', label: '子どもの医療費助成をやめる', cho, who: `0〜14 歳 ${fmtInt(medical.child_people_man)}万人の家庭が、1 人平均 年 ${perPerson(cho, medical.child_people_man)}円 払う。` });
-      }
-      return list;
-    };
-
-    const effects = computed(() => {
-      const list = [];
-      if (s.workPct) {
-        const cho = base.premium_worker * s.workPct / 100;
-        list.push({ key: 'work', source: 'premium', label: `本人の医療保険料 ${signed(s.workPct)}%`, cho,
-          who: `働く人 ${fmtInt(workers_man)}万人で割ると、1 人あたり 年 ${perPerson(cho, workers_man)}円 ${cho > 0 ? '多く' : '少なく'}払う。` });
-      }
-      if (s.companyPct) {
-        const cho = base.premium_company * s.companyPct / 100;
-        list.push({ key: 'company', source: 'premium', label: `会社の医療保険料 ${signed(s.companyPct)}%`, cho,
-          who: `会社が、働く人 1 人あたり 年 ${perPerson(cho, workers_man)}円 ${cho > 0 ? '多く' : '少なく'}払う。` });
-      }
-      if (s.richRate) {
-        const b = richBand.value;
-        const cho = b.above_cho * s.richRate / 100;
-        list.push({ key: 'rich', source: 'rich', label: `給料 ${fmtInt(b.line_man)}万円超の部分に +${s.richRate}%`, cho,
-          who: `対象は ${fmtMan(b.people_man * PEOPLE_PER_MAN)}人だけ。1 人あたり 年 ${perPerson(cho, b.people_man)}円 多く払う。` });
-      }
-      if (s.finTax || s.finIns) {
-        const cho = finance_cho * (s.finTax + s.finIns) / 100;
-        list.push({ key: 'finance', source: 'finance', label: '株の利益への税と保険料', cho,
-          who: `配当と売却益 約 ${fmtCho(finance_cho)}兆円の ${s.finTax + s.finIns}%。株や投資信託を持つ人が払う（NISA は別）。` });
-      }
-      return list.concat(copayEffects());
-    });
-
-    const added = source => effects.value.filter(e => e.source === source).reduce((t, e) => t + e.cho, 0);
-    const paidParts = computed(() => {
-      return [
-        { key: 'premium_worker', label: '保険料（本人）', cho: base.premium_worker * (1 + s.workPct / 100) },
-        { key: 'premium_company', label: '保険料（会社）', cho: base.premium_company * (1 + s.companyPct / 100) },
-        { key: 'tax', label: '税金', cho: base.tax },
-        { key: 'patient', label: '窓口負担など', cho: base.patient + added('patient') },
-        { key: 'rich', label: '高い給料への税', cho: added('rich') },
-        { key: 'finance', label: '株の利益から', cho: added('finance') },
-      ].filter(p => p.cho > 0);
-    });
+    const effects = computed(() => effectsOf(DATA, s));
+    const paidParts = computed(() => paidPartsOf(DATA, s));
     const balance = computed(() => sum(paidParts.value) - total);
     const bars = computed(() => {
       const gap = -balance.value;
       return [
-        { key: 'in', label: 'お金の出どころ', parts: gap > 0 ? [...paidParts.value, { key: 'debt', label: '借金（次の世代へ）', cho: gap }] : paidParts.value },
+        { key: 'in', label: 'お金の出どころ', parts: gap > 0 ? [...paidParts.value, { key: 'debt', label: '借金（次の世代へ、試算）', cho: gap }] : paidParts.value },
         { key: 'out', label: '使い道（年齢ごとの医療費）', parts: gap < 0 ? [...DATA.uses, { key: 'surplus', label: 'あまり（借金を返せる）', cho: -gap }] : DATA.uses },
       ].map(b => ({ ...b, total: sum(b.parts), parts: b.parts.map(p => ({ ...p, short: SHORT[p.key] })) }));
     });
@@ -330,13 +377,8 @@ createApp({
     });
     const changed = computed(() => effects.value.length > 0);
 
-    const isActive = p => Object.entries(p.set).every(([k, v]) => s[k] === v);
-    const reset = keys => keys.forEach(k => { s[k] = DEFAULTS[k]; });
-    const togglePreset = p => {
-      if (isActive(p)) return reset(Object.keys(p.set));
-      reset(p.clears || []);
-      Object.assign(s, p.set);
-    };
+    const isActive = p => isPresetActive(s, p);
+    const togglePreset = p => togglePresetIn(s, p);
     const resetAll = () => Object.assign(s, DEFAULTS);
 
     return { year, medical, salary, finance_cho, workers_man, population_man, births_man, salary_all_man, borrowed_share, citations, generated,
