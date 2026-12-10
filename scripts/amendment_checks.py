@@ -94,7 +94,7 @@ def table_title_matches(title, wanted):
 
 
 def row_labels(root, table):
-    tables = [t for t in root.iter("AppdxTable") if table_title_matches(t.findtext("AppdxTableTitle") or "", table)]
+    tables = tables_titled(root, table)
     if len(tables) != 1:
         raise ValueError(f"{table} が一つに決まらない（{len(tables)} 個）")
     labels = []
@@ -106,10 +106,18 @@ def row_labels(root, table):
     return labels
 
 
+def tables_titled(root, table):
+    return [t for t in root.iter("AppdxTable") if table_title_matches(t.findtext("AppdxTableTitle") or "", table)]
+
+
 def check_phrase(root, check):
+    """phrases がその項にちょうど一つずつ。table があれば、その題名の表がちょうど一つあることも。"""
     text = paragraph_text(root, check["article"], check.get("paragraph"), check.get("suppl", False))
     counts = {p: text.count(p) for p in check["phrases"]}
-    return all(n == 1 for n in counts.values()), {"counts": counts}
+    detail = {"counts": counts}
+    if "table" in check:
+        detail["tables_found"] = len(tables_titled(root, check["table"]))
+    return all(n == 1 for n in counts.values()) and detail.get("tables_found", 1) == 1, detail
 
 
 def numbers_in(root, check):

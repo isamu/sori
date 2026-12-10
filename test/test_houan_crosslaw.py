@@ -164,6 +164,13 @@ class AmendmentCheckTest(unittest.TestCase):
         self.assertFalse(run_check({**check, "paragraph": None, "phrases": ["税理士法第五十六条"]}, LAW_XML)["ok"])
         self.assertIn("error", run_check({**check, "paragraph": "9"}, LAW_XML))
 
+    def test_phrase_with_table_requires_the_table(self):
+        check = {"kind": "phrase", "article": "747_5", "paragraph": "2", "phrases": ["税理士法第五十六条"], "table": "別表第二"}
+        self.assertEqual(run_check(check, LAW_XML)["tables_found"], 1)
+        self.assertTrue(run_check(check, LAW_XML)["ok"])
+        self.assertFalse(run_check({**check, "table": "別表第三"}, LAW_XML)["ok"])
+        self.assertNotIn("tables_found", run_check({k: v for k, v in check.items() if k != "table"}, LAW_XML))
+
     def test_next_num_items(self):
         check = {"kind": "next_num", "scope": "item", "article": "10", "paragraph": "1", "after": "35", "next": None}
         self.assertTrue(run_check(check, LAW_XML)["ok"])
