@@ -1,5 +1,6 @@
 """法案の形式化ページに埋める JSON を、findings.json・counts.json・Lean のソースから組み立てる（純粋関数）。"""
 import re
+from law_refs import WHOLE_LAW
 
 LEAN_FILE = "lean/Houan/Findings.lean"
 LEAN_CROSSLAW_FILE = "lean/Houan/CrossLaw.lean"
@@ -33,8 +34,9 @@ def amendment_rows(checks, results):
     for check in checks:
         versions = by_id[check["id"]]["versions"]
         judged = {name: v["ok"] for name, v in versions.items() if v["ok"] is not None and name != "いまの版"}
+        unavailable = sum(1 for v in versions.values() if v["ok"] is None)
         rows.append({**{k: check[k] for k in ("id", "supp", "law", "effective", "purpose")}, "ok": bool(judged) and all(judged.values()),
-                     "versions_checked": len(judged), "versions_unavailable": sum(1 for v in versions.values() if v["ok"] is None),
+                     "complete": unavailable == 0, "versions_checked": len(judged), "versions_unavailable": unavailable,
                      "current_ok": versions.get("いまの版", {}).get("ok")})
     return rows
 
@@ -47,6 +49,7 @@ def crosslaw_rows(crosslaw, results):
 def other_laws_payload(refs, amendments, amendment_results, crosslaw, crosslaw_results, lines):
     relations = crosslaw_rows(crosslaw, crosslaw_results["results"])
     return {"refs": refs["refs"], "refs_found": sum(1 for r in refs["refs"] if r["exists"]),
+            "refs_whole_law": sum(1 for r in refs["refs"] if r["location"] == WHOLE_LAW),
             "refs_cite_term": sum(1 for r in refs["refs"] if r["term"] is not None),
             "refs_term_found": sum(1 for r in refs["refs"] if r["term"]), "refs_laws": sorted({r["law"] for r in refs["refs"]}),
             "amendments": amendment_rows(amendments["checks"], amendment_results["results"]),

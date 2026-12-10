@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from amendment_checks import later_revisions, revision_at, row_labels, run_check, same_day_revisions
 from houan_payload import LEAN_CROSSLAW_FILE, amendment_rows, theorem_lines
-from law_refs import egov_num, find_references, kanji_num
+from law_refs import WHOLE_LAW, egov_num, find_references, kanji_num, location_label
 import xml.etree.ElementTree as ET
 
 LAWS = ["所得税法", "地方税法"]
@@ -56,6 +56,15 @@ class FindReferencesTest(unittest.TestCase):
 
     def test_bare_law_name_is_not_a_reference(self):
         self.assertEqual(self.refs("所得税法の規定により、同法第九条"), [("所得税法", "9", None, None)])
+
+    def test_whole_law_citation_with_its_number_is_kept(self):
+        text = "所得税法（昭和四十年法律第三十三号）の期間に関する規定を準用する。ただし、所得税法による。"
+        self.assertEqual(self.refs(text), [("所得税法", None, None, None)])
+        self.assertEqual(location_label(find_references(text, LAWS)[0]), WHOLE_LAW)
+
+    def test_whole_law_then_same_law_article(self):
+        text = "地方税法（昭和二十五年法律第二百二十六号）の規定により、同法第九条"
+        self.assertEqual(self.refs(text), [("地方税法", None, None, None), ("地方税法", "9", None, None)])
 
     def test_relative_without_antecedent_is_dropped(self):
         self.assertEqual(self.refs("同法第九条及び同項第二号"), [])
@@ -146,7 +155,8 @@ class AmendmentRowsTest(unittest.TestCase):
 
     def test_unavailable_versions_do_not_count_either_way(self):
         row = self.row({"前日の版": {"ok": True}, "当日の版（x）": {"ok": None}})
-        self.assertEqual((row["ok"], row["versions_checked"], row["versions_unavailable"]), (True, 1, 1))
+        self.assertEqual((row["ok"], row["complete"], row["versions_checked"], row["versions_unavailable"]), (True, False, 1, 1))
+        self.assertTrue(self.row({"前日の版": {"ok": True}})["complete"])
 
     def test_one_failing_version_fails_the_row(self):
         self.assertFalse(self.row({"前日の版": {"ok": True}, "後の版（y）": {"ok": False}})["ok"])

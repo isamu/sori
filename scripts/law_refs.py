@@ -15,6 +15,7 @@ CHAIN = rf"(?:{ARTICLE})?(?:{PARAGRAPH})?(?:{ITEM})?(?:{SUBITEM1}(?![{IROHA}ー]
 LAW_NUMBER = r"（[^（）]*?(?:明治|大正|昭和|平成|令和)[^（）]*?法律第[^（）]*?号[^（）]*?）"
 RELATIVE = ("同法", "同条", "同項")
 TERM_MAX_CHARS = 20
+WHOLE_LAW = "（条を指さず法律を挙げる）"
 
 
 def kanji_num(kanji):
@@ -78,6 +79,7 @@ def find_references(text, law_names):
 
     読み替えの「」の中（元の参照の写し）と「同項第三号中」のような読み替えの見出しは数えない。
     この法案自身の条への参照は「同条」「同項」の先を切るが、「同法」の先（直前の法律名）は切らない。
+    条を指さずに法律だけを挙げるものは、法律番号を添えた最初の挙げ方（「民法（明治二十九年法律第八十九号）」）を拾う。
     """
     refs, last_law, last_ref = [], None, None
     quotes = quoted_spans(text)
@@ -90,7 +92,9 @@ def find_references(text, law_names):
         chain = parse_chain(m)
         ref = resolve(m.group(1), chain, last_law, last_ref)
         last_law = ref["law"] if ref else last_law
-        if ref is None or not any(chain[k] for k in ("article", "paragraph", "item")):
+        names_a_provision = any(chain[k] for k in ("article", "paragraph", "item"))
+        cites_whole_law = m.group(1) not in RELATIVE and re.search(LAW_NUMBER, m.group(0)) is not None
+        if ref is None or not (names_a_provision or cites_whole_law):
             continue
         ref.update({"start": m.start(), "end": m.end(), "cited": m.group(0), "following": text[m.end():m.end() + 40]})
         refs.append(ref)
@@ -175,4 +179,4 @@ def location_label(ref):
              f"第{ref['paragraph']}項" if ref["paragraph"] else "",
              branch(ref["item"], "号") if ref["item"] else "",
              ref["subitem1"] or "", f"({ref['subitem2']})" if ref["subitem2"] else ""]
-    return "".join(parts)
+    return "".join(parts) or WHOLE_LAW

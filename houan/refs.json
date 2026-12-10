@@ -201,6 +201,26 @@
    "url": "https://laws.e-gov.go.jp/law/503AC0000000038"
   },
   {
+   "bill_article": 24,
+   "law": "民法",
+   "location": "（条を指さず法律を挙げる）",
+   "cited": "民法（明治二十九年法律第八十九号）",
+   "exists": true,
+   "broken_at": null,
+   "term": null,
+   "url": "https://laws.e-gov.go.jp/law/129AC0000000089"
+  },
+  {
+   "bill_article": 25,
+   "law": "戸籍法",
+   "location": "（条を指さず法律を挙げる）",
+   "cited": "戸籍法（昭和二十二年法律第二百二十四号）",
+   "exists": true,
+   "broken_at": null,
+   "term": "死亡の届出",
+   "url": "https://laws.e-gov.go.jp/law/322AC0000000224"
+  },
+  {
    "bill_article": 28,
    "law": "番号法",
    "location": "第2条第5項",
@@ -229,6 +249,16 @@
    "broken_at": null,
    "term": "第一号法定受託事務",
    "url": "https://laws.e-gov.go.jp/law/322AC0000000067"
+  },
+  {
+   "bill_article": 33,
+   "law": "刑法",
+   "location": "（条を指さず法律を挙げる）",
+   "cited": "刑法（明治四十年法律第四十五号）",
+   "exists": true,
+   "broken_at": null,
+   "term": null,
+   "url": "https://laws.e-gov.go.jp/law/140AC0000000045"
   }
  ],
  "revisions": {
@@ -247,6 +277,16 @@
    "revision_id": "503AC0000000038_20250601_504AC0000000068",
    "title": "公的給付の支給等の迅速かつ確実な実施のための預貯金口座の登録等に関する法律"
   },
+  "民法": {
+   "law_id": "129AC0000000089",
+   "revision_id": "129AC0000000089_20260624_508AC0000000045",
+   "title": "民法"
+  },
+  "戸籍法": {
+   "law_id": "322AC0000000224",
+   "revision_id": "322AC0000000224_20260903_508AC0000000027",
+   "title": "戸籍法"
+  },
   "番号法": {
    "law_id": "425AC0000000027",
    "revision_id": "425AC0000000027_20261001_507AC0000000087",
@@ -256,6 +296,11 @@
    "law_id": "322AC0000000067",
    "revision_id": "322AC0000000067_20261203_508AC0000000027",
    "title": "地方自治法"
+  },
+  "刑法": {
+   "law_id": "140AC0000000045",
+   "revision_id": "140AC0000000045_20260521_507AC0000000039",
+   "title": "刑法"
   }
  }
 }
