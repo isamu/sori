@@ -191,6 +191,16 @@
    "url": "https://laws.e-gov.go.jp/law/340AC0000000033"
   },
   {
+   "bill_article": 10,
+   "law": "消費税法",
+   "location": "別表第一第1号",
+   "cited": "消費税法別表第一第一号",
+   "exists": true,
+   "broken_at": null,
+   "term": "飲食料品",
+   "url": "https://laws.e-gov.go.jp/law/363AC0000000108"
+  },
+  {
    "bill_article": 12,
    "law": "口座登録法",
    "location": "第3条第4項",
@@ -271,6 +281,11 @@
    "law_id": "325AC0000000226",
    "revision_id": "325AC0000000226_20261124_508AC0000000002",
    "title": "地方税法"
+  },
+  "消費税法": {
+   "law_id": "363AC0000000108",
+   "revision_id": "363AC0000000108_20261101_507AC0000000013",
+   "title": "消費税法"
   },
   "口座登録法": {
    "law_id": "503AC0000000038",

@@ -88,11 +88,20 @@ def check_last_item(root, check):
     return last == check["expect_last"], {"last_item": last}
 
 
+def run_position(labels, run):
+    """run が labels の中に、この順で途切れずに並んでいる位置。無ければ None。"""
+    return next((i for i in range(len(labels) - len(run) + 1) if labels[i:i + len(run)] == run), None)
+
+
 def check_table_rows(root, check):
-    labels = set(row_labels(root, check["table"]))
-    missing = [p for p in check["present"] if p not in labels]
+    """書き換えが前提にする並び（present がこの順で続き、その次が followed_by、null なら表の終わり）を確かめる。"""
+    labels = row_labels(root, check["table"])
+    start = run_position(labels, check["present"])
+    after = None if start is None or start + len(check["present"]) >= len(labels) else labels[start + len(check["present"])]
+    duplicated = sorted({l for l in labels if labels.count(l) > 1})
     unexpected = [a for a in check["absent"] if a in labels]
-    return not missing and not unexpected, {"missing": missing, "unexpected": unexpected}
+    ok = start is not None and after == check["followed_by"] and not duplicated and not unexpected
+    return ok, {"run_found": start is not None, "followed_by": after, "duplicated": duplicated, "unexpected": unexpected}
 
 
 CHECKS = {"phrase": check_phrase, "last_item": check_last_item, "table_rows": check_table_rows}

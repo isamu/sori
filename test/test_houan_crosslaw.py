@@ -57,6 +57,12 @@ class FindReferencesTest(unittest.TestCase):
     def test_bare_law_name_is_not_a_reference(self):
         self.assertEqual(self.refs("所得税法の規定により、同法第九条"), [("所得税法", "9", None, None)])
 
+    def test_appendix_table_reference(self):
+        laws = ["消費税法"]
+        refs = find_references("飲食料品（消費税法別表第一第一号に規定する飲食料品をいう。）", laws)
+        self.assertEqual([(r["appendix"], r["article"], r["item"]) for r in refs], [("別表第一", None, "1")])
+        self.assertEqual(location_label(refs[0]), "別表第一第1号")
+
     def test_whole_law_citation_with_its_number_is_kept(self):
         text = "所得税法（昭和四十年法律第三十三号）の期間に関する規定を準用する。ただし、所得税法による。"
         self.assertEqual(self.refs(text), [("所得税法", None, None, None)])
@@ -122,14 +128,24 @@ class AmendmentCheckTest(unittest.TestCase):
     def test_row_labels_split_label_from_body(self):
         self.assertEqual(row_labels(ET.fromstring(LAW_XML), "別表第二"), ["一の九", "一の十", "二"])
 
-    def test_table_rows(self):
-        check = {"kind": "table_rows", "table": "別表第二", "present": ["一の九", "一の十"], "absent": ["一の十一"]}
+    def test_table_rows_in_order_and_what_follows(self):
+        check = {"kind": "table_rows", "table": "別表第二", "present": ["一の九", "一の十"], "followed_by": "二", "absent": ["一の十一"]}
         self.assertTrue(run_check(check, LAW_XML)["ok"])
-        result = run_check({**check, "present": ["一の九", "一の十二"], "absent": ["二"]}, LAW_XML)
-        self.assertEqual((result["ok"], result["missing"], result["unexpected"]), (False, ["一の十二"], ["二"]))
+        self.assertFalse(run_check({**check, "present": ["一の十", "一の九"]}, LAW_XML)["ok"])
+        self.assertFalse(run_check({**check, "present": ["一の九", "二"]}, LAW_XML)["ok"])
+        self.assertFalse(run_check({**check, "followed_by": None}, LAW_XML)["ok"])
+        self.assertTrue(run_check({**check, "present": ["二"], "followed_by": None}, LAW_XML)["ok"])
+        result = run_check({**check, "absent": ["二"]}, LAW_XML)
+        self.assertEqual((result["ok"], result["unexpected"]), (False, ["二"]))
+
+    def test_duplicated_labels_fail(self):
+        doubled = LAW_XML.replace("<Sentence>二</Sentence>", "<Sentence>一の十</Sentence>")
+        check = {"kind": "table_rows", "table": "別表第二", "present": ["一の九"], "followed_by": "一の十", "absent": []}
+        result = run_check(check, doubled)
+        self.assertEqual((result["ok"], result["duplicated"]), (False, ["一の十"]))
 
     def test_missing_table_is_an_error_not_a_pass(self):
-        result = run_check({"kind": "table_rows", "table": "別表第三", "present": [], "absent": ["一"]}, LAW_XML)
+        result = run_check({"kind": "table_rows", "table": "別表第三", "present": [], "followed_by": None, "absent": ["一"]}, LAW_XML)
         self.assertEqual(result["ok"], False)
         self.assertIn("error", result)
 

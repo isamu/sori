@@ -164,31 +164,41 @@
     "前日の版": {
      "revision": "342AC0000000081_20261024_508AC0000000066",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "当日の版（342AC0000000081_20270401_508AC0000000064）": {
      "revision": "342AC0000000081_20270401_508AC0000000064",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "当日の版（342AC0000000081_20270401_508AC0000000051）": {
      "revision": "342AC0000000081_20270401_508AC0000000051",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "当日の版（342AC0000000081_20270401_508AC0000000031）": {
      "revision": "342AC0000000081_20270401_508AC0000000031",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "当日の版（342AC0000000081_20270401_507AC0000000087）": {
      "revision": "342AC0000000081_20270401_507AC0000000087",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "当日の版（342AC0000000081_20270401_506AC0000000060）": {
@@ -199,37 +209,49 @@
     "後の版（342AC0000000081_20310604_508AC0000000031）": {
      "revision": "342AC0000000081_20310604_508AC0000000031",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "後の版（342AC0000000081_20300619_507AC0000000074）": {
      "revision": "342AC0000000081_20300619_507AC0000000074",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "後の版（342AC0000000081_20291211_507AC0000000087）": {
      "revision": "342AC0000000081_20291211_507AC0000000087",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "後の版（342AC0000000081_20290331_508AC0000000032）": {
      "revision": "342AC0000000081_20290331_508AC0000000032",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "後の版（342AC0000000081_20281218_508AC0000000043）": {
      "revision": "342AC0000000081_20281218_508AC0000000043",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "後の版（342AC0000000081_20281211_507AC0000000087）": {
      "revision": "342AC0000000081_20281211_507AC0000000087",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "後の版（342AC0000000081_20281001_506AC0000000026）": {
@@ -240,19 +262,25 @@
     "後の版（342AC0000000081_20280604_508AC0000000031）": {
      "revision": "342AC0000000081_20280604_508AC0000000031",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "後の版（342AC0000000081_20271224_508AC0000000051）": {
      "revision": "342AC0000000081_20271224_508AC0000000051",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "後の版（342AC0000000081_20270722_508AC0000000064）": {
      "revision": "342AC0000000081_20270722_508AC0000000064",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "後の版（342AC0000000081_20270618_506AC0000000053）": {
@@ -263,7 +291,9 @@
     "後の版（342AC0000000081_20270601_507AC0000000082）": {
      "revision": "342AC0000000081_20270601_507AC0000000082",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     }
    }
@@ -275,31 +305,41 @@
     "前日の版": {
      "revision": "342AC0000000081_20261024_508AC0000000066",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "当日の版（342AC0000000081_20270401_508AC0000000064）": {
      "revision": "342AC0000000081_20270401_508AC0000000064",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "当日の版（342AC0000000081_20270401_508AC0000000051）": {
      "revision": "342AC0000000081_20270401_508AC0000000051",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "当日の版（342AC0000000081_20270401_508AC0000000031）": {
      "revision": "342AC0000000081_20270401_508AC0000000031",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "当日の版（342AC0000000081_20270401_507AC0000000087）": {
      "revision": "342AC0000000081_20270401_507AC0000000087",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "当日の版（342AC0000000081_20270401_506AC0000000060）": {
@@ -310,37 +350,49 @@
     "後の版（342AC0000000081_20310604_508AC0000000031）": {
      "revision": "342AC0000000081_20310604_508AC0000000031",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "後の版（342AC0000000081_20300619_507AC0000000074）": {
      "revision": "342AC0000000081_20300619_507AC0000000074",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "後の版（342AC0000000081_20291211_507AC0000000087）": {
      "revision": "342AC0000000081_20291211_507AC0000000087",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "後の版（342AC0000000081_20290331_508AC0000000032）": {
      "revision": "342AC0000000081_20290331_508AC0000000032",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "後の版（342AC0000000081_20281218_508AC0000000043）": {
      "revision": "342AC0000000081_20281218_508AC0000000043",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "後の版（342AC0000000081_20281211_507AC0000000087）": {
      "revision": "342AC0000000081_20281211_507AC0000000087",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "後の版（342AC0000000081_20281001_506AC0000000026）": {
@@ -351,19 +403,25 @@
     "後の版（342AC0000000081_20280604_508AC0000000031）": {
      "revision": "342AC0000000081_20280604_508AC0000000031",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "後の版（342AC0000000081_20271224_508AC0000000051）": {
      "revision": "342AC0000000081_20271224_508AC0000000051",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "後の版（342AC0000000081_20270722_508AC0000000064）": {
      "revision": "342AC0000000081_20270722_508AC0000000064",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     },
     "後の版（342AC0000000081_20270618_506AC0000000053）": {
@@ -374,7 +432,9 @@
     "後の版（342AC0000000081_20270601_507AC0000000082）": {
      "revision": "342AC0000000081_20270601_507AC0000000082",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": "二",
+     "duplicated": [],
      "unexpected": []
     }
    }
@@ -386,31 +446,41 @@
     "前日の版": {
      "revision": "425AC0000000027_20270117_508AC0000000056",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": null,
+     "duplicated": [],
      "unexpected": []
     },
     "後の版（425AC0000000027_20300619_507AC0000000074）": {
      "revision": "425AC0000000027_20300619_507AC0000000074",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": null,
+     "duplicated": [],
      "unexpected": []
     },
     "後の版（425AC0000000027_20290606_506AC0000000046）": {
      "revision": "425AC0000000027_20290606_506AC0000000046",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": null,
+     "duplicated": [],
      "unexpected": []
     },
     "後の版（425AC0000000027_20280716_508AC0000000056）": {
      "revision": "425AC0000000027_20280716_508AC0000000056",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": null,
+     "duplicated": [],
      "unexpected": []
     },
     "後の版（425AC0000000027_20280604_508AC0000000031）": {
      "revision": "425AC0000000027_20280604_508AC0000000031",
      "ok": true,
-     "missing": [],
+     "run_found": true,
+     "followed_by": null,
+     "duplicated": [],
      "unexpected": []
     }
    }

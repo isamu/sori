@@ -8,7 +8,7 @@ from egov_fetch import EGOV_DIR, LAWS
 from houan_count import CHAPTER
 from houan_fetch import RAW_PATH
 from houan_text import chapter_lines, html_to_text, split_articles
-from law_refs import check_reference, find_references, location_label, main_provision, revision_of
+from law_refs import check_reference, find_references, location_label, law_root, revision_of
 
 REFS_PATH = ROOT / "houan" / "refs.json"
 EGOV_LAW_URL = "https://laws.e-gov.go.jp/law/"
@@ -25,7 +25,7 @@ def title_of(name):
 def load_law(title, cache):
     if title not in cache:
         xml_text = (EGOV_DIR / f"{title}.xml").read_text(encoding="utf-8")
-        cache[title] = (main_provision(xml_text), revision_of(xml_text))
+        cache[title] = (law_root(xml_text), revision_of(xml_text))
     return cache[title]
 
 
@@ -34,8 +34,8 @@ def checked_rows(articles):
     for article in articles:
         for ref in find_references(article["text"], law_names()):
             title = title_of(ref["law"])
-            main, revision = load_law(title, cache)
-            result = check_reference(ref, main)
+            root, revision = load_law(title, cache)
+            result = check_reference(ref, root)
             rows.append({"bill_article": article["article"], "law": LAWS.get(title, title), "location": location_label(ref),
                          "cited": ref["cited"], **result, "url": EGOV_LAW_URL + revision["law_id"]})
     return rows, {LAWS.get(t, t): rev for t, (_, rev) in cache.items()}

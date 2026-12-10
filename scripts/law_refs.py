@@ -12,6 +12,7 @@ ITEM = rf"第([{KANJI_NUM}]+)号((?:の[{KANJI_NUM}]+)*)"
 SUBITEM1 = rf"([{IROHA}])"
 SUBITEM2 = r"\((\d+)\)"
 CHAIN = rf"(?:{ARTICLE})?(?:{PARAGRAPH})?(?:{ITEM})?(?:{SUBITEM1}(?![{IROHA}ー]))?(?:{SUBITEM2})?"
+APPENDIX = rf"(別表(?:第[{KANJI_NUM}]+(?:の[{KANJI_NUM}]+)*)?)?"
 LAW_NUMBER = r"（[^（）]*?(?:明治|大正|昭和|平成|令和)[^（）]*?法律第[^（）]*?号[^（）]*?）"
 RELATIVE = ("同法", "同条", "同項")
 TERM_MAX_CHARS = 20
@@ -38,13 +39,13 @@ def egov_num(main, branches):
 def law_pattern(law_names):
     names = sorted(law_names, key=len, reverse=True)
     alternatives = "|".join(re.escape(n) for n in names) + "|" + "|".join(RELATIVE)
-    return re.compile(rf"({alternatives})(?:{LAW_NUMBER})?{CHAIN}")
+    return re.compile(rf"({alternatives})(?:{LAW_NUMBER})?{APPENDIX}{CHAIN}")
 
 
 def parse_chain(m):
-    """マッチの条・項・号・イロハ・(1) を、無いものは None にして返す。"""
-    art, art_br, para, item, item_br, sub1, sub2 = m.group(2, 3, 4, 5, 6, 7, 8)
-    return {"article": egov_num(art, art_br or "") if art else None,
+    """マッチの別表・条・項・号・イロハ・(1) を、無いものは None にして返す。"""
+    appendix, art, art_br, para, item, item_br, sub1, sub2 = m.group(2, 3, 4, 5, 6, 7, 8, 9)
+    return {"appendix": appendix, "article": egov_num(art, art_br or "") if art else None,
             "paragraph": str(kanji_num(para)) if para else None,
             "item": egov_num(item, item_br or "") if item else None,
             "subitem1": sub1, "subitem2": sub2}
@@ -92,7 +93,7 @@ def find_references(text, law_names):
         chain = parse_chain(m)
         ref = resolve(m.group(1), chain, last_law, last_ref)
         last_law = ref["law"] if ref else last_law
-        names_a_provision = any(chain[k] for k in ("article", "paragraph", "item"))
+        names_a_provision = any(chain[k] for k in ("appendix", "article", "paragraph", "item"))
         cites_whole_law = m.group(1) not in RELATIVE and re.search(LAW_NUMBER, m.group(0)) is not None
         if ref is None or not (names_a_provision or cites_whole_law):
             continue
@@ -102,12 +103,22 @@ def find_references(text, law_names):
     return refs
 
 
-def main_provision(xml_text):
+def law_root(xml_text):
     root = ET.fromstring(xml_text)
-    found = root.find(".//MainProvision")
-    if found is None:
+    if root.find(".//MainProvision") is None:
         raise ValueError("MainProvision がない XML")
-    return found
+    return root
+
+
+def appendix_table(root, appendix):
+    """「別表第一」の題名の表。「別表第一の二」や後ろの（第何条関係）とは区別する。"""
+    def head(table):
+        return re.sub(r"\s+", "", "".join(table.findtext("AppdxTableTitle") or "")).split("（")[0]
+    return next((t for t in root.iter("AppdxTable") if head(t) == appendix), None)
+
+
+def starting_node(root, ref):
+    return appendix_table(root, ref["appendix"]) if ref.get("appendix") else root.find(".//MainProvision")
 
 
 def child_by_num(node, tag, num):
@@ -116,11 +127,13 @@ def child_by_num(node, tag, num):
     return next((c for c in node.iter(tag) if c.get("Num") == num), None)
 
 
-def locate(main, ref):
+def locate(root, ref):
     """参照が指す要素を返す。指す先が無ければ、どこで途切れたかを返す。"""
-    node = main
+    node = starting_node(root, ref)
+    if node is None:
+        return None, "appendix"
     for tag, key in (("Article", "article"), ("Paragraph", "paragraph"), ("Item", "item")):
-        if ref[key] is None and tag == "Paragraph" and ref["item"] is not None:
+        if ref[key] is None and tag == "Paragraph" and ref["item"] is not None and not ref.get("appendix"):
             node = child_by_num(node, "Paragraph", "1")
             continue
         found = child_by_num(node, tag, ref[key])
@@ -152,13 +165,13 @@ def cited_term(following, provision_text):
     match = re.match(r"(?:に規定する|の規定による|に掲げる)(.*)", following)
     if not match:
         return None
-    words = match.group(1)
+    words = re.split(r"をい[うい]|[、。（）]", match.group(1))[0]
     candidates = [words[:n] for n in range(min(TERM_MAX_CHARS, len(words)), 1, -1)]
     return next((c for c in candidates if c in provision_text), "")
 
 
-def check_reference(ref, main):
-    node, broken_at = locate(main, ref)
+def check_reference(ref, root):
+    node, broken_at = locate(root, ref)
     if node is None:
         return {"exists": False, "broken_at": broken_at, "term": None}
     return {"exists": True, "broken_at": None, "term": cited_term(ref["following"], node_text(node))}
@@ -175,7 +188,7 @@ def location_label(ref):
     def branch(num, unit):
         head, *rest = num.split("_")
         return f"第{head}{unit}" + "".join(f"の{r}" for r in rest)
-    parts = [branch(ref["article"], "条") if ref["article"] else "",
+    parts = [ref.get("appendix") or "", branch(ref["article"], "条") if ref["article"] else "",
              f"第{ref['paragraph']}項" if ref["paragraph"] else "",
              branch(ref["item"], "号") if ref["item"] else "",
              ref["subitem1"] or "", f"({ref['subitem2']})" if ref["subitem2"] else ""]

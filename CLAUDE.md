@@ -52,7 +52,7 @@ python3 build_pages.py sitemap        # site/sitemap.xml
 python3 -m unittest discover -s test -p 'test_*.py'   # by_year.py・events.py・site_nav.py・iryo_payload.py・iryo_model.js（node があれば）と、生成したページのリンクの検証
 python3 houan_fetch.py                # 法案本文を raw/houan/ へ
 python3 houan_count.py                # raw/houan/ → houan/counts.json（第3章の委任・評価語を条ごとに）
-python3 egov_fetch.py                 # e-Gov 法令 API から関係する法律の現行条文を raw/egov/ へ
+python3 egov_fetch.py                 # e-Gov 法令 API から関係する法律の現行条文を raw/egov/ へ（手元の版がいまの版と違えば取り直す）
 python3 houan_refs.py                 # 第3章が名指しで引く条・項・号を e-Gov の条文で確かめ houan/refs.json へ
 python3 houan_amendments.py           # 附則の書き換えの前提を施行日の前後の版で確かめ houan/amendments_result.json へ
 python3 houan_crosslaw.py             # houan/crosslaw.json の両側の引用を確かめ houan/crosslaw_result.json へ
