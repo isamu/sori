@@ -3,7 +3,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from houan_payload import LEAN_FILE, houan_payload, kind_counts, theorem_lines, theorem_links
+from build_pages import HOUAN_OTHER_LAWS
+from houan_payload import LEAN_CROSSLAW_FILE, LEAN_FILE, houan_payload, kind_counts, theorem_lines, theorem_links
 from houan_text import chapter_lines, count_terms, html_to_text, kanji_to_int, new_delegations, split_articles, totals
 
 LEAN_DIR = ROOT / "lean"
@@ -80,12 +81,12 @@ class ChapterTest(unittest.TestCase):
 class PayloadTest(unittest.TestCase):
     def test_theorem_lines_and_links(self):
         lines = theorem_lines("-- x\ntheorem a : True := trivial\n\ntheorem b_2 (n : Nat) : n = n := rfl\n")
-        self.assertEqual(lines, {"a": 2, "b_2": 4})
+        self.assertEqual(lines, {"a": (LEAN_FILE, 2), "b_2": (LEAN_FILE, 4)})
         self.assertTrue(theorem_links(["b_2"], lines)[0]["url"].endswith(f"{LEAN_FILE}#L4"))
 
     def test_unknown_theorem_raises(self):
         with self.assertRaises(ValueError):
-            theorem_links(["missing"], {"a": 1})
+            theorem_links(["missing"], {"a": (LEAN_FILE, 1)})
 
     def test_kind_counts_include_empty_kinds(self):
         kinds = [{"id": "x", "label": "X", "means": ""}, {"id": "y", "label": "Y", "means": ""}]
@@ -100,7 +101,9 @@ class PublishedHouanTest(unittest.TestCase):
     def test_page_matches_the_sources(self):
         page = (ROOT / "site" / "houan.html").read_text(encoding="utf-8")
         embedded = json.loads(re.search(r"const DATA = (.*?);\n", page).group(1).replace("<\\/", "</"))
-        expected = json.loads(json.dumps(houan_payload(self.findings, load("houan/counts.json"), self.lean), ensure_ascii=False))
+        crosslaw_lean = (ROOT / LEAN_CROSSLAW_FILE).read_text(encoding="utf-8")
+        other = [load(f"houan/{n}.json") for n in HOUAN_OTHER_LAWS]
+        expected = json.loads(json.dumps(houan_payload(self.findings, load("houan/counts.json"), self.lean, crosslaw_lean, other), ensure_ascii=False))
         self.assertEqual({k: v for k, v in embedded.items() if k != "generated"}, expected)
 
     def test_every_theorem_backs_a_finding(self):
