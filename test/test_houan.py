@@ -40,16 +40,20 @@ class DelegationCountTest(unittest.TestCase):
         self.assertEqual(new_delegations("同項中「内閣府令で定めるものを除く」とあるのは「いう」とする。", "内閣府令"), 0)
         self.assertEqual(new_delegations("これらの額を政令で定めるに当たり考慮すべき", "政令"), 0)
 
-    def test_order_excludes_other_ordinances(self):
-        self.assertEqual(new_delegations("総務省令で定める。内閣府令で定める。命令で定める。", "命令"), 1)
+    def test_kinds_do_not_overlap(self):
+        text = "政令で定める。総務省令で定める。内閣府令で定める。命令で定める。"
+        self.assertEqual({k: new_delegations(text, k) for k in ("政令", "内閣府令", "総務省令", "命令")},
+                         {"政令": 1, "内閣府令": 1, "総務省令": 1, "命令": 1})
 
     def test_empty_text(self):
         self.assertEqual(new_delegations("", "政令"), 0)
 
 
 class ChapterTest(unittest.TestCase):
-    TEXT = "\n".join(["目次", "　第三章　支給", "　　　第三章　支給", "　（見出し）", "第九条　政令で定める額", "２　正当な理由",
-                      "第十条　内閣府令で定める", "　　　第四章　検討等", "第三十六条　政令で定める"])
+    TEXT = "\n".join(["目次", "　第三章　支給", "　第四章　検討等", "　　　第二章　前の章", "第八条　政令で定める。正当な理由。にかかわらず",
+                      "　　　第三章　支給", "　（見出し）", "第九条　政令で定める額", "２　正当な理由",
+                      "３　同項中「第一項の規定にかかわらず」とあるのは「前項の規定にかかわらず」とする。",
+                      "第十条　内閣府令で定める。この限りでない。", "　　　第四章　検討等", "第三十六条　政令で定める"])
 
     def test_body_starts_after_the_table_of_contents(self):
         articles = split_articles(chapter_lines(self.TEXT, "第三章　支給", "第四章　検討等"))
@@ -60,6 +64,7 @@ class ChapterTest(unittest.TestCase):
         rows = count_terms(split_articles(chapter_lines(self.TEXT, "第三章　支給", "第四章　検討等")))
         self.assertEqual(totals(rows, "delegations"), {"政令": 1, "内閣府令": 1})
         self.assertEqual(totals(rows, "evaluative"), {"正当な理由": 1})
+        self.assertEqual(totals(rows, "priority"), {"この限りでない": 1})
         self.assertEqual(totals([], "delegations"), {})
 
     def test_missing_heading_raises(self):

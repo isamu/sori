@@ -49,8 +49,7 @@ def new_delegations(text, kind):
     """新しく委ねる言い回しだけを数える。読み替えで引用した「」の中、「〇項の（当該年度の）政令で定める」「当該政令で定める」のような指し直し、
     「政令で定めるに当たり」は数えない。"""
     unquoted = QUOTED.sub("", text)
-    other_ordinance = "(?<![府省])" if kind == "命令" else ""
-    hits = re.finditer(f"{other_ordinance}{kind}で定める(?!に当たり)", unquoted)
+    hits = re.finditer(f"{kind}で定める(?!に当たり)", unquoted)
     return sum(1 for m in hits if not BACK_REFERENCE.search(unquoted[max(0, m.start() - 8):m.start()]))
 
 
