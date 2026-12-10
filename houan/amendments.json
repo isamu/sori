@@ -16,7 +16,8 @@
    "paragraph": "10",
    "phrases": [
     "別表第一"
-   ]
+   ],
+   "instruction": "別表第一に次のように加える。"
   },
   {
    "id": "A19",
@@ -29,7 +30,8 @@
    "scope": "item",
    "paragraph": "1",
    "after": "35",
-   "next": null
+   "next": null,
+   "instruction": "第十条に次の一号を加える。"
   },
   {
    "id": "A20",
@@ -44,7 +46,8 @@
    "phrases": [
     "税理士法第五十六条",
     "及び同法第五十六条"
-   ]
+   ],
+   "instruction": "第七百四十七条の五第一項中「税理士法第五十六条」の下に「及び"
   },
   {
    "id": "A21a",
@@ -64,7 +67,8 @@
    "absent": [
     "一の十四"
    ],
-   "followed_by": "二"
+   "followed_by": "二",
+   "instruction": "別表第二中一の十三の項を一の十四の項とし、一の十の項から一の"
   },
   {
    "id": "A21b",
@@ -85,7 +89,8 @@
    "absent": [
     "一の十五"
    ],
-   "followed_by": "二"
+   "followed_by": "二",
+   "instruction": "別表第四中一の十四の項を一の十五の項とし、一の十の項から一の"
   },
   {
    "id": "A25",
@@ -101,7 +106,8 @@
    "absent": [
     "百三十八"
    ],
-   "followed_by": null
+   "followed_by": null,
+   "instruction": "別表に次のように加える。"
   },
   {
    "id": "A27a",
@@ -114,7 +120,8 @@
    "article": "4",
    "paragraph": "1",
    "after": "37",
-   "next": null
+   "next": null,
+   "instruction": "第四条第一項に次の一号を加える。"
   },
   {
    "id": "A27b",
@@ -127,7 +134,8 @@
    "article": "4",
    "paragraph": "3",
    "after": "27_7",
-   "next": "28"
+   "next": "28",
+   "instruction": "第四条第三項第二十七号の七の次に次の一号を加える。"
   },
   {
    "id": "A27c",
@@ -140,7 +148,8 @@
    "paragraph": "1",
    "phrases": [
     "及び"
-   ]
+   ],
+   "instruction": "第四十条第一項中「及び」を「、租税・社会保険料負担に関する総"
   },
   {
    "id": "A27d",
@@ -151,7 +160,8 @@
    "kind": "next_num",
    "scope": "article",
    "after": "41_2",
-   "next": "42"
+   "next": "42",
+   "instruction": "第四十一条の二の次に次の一条を加える。"
   },
   {
    "id": "A28a",
@@ -165,7 +175,8 @@
    "article": "2",
    "paragraph": "1",
    "after": "6",
-   "next": null
+   "next": null,
+   "instruction": "附則第二条第一項中第六号を第七号とし、第三号から第五号までを"
   },
   {
    "id": "A28b",
@@ -179,7 +190,8 @@
    "paragraph": "1",
    "phrases": [
     "昭和三十五年法律第百五号）"
-   ]
+   ],
+   "instruction": "附則第四条第一項中「昭和三十五年法律第百五号）」の下に「、租"
   }
  ],
  "out_of_scope": [

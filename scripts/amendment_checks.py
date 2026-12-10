@@ -5,6 +5,20 @@ import xml.etree.ElementTree as ET
 ROW_LABEL = re.compile(r"^([一二三四五六七八九十百千]+(?:の[一二三四五六七八九十百千]+)*)")
 
 
+AMENDING_ARTICLE = re.compile(
+    r"^第([一二三四五六七八九十]+)条　[^\n]*?の一部を次のように改正する。\n(.*?)(?=^　（|^第[一二三四五六七八九十]+条　|\Z)", re.M | re.S)
+INSTRUCTION = re.compile(r"^　　(?!　)((?:第|別表|附則)[^\n]*(?:改める|加える|削る)。)$", re.M)
+
+
+def amendment_instructions(supplementary_text, kanji_to_int):
+    """附則のうちほかの法律を書き換える条ごとに、改め文（「…を加える。」「…に改める。」の行）を並べる。
+
+    加える中身の行（「三十六　…」）と、加える条の中の改め文（字下げが一段深い）は除く。
+    """
+    return {f"附則第{kanji_to_int(m.group(1))}条": INSTRUCTION.findall(m.group(2))
+            for m in AMENDING_ARTICLE.finditer(supplementary_text)}
+
+
 def revision_at(revisions, date, same_day):
     """date の時点で効いている版。same_day が真なら、その日に施行される他の改正も入った版を選ぶ。
 

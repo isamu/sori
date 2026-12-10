@@ -3,7 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from amendment_checks import later_revisions, revision_at, row_labels, run_check, same_day_revisions
+from amendment_checks import amendment_instructions, later_revisions, revision_at, row_labels, run_check, same_day_revisions
 from houan_payload import LEAN_CROSSLAW_FILE, amendment_rows, theorem_lines
 from law_refs import WHOLE_LAW, check_reference, egov_num, find_references, kanji_num, location_label
 import xml.etree.ElementTree as ET
@@ -191,6 +191,24 @@ class AbsentTest(unittest.TestCase):
         self.assertIsNone(absent_ok({}, root))
 
 
+class AmendmentInstructionsTest(unittest.TestCase):
+    SUPP = "\n".join([
+        "第十八条　甲法の一部を次のように改正する。", "　　第十条に次の一号を加える。", "　　三十六　経費",
+        "　　第二条中「乙」を「丙」に改める。", "　（乙法の一部改正）",
+        "第十九条　乙法の一部を次のように改正する。", "　　附則第五条の次に次の一条を加える。", "　（見出し）",
+        "　第五条の二　次に掲げる。", "　　　第四条中「丁」を削る。", "　（経過措置）", "第二十条　前条の規定は施行する。"])
+
+    def test_instructions_per_article(self):
+        from houan_text import kanji_to_int
+        self.assertEqual(amendment_instructions(self.SUPP, kanji_to_int), {
+            "附則第18条": ["第十条に次の一号を加える。", "第二条中「乙」を「丙」に改める。"],
+            "附則第19条": ["附則第五条の次に次の一条を加える。"]})
+
+    def test_empty(self):
+        from houan_text import kanji_to_int
+        self.assertEqual(amendment_instructions("", kanji_to_int), {})
+
+
 class AmendmentRowsTest(unittest.TestCase):
     CHECK = {"id": "A", "supp": "附則", "law": "法", "effective": "2027-04-01", "purpose": "p"}
 
@@ -248,14 +266,19 @@ class PublishedCrossLawTest(unittest.TestCase):
             self.assertEqual(results[r["id"]]["absent_ok"], True if "law_absent" in r else None, r["id"])
 
     @unittest.skipUnless((ROOT / "raw" / "houan" / "g22209001.html").exists(), "法案本文が手元にない（houan_fetch.py）")
-    def test_every_supplementary_amendment_is_checked_or_excluded(self):
-        from houan_text import html_to_text
+    def test_every_amendment_instruction_has_one_check_or_is_excluded(self):
+        from houan_text import html_to_text, kanji_to_int
         text = html_to_text((ROOT / "raw" / "houan" / "g22209001.html").read_text(encoding="utf-8"))
-        supp = text[text.rfind("附　則"):]
-        amended = set(re.findall(r"^第([一二三四五六七八九十]+)条　[^\n]*?の一部を次のように改正する", supp, re.MULTILINE))
-        from houan_text import kanji_to_int
-        listed = {c["supp"] for c in self.amendments["checks"]} | {c["supp"] for c in self.amendments["out_of_scope"]}
-        self.assertEqual({f"附則第{kanji_to_int(k)}条" for k in amended}, listed)
+        instructions = amendment_instructions(text[text.rfind("附　則"):], kanji_to_int)
+        excluded = {x["supp"] for x in self.amendments["out_of_scope"]}
+        checked = {c["supp"] for c in self.amendments["checks"]}
+        self.assertEqual(set(instructions), excluded | checked)
+        self.assertFalse(excluded & checked)
+        for supp in checked:
+            prefixes = [c["instruction"] for c in self.amendments["checks"] if c["supp"] == supp]
+            matched = [[p for p in prefixes if line.startswith(p)] for line in instructions[supp]]
+            self.assertEqual(sorted(sum(matched, [])), sorted(prefixes), supp)
+            self.assertTrue(all(len(m) == 1 for m in matched), supp)
 
     def test_every_reference_resolves(self):
         refs = load("houan/refs.json")["refs"]
