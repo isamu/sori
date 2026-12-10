@@ -114,6 +114,9 @@ LAW_XML = """<Law><LawBody><MainProvision>
 <Article Num="747_5"><Paragraph Num="1"><ParagraphSentence><Sentence>国税通則法、税理士法第五十六条及び同法第五十六条の規定</Sentence></ParagraphSentence></Paragraph>
 <Paragraph Num="2"><ParagraphSentence><Sentence>税理士法第五十六条</Sentence></ParagraphSentence></Paragraph></Article>
 </MainProvision>
+<SupplProvision AmendLawNum="改正法"><Article Num="2"><Paragraph Num="1"><Item Num="9"><ItemSentence><Sentence>別</Sentence></ItemSentence></Item></Paragraph></Article></SupplProvision>
+<SupplProvision><Article Num="2"><Paragraph Num="1"><ParagraphSentence><Sentence>附則</Sentence></ParagraphSentence>
+<Item Num="5"><ItemSentence><Sentence>五号</Sentence></ItemSentence></Item><Item Num="6"><ItemSentence><Sentence>六号</Sentence></ItemSentence></Item></Paragraph></Article></SupplProvision>
 <AppdxTable><AppdxTableTitle>別表第二（第三十条の十一関係）</AppdxTableTitle><TableStruct><Table>
 <TableRow><TableColumn><Sentence>一の九</Sentence><Sentence>市町村長</Sentence></TableColumn><TableColumn><Sentence>事務</Sentence></TableColumn></TableRow>
 <TableRow><TableColumn><Sentence>一の十指定都市の長</Sentence></TableColumn><TableColumn><Sentence>事務</Sentence></TableColumn></TableRow>
@@ -156,11 +159,21 @@ class AmendmentCheckTest(unittest.TestCase):
         self.assertFalse(run_check({**check, "paragraph": None, "phrases": ["税理士法第五十六条"]}, LAW_XML)["ok"])
         self.assertIn("error", run_check({**check, "paragraph": "9"}, LAW_XML))
 
-    def test_last_item(self):
-        check = {"kind": "last_item", "article": "10", "expect_last": "35"}
+    def test_next_num_items(self):
+        check = {"kind": "next_num", "scope": "item", "article": "10", "paragraph": "1", "after": "35", "next": None}
         self.assertTrue(run_check(check, LAW_XML)["ok"])
-        self.assertEqual(run_check({**check, "expect_last": "36"}, LAW_XML)["last_item"], "35")
+        self.assertTrue(run_check({**check, "after": "1", "next": "35"}, LAW_XML)["ok"])
+        self.assertEqual(run_check({**check, "after": "1", "next": "2"}, LAW_XML)["next"], "35")
+        self.assertEqual(run_check({**check, "after": "36"}, LAW_XML)["after_found"], False)
         self.assertIn("error", run_check({**check, "article": "11"}, LAW_XML))
+
+    def test_next_num_articles_and_suppl(self):
+        check = {"kind": "next_num", "scope": "article", "after": "10", "next": "747_5"}
+        self.assertTrue(run_check(check, LAW_XML)["ok"])
+        self.assertFalse(run_check({**check, "next": None}, LAW_XML)["ok"])
+        suppl = {"kind": "next_num", "scope": "item", "suppl": True, "article": "2", "paragraph": "1", "after": "6", "next": None}
+        self.assertTrue(run_check(suppl, LAW_XML)["ok"])
+        self.assertTrue(run_check({"kind": "phrase", "suppl": True, "article": "2", "paragraph": "1", "phrases": ["六号"]}, LAW_XML)["ok"])
 
 
 class AmendmentRowsTest(unittest.TestCase):
@@ -217,6 +230,16 @@ class PublishedCrossLawTest(unittest.TestCase):
         for r in relations["relations"]:
             self.assertIn(r["kind"], kinds, r["id"])
             self.assertTrue(results[r["id"]]["bill_quote_found"] and results[r["id"]]["law_quote_found"], r["id"])
+
+    @unittest.skipUnless((ROOT / "raw" / "houan" / "g22209001.html").exists(), "法案本文が手元にない（houan_fetch.py）")
+    def test_every_supplementary_amendment_is_checked_or_excluded(self):
+        from houan_text import html_to_text
+        text = html_to_text((ROOT / "raw" / "houan" / "g22209001.html").read_text(encoding="utf-8"))
+        supp = text[text.rfind("附　則"):]
+        amended = set(re.findall(r"^第([一二三四五六七八九十]+)条　[^\n]*?の一部を次のように改正する", supp, re.MULTILINE))
+        from houan_text import kanji_to_int
+        listed = {c["supp"] for c in self.amendments["checks"]} | {c["supp"] for c in self.amendments["out_of_scope"]}
+        self.assertEqual({f"附則第{kanji_to_int(k)}条" for k in amended}, listed)
 
     def test_every_reference_resolves(self):
         refs = load("houan/refs.json")["refs"]

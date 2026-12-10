@@ -131,6 +131,7 @@
         <p class="mt-1 text-xs text-muted dark:text-mutedd">確かめた版 {{ a.versions_checked }}<span v-if="a.versions_unavailable">。ほかに e-Gov が本文を出していない版が {{ a.versions_unavailable }} あり、そこは確かめられていない</span><span v-if="a.current_ok === false">。いまの版には書き換える文言がまだなく、施行日を本則より遅らせてあることで初めてかみ合う</span>。</p>
       </li>
     </ul>
+    <p class="mt-3 text-sm">附則でほかの法律を書き換えている条のうち、次は支援金と関わらないので確かめていません。<template v-for="(x, i) in other.amendments_out_of_scope" :key="x.supp"><span v-if="i">／</span>{{ x.supp }}（{{ x.law }}。{{ x.reason }}）</template>。</p>
     <p class="mt-3 text-sm">施行日のかみ合いの Lean の定理：
       <template v-for="(t, i) in other.amendment_theorems" :key="t.name"><span v-if="i">、</span><a class="font-mono text-link underline-offset-2 hover:underline dark:text-linkd" :href="t.url">{{ t.name }}</a></template>
     </p>

@@ -53,7 +53,7 @@ def other_laws_payload(refs, amendments, amendment_results, crosslaw, crosslaw_r
             "refs_cite_term": sum(1 for r in refs["refs"] if r["term"] is not None),
             "refs_term_found": sum(1 for r in refs["refs"] if r["term"]), "refs_laws": sorted({r["law"] for r in refs["refs"]}),
             "amendments": amendment_rows(amendments["checks"], amendment_results["results"]),
-            "amendments_checked": amendment_results["checked"], "amendment_theorems": theorem_links(amendments["theorems"], lines),
+            "amendments_out_of_scope": amendments["out_of_scope"], "amendments_checked": amendment_results["checked"], "amendment_theorems": theorem_links(amendments["theorems"], lines),
             "relation_kinds": kind_counts(crosslaw["kinds"], relations), "relations": relations}
 
 

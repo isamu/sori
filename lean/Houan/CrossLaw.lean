@@ -21,6 +21,10 @@ inductive Provision where
   | spouseFiling
   /-- 第29条（第一号法定受託事務） -/
   | delegatedDuty
+  /-- 支援金の政策と支給を担う国の組織（内閣府の所掌、総合調整本部） -/
+  | nationalAdministration
+  /-- 附則第5条（支給円滑化特別交付金。支援金の費用を市町村に補う） -/
+  | smoothingGrant
   deriving DecidableEq, Repr
 
 def provisionStart : Provision → Date
@@ -29,7 +33,7 @@ def provisionStart : Provision → Date
 
 /-- 附則の書き換え。名前は houan/amendments.json の id。 -/
 inductive Amendment where
-  | A18 | A19 | A20 | A21 | A25
+  | A18 | A19 | A20 | A21 | A25 | A27 | A28
   deriving DecidableEq, Repr
 
 def amendmentStart : Amendment → Date
@@ -42,8 +46,11 @@ def needs : Provision → List Amendment
   | .nationalShare => [.A19]
   | .spouseFiling => [.A25, .A20]
   | .delegatedDuty => [.A18]
+  | .nationalAdministration => [.A27]
+  | .smoothingGrant => [.A28]
 
-def allProvisions : List Provision := [.certification, .nationalShare, .spouseFiling, .delegatedDuty]
+def allProvisions : List Provision :=
+  [.certification, .nationalShare, .spouseFiling, .delegatedDuty, .nationalAdministration, .smoothingGrant]
 
 /-- 規定が施行される日には、それが必要とする書き換えがすべて施行されている。 -/
 theorem x1_amendments_in_force_in_time :

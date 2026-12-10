@@ -40,21 +40,37 @@ def main_provision(root):
     return found
 
 
-def article(root, num):
-    found = next((a for a in main_provision(root).iter("Article") if a.get("Num") == num), None)
+def original_suppl_provision(root):
+    """制定時の附則（改正法の附則は AmendLawNum を持つので除く）。"""
+    found = next((s for s in root.iter("SupplProvision") if not s.get("AmendLawNum")), None)
     if found is None:
-        raise ValueError(f"第{num}条がない")
+        raise ValueError("制定時の附則がない XML")
     return found
 
 
-def paragraph_text(root, article_num, paragraph_num):
-    art = article(root, article_num)
+def provision(root, suppl):
+    return original_suppl_provision(root) if suppl else main_provision(root)
+
+
+def article(root, num, suppl=False):
+    found = next((a for a in provision(root, suppl).iter("Article") if a.get("Num") == num), None)
+    if found is None:
+        raise ValueError(f"{'附則' if suppl else ''}第{num}条がない")
+    return found
+
+
+def paragraph(root, article_num, paragraph_num, suppl=False):
+    art = article(root, article_num, suppl)
     if paragraph_num is None:
-        return squeeze("".join(art.itertext()))
+        return art
     para = next((p for p in art.iter("Paragraph") if p.get("Num") == paragraph_num), None)
     if para is None:
         raise ValueError(f"第{article_num}条第{paragraph_num}項がない")
-    return squeeze("".join(para.itertext()))
+    return para
+
+
+def paragraph_text(root, article_num, paragraph_num, suppl=False):
+    return squeeze("".join(paragraph(root, article_num, paragraph_num, suppl).itertext()))
 
 
 def table_title_matches(title, wanted):
@@ -77,15 +93,26 @@ def row_labels(root, table):
 
 
 def check_phrase(root, check):
-    text = paragraph_text(root, check["article"], check.get("paragraph"))
+    text = paragraph_text(root, check["article"], check.get("paragraph"), check.get("suppl", False))
     counts = {p: text.count(p) for p in check["phrases"]}
     return all(n == 1 for n in counts.values()), {"counts": counts}
 
 
-def check_last_item(root, check):
-    items = [i.get("Num") for i in article(root, check["article"]).iter("Item")]
-    last = items[-1] if items else None
-    return last == check["expect_last"], {"last_item": last}
+def numbers_in(root, check):
+    """check の scope（item なら条・項の中の号、article なら本則の条）の Num を並び順に。"""
+    if check["scope"] == "article":
+        return [a.get("Num") for a in provision(root, check.get("suppl", False)).iter("Article")]
+    return [i.get("Num") for i in paragraph(root, check["article"], check.get("paragraph"), check.get("suppl", False)).findall("Item")]
+
+
+def check_next_num(root, check):
+    """after の次が next（null なら after が最後）。「○の次に一号を加える」「一号を加える」の前提。"""
+    nums = numbers_in(root, check)
+    if check["after"] not in nums:
+        return False, {"after_found": False, "next": None}
+    i = nums.index(check["after"])
+    following = nums[i + 1] if i + 1 < len(nums) else None
+    return following == check["next"], {"after_found": True, "next": following}
 
 
 def run_position(labels, run):
@@ -104,7 +131,7 @@ def check_table_rows(root, check):
     return ok, {"run_found": start is not None, "followed_by": after, "duplicated": duplicated, "unexpected": unexpected}
 
 
-CHECKS = {"phrase": check_phrase, "last_item": check_last_item, "table_rows": check_table_rows}
+CHECKS = {"phrase": check_phrase, "next_num": check_next_num, "table_rows": check_table_rows}
 
 
 def run_check(check, xml_text):

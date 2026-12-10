@@ -84,22 +84,26 @@
     "前日の版": {
      "revision": "323AC0000000109_20260603_508AC0000000027",
      "ok": true,
-     "last_item": "35"
+     "after_found": true,
+     "next": null
     },
     "当日の版（323AC0000000109_20270401_508AC0000000031）": {
      "revision": "323AC0000000109_20270401_508AC0000000031",
      "ok": true,
-     "last_item": "35"
+     "after_found": true,
+     "next": null
     },
     "当日の版（323AC0000000109_20270401_508AC0000000027）": {
      "revision": "323AC0000000109_20270401_508AC0000000027",
      "ok": true,
-     "last_item": "35"
+     "after_found": true,
+     "next": null
     },
     "後の版（323AC0000000109_20281211_507AC0000000087）": {
      "revision": "323AC0000000109_20281211_507AC0000000087",
      "ok": true,
-     "last_item": "35"
+     "after_found": true,
+     "next": null
     }
    }
   },
@@ -482,6 +486,105 @@
      "followed_by": null,
      "duplicated": [],
      "unexpected": []
+    }
+   }
+  },
+  {
+   "id": "A27a",
+   "law_id": "411AC0000000089",
+   "versions": {
+    "前日の版": {
+     "revision": "411AC0000000089_20261102_508AC0000000062",
+     "ok": true,
+     "after_found": true,
+     "next": null
+    },
+    "後の版（411AC0000000089_20270616_508AC0000000039）": {
+     "revision": "411AC0000000089_20270616_508AC0000000039",
+     "ok": true,
+     "after_found": true,
+     "next": null
+    }
+   }
+  },
+  {
+   "id": "A27b",
+   "law_id": "411AC0000000089",
+   "versions": {
+    "前日の版": {
+     "revision": "411AC0000000089_20261102_508AC0000000062",
+     "ok": true,
+     "after_found": true,
+     "next": "28"
+    },
+    "後の版（411AC0000000089_20270616_508AC0000000039）": {
+     "revision": "411AC0000000089_20270616_508AC0000000039",
+     "ok": true,
+     "after_found": true,
+     "next": "28"
+    }
+   }
+  },
+  {
+   "id": "A27c",
+   "law_id": "411AC0000000089",
+   "versions": {
+    "前日の版": {
+     "revision": "411AC0000000089_20261102_508AC0000000062",
+     "ok": true,
+     "counts": {
+      "及び": 1
+     }
+    },
+    "後の版（411AC0000000089_20270616_508AC0000000039）": {
+     "revision": "411AC0000000089_20270616_508AC0000000039",
+     "ok": true,
+     "counts": {
+      "及び": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "A27d",
+   "law_id": "411AC0000000089",
+   "versions": {
+    "前日の版": {
+     "revision": "411AC0000000089_20261102_508AC0000000062",
+     "ok": true,
+     "after_found": true,
+     "next": "42"
+    },
+    "後の版（411AC0000000089_20270616_508AC0000000039）": {
+     "revision": "411AC0000000089_20270616_508AC0000000039",
+     "ok": true,
+     "after_found": true,
+     "next": "42"
+    }
+   }
+  },
+  {
+   "id": "A28a",
+   "law_id": "411AC0000000091",
+   "versions": {
+    "前日の版": {
+     "revision": "411AC0000000091_20261102_508AC0000000062",
+     "ok": true,
+     "after_found": true,
+     "next": null
+    }
+   }
+  },
+  {
+   "id": "A28b",
+   "law_id": "411AC0000000091",
+   "versions": {
+    "前日の版": {
+     "revision": "411AC0000000091_20261102_508AC0000000062",
+     "ok": true,
+     "counts": {
+      "昭和三十五年法律第百五号）": 1
+     }
     }
    }
   }
