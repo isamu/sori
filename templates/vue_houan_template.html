@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>法案の矛盾を Lean で数える</title>
+<meta name="description" content="審議中の法案（第222回国会 閣法第1号）の就業者負担軽減支援金の章を、定理証明支援系 Lean 4 で論理式に書き直し、矛盾・あいまいな点・政令への委任がどれくらいあるかを数えました。">
+<link rel="canonical" href="https://isamu.github.io/sori/houan.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="総理の１年">
+<meta property="og:title" content="法案の矛盾を Lean で数える">
+<meta property="og:description" content="就業者負担軽減支援金の章を Lean 4 で検査。矛盾は見つからず、あいまいな点が 3 つ、誰がもらえるかの線はすべて政令まかせでした。">
+<meta property="og:url" content="https://isamu.github.io/sori/houan.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="法案の矛盾を Lean で数える">
+<meta name="twitter:description" content="就業者負担軽減支援金の章を Lean 4 で検査。矛盾は見つからず、あいまいな点が 3 つ、誰がもらえるかの線はすべて政令まかせでした。">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"法案の矛盾を Lean で数える","inLanguage":"ja","url":"https://isamu.github.io/sori/houan.html","about":"第222回国会 閣法第1号 第3章 就業者負担軽減支援金の支給"}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+/* Tailwind theme only: paper and ink tokens shared with the other pages, and the typeface. */
+@theme {
+  --color-paper: #ffffff; --color-paperd: #0d1117; --color-panel: #f6f8fa; --color-paneld: #161b22;
+  --color-ink: #1f2328; --color-inkd: #e6edf3; --color-muted: #59636e; --color-mutedd: #8b949e; --color-rule: #d1d9e0; --color-ruled: #30363d;
+  --color-link: #0969da; --color-linkd: #4493f8;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+}
+/* v-cloak cannot be a utility: it must hide the raw template until Vue mounts. */
+@layer base { [v-cloak] { display: none; } }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+</head>
+<body class="m-0 bg-paper font-sans text-[15px] leading-relaxed text-ink dark:bg-paperd dark:text-inkd">
+<div id="app" v-cloak class="mx-auto max-w-[760px] px-4 pt-6 pb-12">
+
+  <header class="border-b border-rule pb-4 dark:border-ruled">
+    <h1 class="text-2xl font-semibold leading-tight">法案の矛盾を Lean で数える</h1>
+    <p class="mt-2">国会で審議中の法案を、定理証明支援系の Lean 4 で論理式に書き直し、矛盾やあいまいな点がどれくらいあるかを数えました。対象は{{ bill.number }}「{{ bill.title }}」のうち、{{ bill.scope }}です（{{ bill.status_checked }} 時点で{{ bill.status }}）。</p>
+  </header>
+
+  <section class="mt-8" aria-labelledby="s1">
+    <h2 id="s1" class="text-lg font-semibold">1. 数えた結果</h2>
+    <ul class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+      <li v-for="k in kinds" :key="k.id" class="rounded-md border border-rule px-3 py-2 dark:border-ruled">
+        <div class="text-sm text-muted dark:text-mutedd">{{ k.label }}</div>
+        <div class="text-2xl font-semibold tabular-nums">{{ k.id === 'delegation' ? delegationTotal : k.count }}</div>
+        <div v-if="k.id === 'delegation'" class="text-xs text-muted dark:text-mutedd">政令 {{ delegations['政令'] || 0 }}・内閣府令 {{ delegations['内閣府令'] || 0 }}（条文から数えた）</div>
+      </li>
+    </ul>
+    <p class="mt-4 rounded-md bg-panel px-4 py-3 dark:bg-paneld">矛盾、つまりどう読んでも両立しない規定は見つかりませんでした。内閣法制局の審査を通った法案なので、予想どおりです。代わりに、読み方で受け取れるかどうかが変わる「あいまい」な点が {{ countOf('ambiguous') }} つ見つかりました。また、誰がもらえるか・いくらもらえるかの線は、法律では決まらず、すべて政令に任されていました。</p>
+    <p class="mt-3 text-sm text-muted dark:text-mutedd">「矛盾 0」は、書き直した範囲で探して見つからなかったという意味で、矛盾がないことを証明したわけではありません。このほか「正当な理由」のような、場合ごとに判断が要る言葉が {{ evaluativeTotal }} か所、「にかかわらず」「この限りでない」で優先を決めている所が {{ priorityTotal }} か所ありました（4 章）。</p>
+  </section>
+
+  <section class="mt-10" aria-labelledby="s2">
+    <h2 id="s2" class="text-lg font-semibold">2. 数え方</h2>
+    <p class="mt-2">条文の一つひとつを、人・所得・日付・年度についての条件として Lean で書き、次の区分に振り分けました。「委任」以外は、Lean が証明を検査した定理が裏付けです（定理 {{ theoremCount }} 個）。</p>
+    <dl class="mt-3 divide-y divide-rule border-y border-rule dark:divide-ruled dark:border-ruled">
+      <div v-for="k in kinds" :key="k.id" class="grid grid-cols-[9em_1fr] gap-2 py-2 text-sm">
+        <dt class="font-semibold">{{ k.label }}</dt><dd>{{ k.means }}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="mt-10" aria-labelledby="s3">
+    <h2 id="s3" class="text-lg font-semibold">3. 見つかったこと</h2>
+    <article v-for="f in findings" :key="f.id" class="mt-5 rounded-md border border-rule p-4 dark:border-ruled">
+      <div class="flex flex-wrap items-baseline gap-x-2 text-sm">
+        <span class="rounded px-1.5 py-0.5 text-xs font-semibold" :class="KIND_COLORS[f.kind]">{{ labelOf(f.kind) }}</span>
+        <span class="text-muted dark:text-mutedd">{{ f.articles }}</span>
+      </div>
+      <h3 class="mt-1 font-semibold">{{ f.title }}</h3>
+      <blockquote class="mt-2 border-l-4 border-rule pl-3 text-sm text-muted dark:border-ruled dark:text-mutedd">{{ f.quote }}</blockquote>
+      <p class="mt-2">{{ f.reading }}</p>
+      <p class="mt-2 text-sm">Lean の定理：
+        <template v-for="(t, i) in f.theorems" :key="t.name"><span v-if="i">、</span><a class="font-mono text-link underline-offset-2 hover:underline dark:text-linkd" :href="t.url">{{ t.name }}</a></template>
+      </p>
+    </article>
+  </section>
+
+  <section class="mt-10" aria-labelledby="s4">
+    <h2 id="s4" class="text-lg font-semibold">4. 条文から機械的に数えたもの</h2>
+    <p class="mt-2">第 9 条〜第 35 条の本文で、新しく政令・内閣府令に任せている言い回しを条ごとに数えました。読み替えの「」の中、「前条第一項の政令で定める日」のように前に任せたものを指し直す所、「政令で定めるに当たり」は数えていません。</p>
+    <table class="mt-3 w-full text-sm tabular-nums">
+      <thead><tr class="border-b border-rule text-left dark:border-ruled"><th class="py-1 font-semibold">条</th><th class="py-1 text-right font-semibold">政令</th><th class="py-1 text-right font-semibold">内閣府令</th></tr></thead>
+      <tbody>
+        <tr v-for="r in delegationRows" :key="r.article" class="border-b border-rule dark:border-ruled">
+          <td class="py-1">第 {{ r.article }} 条</td><td class="py-1 text-right">{{ r['政令'] || '' }}</td><td class="py-1 text-right">{{ r['内閣府令'] || '' }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="mt-4">場合ごとに判断が要る言葉（Lean では中身を決めずに置くしかないもの）：</p>
+    <ul class="mt-1 flex flex-wrap gap-x-4 text-sm">
+      <li v-for="(n, term) in evaluative" :key="term">「{{ term }}」{{ n }}</li>
+    </ul>
+    <p class="mt-3">優先を決める言い回し：</p>
+    <ul class="mt-1 flex flex-wrap gap-x-4 text-sm">
+      <li v-for="(n, term) in priority" :key="term">「{{ term }}」{{ n }}</li>
+    </ul>
+  </section>
+
+  <section class="mt-10" aria-labelledby="s5">
+    <h2 id="s5" class="text-lg font-semibold">5. Lean が保証すること、しないこと</h2>
+    <p class="mt-2">Lean が保証するのは「こちらが書いた論理式のもとで、定理が正しい」ことだけです。論理式が条文を正しく写しているかは、人が読んで確かめるしかありません。たとえば F2 は、第28条の「前年の合計所得金額」を届け出る本人の所得と読んだうえでの結果です。</p>
+    <p class="mt-2">対象外：{{ bill.out_of_scope }}。条文が引いている所得税法・地方税法などの中身にも立ち入っていません。</p>
+    <p class="mt-2">ソースは <a class="text-link underline-offset-2 hover:underline dark:text-linkd" :href="leanUrl">lean/</a> にあります。手元で確かめるには、<code class="font-mono text-sm">elan</code> を入れて <code class="font-mono text-sm">cd lean &amp;&amp; lake build</code> を実行します。</p>
+  </section>
+
+  <footer class="mt-12 border-t border-rule pt-4 text-xs text-muted dark:border-ruled dark:text-mutedd">
+    <p>出典: 衆議院「<a class="text-link underline-offset-2 hover:underline dark:text-linkd" :href="bill.url">{{ bill.number }} 提出時法律案</a>」（{{ bill.status_checked }} に確認）。条文の読みと形式化は AI がしており、間違いがありうるので、使うときは条文で確かめてください。</p>
+    <p class="mt-2">作成 {{ generated }}。<a class="text-link underline-offset-2 hover:underline dark:text-linkd" href="https://github.com/isamu/sori">ソース（GitHub）</a>。コードとページは MIT ライセンス。</p>
+__SITE_NAV__
+  </footer>
+</div>
+
+<script>
+const DATA = __DATA__;
+const { createApp } = Vue;
+
+const KIND_COLORS = {
+  contradiction: 'bg-rose-100 text-rose-800 dark:bg-rose-900 dark:text-rose-100',
+  ambiguous: 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-100',
+  shift: 'bg-violet-100 text-violet-800 dark:bg-violet-900 dark:text-violet-100',
+  resolved: 'bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-100',
+  consistent: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-100',
+  delegation: 'bg-stone-200 text-stone-800 dark:bg-stone-700 dark:text-stone-100',
+};
+const sum = obj => Object.values(obj).reduce((a, b) => a + b, 0);
+
+createApp({
+  setup() {
+    const labelOf = id => DATA.kinds.find(k => k.id === id).label;
+    const countOf = id => DATA.kinds.find(k => k.id === id).count;
+    return { bill: DATA.bill, kinds: DATA.kinds, findings: DATA.findings, delegations: DATA.delegations,
+             delegationRows: DATA.delegation_rows, evaluative: DATA.evaluative, priority: DATA.priority,
+             delegationTotal: sum(DATA.delegations), evaluativeTotal: sum(DATA.evaluative), priorityTotal: sum(DATA.priority),
+             theoremCount: DATA.theorem_count, leanUrl: DATA.lean_url, generated: DATA.generated, KIND_COLORS, labelOf, countOf };
+  },
+}).mount('#app');
+</script>
+</body>
+</html>

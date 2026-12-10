@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>法案の矛盾を Lean で数える</title>
+<meta name="description" content="審議中の法案（第222回国会 閣法第1号）の就業者負担軽減支援金の章を、定理証明支援系 Lean 4 で論理式に書き直し、矛盾・あいまいな点・政令への委任がどれくらいあるかを数えました。">
+<link rel="canonical" href="https://isamu.github.io/sori/houan.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="総理の１年">
+<meta property="og:title" content="法案の矛盾を Lean で数える">
+<meta property="og:description" content="就業者負担軽減支援金の章を Lean 4 で検査。矛盾は見つからず、あいまいな点が 3 つ、誰がもらえるかの線はすべて政令まかせでした。">
+<meta property="og:url" content="https://isamu.github.io/sori/houan.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="法案の矛盾を Lean で数える">
+<meta name="twitter:description" content="就業者負担軽減支援金の章を Lean 4 で検査。矛盾は見つからず、あいまいな点が 3 つ、誰がもらえるかの線はすべて政令まかせでした。">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"法案の矛盾を Lean で数える","inLanguage":"ja","url":"https://isamu.github.io/sori/houan.html","about":"第222回国会 閣法第1号 第3章 就業者負担軽減支援金の支給"}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+/* Tailwind theme only: paper and ink tokens shared with the other pages, and the typeface. */
+@theme {
+  --color-paper: #ffffff; --color-paperd: #0d1117; --color-panel: #f6f8fa; --color-paneld: #161b22;
+  --color-ink: #1f2328; --color-inkd: #e6edf3; --color-muted: #59636e; --color-mutedd: #8b949e; --color-rule: #d1d9e0; --color-ruled: #30363d;
+  --color-link: #0969da; --color-linkd: #4493f8;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+}
+/* v-cloak cannot be a utility: it must hide the raw template until Vue mounts. */
+@layer base { [v-cloak] { display: none; } }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+</head>
+<body class="m-0 bg-paper font-sans text-[15px] leading-relaxed text-ink dark:bg-paperd dark:text-inkd">
+<div id="app" v-cloak class="mx-auto max-w-[760px] px-4 pt-6 pb-12">
+
+  <header class="border-b border-rule pb-4 dark:border-ruled">
+    <h1 class="text-2xl font-semibold leading-tight">法案の矛盾を Lean で数える</h1>
+    <p class="mt-2">国会で審議中の法案を、定理証明支援系の Lean 4 で論理式に書き直し、矛盾やあいまいな点がどれくらいあるかを数えました。対象は{{ bill.number }}「{{ bill.title }}」のうち、{{ bill.scope }}です（{{ bill.status_checked }} 時点で{{ bill.status }}）。</p>
+  </header>
+
+  <section class="mt-8" aria-labelledby="s1">
+    <h2 id="s1" class="text-lg font-semibold">1. 数えた結果</h2>
+    <ul class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+      <li v-for="k in kinds" :key="k.id" class="rounded-md border border-rule px-3 py-2 dark:border-ruled">
+        <div class="text-sm text-muted dark:text-mutedd">{{ k.label }}</div>
+        <div class="text-2xl font-semibold tabular-nums">{{ k.id === 'delegation' ? delegationTotal : k.count }}</div>
+        <div v-if="k.id === 'delegation'" class="text-xs text-muted dark:text-mutedd">政令 {{ delegations['政令'] || 0 }}・内閣府令 {{ delegations['内閣府令'] || 0 }}（条文から数えた）</div>
+      </li>
+    </ul>
+    <p class="mt-4 rounded-md bg-panel px-4 py-3 dark:bg-paneld">矛盾、つまりどう読んでも両立しない規定は見つかりませんでした。内閣法制局の審査を通った法案なので、予想どおりです。代わりに、読み方で受け取れるかどうかが変わる「あいまい」な点が {{ countOf('ambiguous') }} つ見つかりました。また、誰がもらえるか・いくらもらえるかの線は、法律では決まらず、すべて政令に任されていました。</p>
+    <p class="mt-3 text-sm text-muted dark:text-mutedd">「矛盾 0」は、書き直した範囲で探して見つからなかったという意味で、矛盾がないことを証明したわけではありません。このほか「正当な理由」のような、場合ごとに判断が要る言葉が {{ evaluativeTotal }} か所、「にかかわらず」「この限りでない」で優先を決めている所が {{ priorityTotal }} か所ありました（4 章）。</p>
+  </section>
+
+  <section class="mt-10" aria-labelledby="s2">
+    <h2 id="s2" class="text-lg font-semibold">2. 数え方</h2>
+    <p class="mt-2">条文の一つひとつを、人・所得・日付・年度についての条件として Lean で書き、次の区分に振り分けました。「委任」以外は、Lean が証明を検査した定理が裏付けです（定理 {{ theoremCount }} 個）。</p>
+    <dl class="mt-3 divide-y divide-rule border-y border-rule dark:divide-ruled dark:border-ruled">
+      <div v-for="k in kinds" :key="k.id" class="grid grid-cols-[9em_1fr] gap-2 py-2 text-sm">
+        <dt class="font-semibold">{{ k.label }}</dt><dd>{{ k.means }}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="mt-10" aria-labelledby="s3">
+    <h2 id="s3" class="text-lg font-semibold">3. 見つかったこと</h2>
+    <article v-for="f in findings" :key="f.id" class="mt-5 rounded-md border border-rule p-4 dark:border-ruled">
+      <div class="flex flex-wrap items-baseline gap-x-2 text-sm">
+        <span class="rounded px-1.5 py-0.5 text-xs font-semibold" :class="KIND_COLORS[f.kind]">{{ labelOf(f.kind) }}</span>
+        <span class="text-muted dark:text-mutedd">{{ f.articles }}</span>
+      </div>
+      <h3 class="mt-1 font-semibold">{{ f.title }}</h3>
+      <blockquote class="mt-2 border-l-4 border-rule pl-3 text-sm text-muted dark:border-ruled dark:text-mutedd">{{ f.quote }}</blockquote>
+      <p class="mt-2">{{ f.reading }}</p>
+      <p class="mt-2 text-sm">Lean の定理：
+        <template v-for="(t, i) in f.theorems" :key="t.name"><span v-if="i">、</span><a class="font-mono text-link underline-offset-2 hover:underline dark:text-linkd" :href="t.url">{{ t.name }}</a></template>
+      </p>
+    </article>
+  </section>
+
+  <section class="mt-10" aria-labelledby="s4">
+    <h2 id="s4" class="text-lg font-semibold">4. 条文から機械的に数えたもの</h2>
+    <p class="mt-2">第 9 条〜第 35 条の本文で、新しく政令・内閣府令に任せている言い回しを条ごとに数えました。読み替えの「」の中、「前条第一項の政令で定める日」のように前に任せたものを指し直す所、「政令で定めるに当たり」は数えていません。</p>
+    <table class="mt-3 w-full text-sm tabular-nums">
+      <thead><tr class="border-b border-rule text-left dark:border-ruled"><th class="py-1 font-semibold">条</th><th class="py-1 text-right font-semibold">政令</th><th class="py-1 text-right font-semibold">内閣府令</th></tr></thead>
+      <tbody>
+        <tr v-for="r in delegationRows" :key="r.article" class="border-b border-rule dark:border-ruled">
+          <td class="py-1">第 {{ r.article }} 条</td><td class="py-1 text-right">{{ r['政令'] || '' }}</td><td class="py-1 text-right">{{ r['内閣府令'] || '' }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="mt-4">場合ごとに判断が要る言葉（Lean では中身を決めずに置くしかないもの）：</p>
+    <ul class="mt-1 flex flex-wrap gap-x-4 text-sm">
+      <li v-for="(n, term) in evaluative" :key="term">「{{ term }}」{{ n }}</li>
+    </ul>
+    <p class="mt-3">優先を決める言い回し：</p>
+    <ul class="mt-1 flex flex-wrap gap-x-4 text-sm">
+      <li v-for="(n, term) in priority" :key="term">「{{ term }}」{{ n }}</li>
+    </ul>
+  </section>
+
+  <section class="mt-10" aria-labelledby="s5">
+    <h2 id="s5" class="text-lg font-semibold">5. Lean が保証すること、しないこと</h2>
+    <p class="mt-2">Lean が保証するのは「こちらが書いた論理式のもとで、定理が正しい」ことだけです。論理式が条文を正しく写しているかは、人が読んで確かめるしかありません。たとえば F2 は、第28条の「前年の合計所得金額」を届け出る本人の所得と読んだうえでの結果です。</p>
+    <p class="mt-2">対象外：{{ bill.out_of_scope }}。条文が引いている所得税法・地方税法などの中身にも立ち入っていません。</p>
+    <p class="mt-2">ソースは <a class="text-link underline-offset-2 hover:underline dark:text-linkd" :href="leanUrl">lean/</a> にあります。手元で確かめるには、<code class="font-mono text-sm">elan</code> を入れて <code class="font-mono text-sm">cd lean &amp;&amp; lake build</code> を実行します。</p>
+  </section>
+
+  <footer class="mt-12 border-t border-rule pt-4 text-xs text-muted dark:border-ruled dark:text-mutedd">
+    <p>出典: 衆議院「<a class="text-link underline-offset-2 hover:underline dark:text-linkd" :href="bill.url">{{ bill.number }} 提出時法律案</a>」（{{ bill.status_checked }} に確認）。条文の読みと形式化は AI がしており、間違いがありうるので、使うときは条文で確かめてください。</p>
+    <p class="mt-2">作成 {{ generated }}。<a class="text-link underline-offset-2 hover:underline dark:text-linkd" href="https://github.com/isamu/sori">ソース（GitHub）</a>。コードとページは MIT ライセンス。</p>
+<nav aria-label="ほかのページ" class="mt-2">ほかのページ：<a class="text-link underline-offset-2 hover:underline dark:text-linkd" href="./">総理の１年</a> ・ <a class="text-link underline-offset-2 hover:underline dark:text-linkd" href="all.html">総理の毎年</a> ・ <a class="text-link underline-offset-2 hover:underline dark:text-linkd" href="pm-first-year-grass.html">歴代総理 1 年目の草（詳細）</a> ・ <a class="text-link underline-offset-2 hover:underline dark:text-linkd" href="zaisei.html">税と保険料の 100 円</a> ・ <a class="text-link underline-offset-2 hover:underline dark:text-linkd" href="tedori.html">手取りは激減したのか</a> ・ <a class="text-link underline-offset-2 hover:underline dark:text-linkd" href="iryo.html">医療費シミュレーター</a> ・ <a class="text-link underline-offset-2 hover:underline dark:text-linkd" href="kyujin.html">求人：国会議員</a></nav>
+  </footer>
+</div>
+
+<script>
+const DATA = {"bill":{"title":"租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案","number":"第222回国会 閣法第1号","status_checked":"2026-12-10","status":"参議院で審議中","scope":"第3章 就業者負担軽減支援金の支給（第9条〜第35条）と、附則第1条（施行期日）","out_of_scope":"第2章（消費税率の引下げ）、第4章（検討等）、附則第2条以降（支給円滑化特別交付金など）","url":"https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/honbun/houan/g22209001.htm"},"kinds":[{"id":"contradiction","label":"矛盾","means":"Lean で False（どう読んでも両立しない）が導けた","count":0},{"id":"ambiguous","label":"あいまい","means":"二通りに読めて、読み方で受け取れるかどうかが変わる例を Lean で示した","count":3},{"id":"shift","label":"読み替えによる差","means":"期間を区切った読み替えで、対象になる人が入れ替わる。意図とみられるが条文に理由は書いていない","count":1},{"id":"resolved","label":"衝突（解消済み）","means":"ぶつかる規定があるが「にかかわらず」などで優先が決まり、どの場合も答えが一つになる","count":1},{"id":"consistent","label":"整合","means":"ぶつかりそうに見えて、かみ合っていることを Lean で証明した","count":3},{"id":"delegation","label":"委任","means":"法律の中では決まらず、政令や内閣府令に任されている","count":1}],"findings":[{"id":"F4","kind":"ambiguous","articles":"第9条2項・第11条3項","title":"配偶者の所得の要件が外れる「期間」は、日付で決まるのか、年度で決まるのか","quote":"令和九年四月一日から令和十一年三月三十一日までの間における前項の規定の適用については、同項中「次に」とあるのは「第一号から第三号までに」と","reading":"第9条2項は、この期間に限って配偶者の所得の要件（4 号）を外す。字面は「この期間に規定を当てはめるとき」なので日付で決まる。一方、支援金は年度ごとに出るので、令和9・10年度分と読むこともできる。第11条3項は、災害などで認定の請求が遅れたときに後から請求することを認めている。そのため、令和10年度分の認定が令和11年4月にずれ込むことがありうる。このとき日付で読むと期間の外になり、配偶者の所得の要件がかかる。年度で読むと期間の内で、要件はかからない。配偶者の所得が多い人は、どちらで読むかで令和10年度分をもらえるかどうかが変わる。","theorems":[{"name":"f4_readings_disagree","url":"https://github.com/isamu/sori/blob/main/lean/Houan/Findings.lean#L74"},{"name":"f4_outcome_differs","url":"https://github.com/isamu/sori/blob/main/lean/Houan/Findings.lean#L80"}]},{"id":"F8","kind":"ambiguous","articles":"第9条1項4号・第28条・第16条1項","title":"「配偶者」に事実婚の相手を含むか","quote":"その者の配偶者（婚姻の届出をしていないが、事実上婚姻関係と同様の事情にある者を含む。）","reading":"第16条1項（未支払の支援金を請求できる人）は、事実婚の相手を配偶者に含むと書いている。第9条1項4号（配偶者の所得の要件）と第28条（配偶者の届出）には、その書き添えがない。同じ法律で一か所だけ「含む」と書いてあると、書いていない所は含まない、と読むこともできる。所得の多い事実婚の相手がいる人は、読み方で受け取れるかどうかが変わる。","theorems":[{"name":"f8_spouse_scope_changes_outcome","url":"https://github.com/isamu/sori/blob/main/lean/Houan/Findings.lean#L139"}]},{"id":"F9","kind":"ambiguous","articles":"第11条1項ただし書・5項・6項、第13条1項","title":"認定を取り消された人は、もう一度認定を受け直すのか","quote":"当該年度の前年度までに認定を受けた者であって、基準日現在において、前年の一月一日現在における住所所在地の市町村と同一の市町村の区域内に住所を有するものが、当該年度において引き続き就業者負担軽減支援金の支給を受けようとする場合は、この限りでない。","reading":"ただし書は「前年度までに認定を受けた者」が同じ市町村に住み続けていれば、認定を受け直さなくてよいとしている。ところが第11条6項で認定を取り消された人も、字面の上では「認定を受けた者」に入る。その人は第13条1項の「受給者（認定を受けている者）」ではない。また第11条5項の額の決定は「引き続き」要件に当てはまる人が対象だ。そのため、要件に当てはまるようになった年に、どの手続でもらうのかが条文からは決まらない。内閣府令で埋まる見込みのすき間。","theorems":[{"name":"f9_exempt_but_not_recipient","url":"https://github.com/isamu/sori/blob/main/lean/Houan/Findings.lean#L150"}]},{"id":"F5","kind":"shift","articles":"第9条1項2号・2項","title":"「扶養児童」の数え方が、期間の内と外で入れ替わる","quote":"同項第二号中「年齢十九歳未満である所得税法第二条第一項第三号に規定する居住者」とあるのは「年齢十六歳未満の者」と","reading":"所得上限額は扶養児童の数で変わる。期間の外は「19 歳未満の居住者」、期間の内は「16 歳未満の者」と読み替える。期間の内は国外に住む子も数え、16〜18 歳の子は数えない。期間の外はその逆になる。同じ所得、同じ子でも、年度によって所得上限を超えたり超えなかったりする。","theorems":[{"name":"f5_child_definition_shifts","url":"https://github.com/isamu/sori/blob/main/lean/Houan/Findings.lean#L90"},{"name":"f5_outcome_differs","url":"https://github.com/isamu/sori/blob/main/lean/Houan/Findings.lean#L98"}]},{"id":"F7","kind":"resolved","articles":"第10条1項・3項〜5項","title":"支援金の額の決め方は、どの年度も一つに決まる","quote":"令和九年度分の就業者負担軽減支援金の額は、第一項の規定にかかわらず","reading":"第10条は 1 項で原則を決め、3 項（令和9年度）・4 項（令和10年度）・5 項（令和11年度）で「第一項の規定にかかわらず」と年度ごとの例外を置く。例外どうしの年度は重ならないので、どの年度も決め方がちょうど一つになる。","theorems":[{"name":"f7_overrides_do_not_overlap","url":"https://github.com/isamu/sori/blob/main/lean/Houan/Findings.lean#L115"},{"name":"f7_rule_is_unique","url":"https://github.com/isamu/sori/blob/main/lean/Houan/Findings.lean#L123"}]},{"id":"F2","kind":"consistent","articles":"第28条1項・第9条1項4号","title":"配偶者の届出は、配偶者の所得の要件とちょうど表裏になっている","quote":"基準日現在において配偶者を有していた者（前年の合計所得金額が第九条第一項第四号の政令で定める額を超える者に限る。）","reading":"第28条の「前年の合計所得金額」は、本人の所得とも配偶者の所得とも読める。本人の所得と読むと、届け出なければならない人は、配偶者の側から見て 4 号の要件で外れる人とちょうど同じになる。夫婦の片方が届け出ることで、もう片方の要件を市町村が確かめられるしくみとして、かみ合っている。","theorems":[{"name":"f2_article28_matches_item4","url":"https://github.com/isamu/sori/blob/main/lean/Houan/Findings.lean#L42"}]},{"id":"F3","kind":"consistent","articles":"第28条1項・附則第1条4号・第9条2項","title":"届出の期限が施行日より前に来る年度は、届出が要らない年度だけ","quote":"第二十八条及び附則第二十条の規定　令和十一年一月一日","reading":"法律は令和9年4月1日に施行されるが、配偶者の届出（第28条）だけは令和11年1月1日から施行される。届出の期限は年度の初日の年の 3 月 15 日なので、令和9・10年度分の期限は施行日より前に来る。ただし、この 2 年度は第9条2項で配偶者の要件が外れていて、届出は要らない。要件が戻る令和11年度以降は、期限がすべて施行日より後になる。","theorems":[{"name":"f3_filing_deadline_after_start","url":"https://github.com/isamu/sori/blob/main/lean/Houan/Findings.lean#L53"},{"name":"f3_early_deadlines_only_in_window","url":"https://github.com/isamu/sori/blob/main/lean/Houan/Findings.lean#L61"}]},{"id":"F6","kind":"consistent","articles":"第21条1項","title":"国・都道府県・市町村の費用の分け方は、合計がちょうど全額になる","quote":"国がその三分の二以上で政令で定める割合を、都道府県及び市町村がその余の割合の二分の一をそれぞれ負担する。","reading":"国の割合を 2/3 以上の g とすると、都道府県と市町村は (1−g)/2 ずつ持ち、合計は 1 になる。国の割合が 1 を超えないことは条文に書いていないので、証明では仮定に置いた（割合なので当然、という読み）。","theorems":[{"name":"f6_cost_shares_add_up","url":"https://github.com/isamu/sori/blob/main/lean/Houan/Findings.lean#L109"}]},{"id":"F1","kind":"delegation","articles":"第9条1項","title":"誰がもらえるかは、法律では決まらない","quote":"考慮して政令で定める額（第三項において「所得下限額」という。）を超えること。","reading":"支給要件の 4 つの線（所得下限額・所得上限額・純負担基準額・配偶者の所得の上限）は、すべて政令に任されている。法律は線と線の大小関係も決めていない。同じ人でも政令の値しだいで受給できたりできなかったりし、どんな人でも政令の値しだいで外れうることを Lean で示した。","theorems":[{"name":"f1_same_person_depends_on_order","url":"https://github.com/isamu/sori/blob/main/lean/Houan/Findings.lean#L26"},{"name":"f1_anyone_can_be_excluded","url":"https://github.com/isamu/sori/blob/main/lean/Houan/Findings.lean#L31"}]}],"delegations":{"政令":20,"内閣府令":19},"delegation_rows":[{"article":9,"政令":7,"内閣府令":1},{"article":10,"政令":5},{"article":11,"政令":3,"内閣府令":1},{"article":12,"政令":1,"内閣府令":2},{"article":16,"政令":1},{"article":21,"政令":1},{"article":22,"政令":2},{"article":25,"内閣府令":6},{"article":27,"内閣府令":1},{"article":28,"内閣府令":1},{"article":30,"内閣府令":6},{"article":32,"内閣府令":1}],"evaluative":{"必要があると認める":4,"やむを得ない理由":2,"明らかであると認める":1,"速やかに":2,"正当な理由":2,"不正の手段":2},"priority":{"にかかわらず":6,"この限りでない":4},"theorem_count":14,"lean_url":"https://github.com/isamu/sori/blob/main/lean/","generated":"2026-12-10"};
+const { createApp } = Vue;
+
+const KIND_COLORS = {
+  contradiction: 'bg-rose-100 text-rose-800 dark:bg-rose-900 dark:text-rose-100',
+  ambiguous: 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-100',
+  shift: 'bg-violet-100 text-violet-800 dark:bg-violet-900 dark:text-violet-100',
+  resolved: 'bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-100',
+  consistent: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-100',
+  delegation: 'bg-stone-200 text-stone-800 dark:bg-stone-700 dark:text-stone-100',
+};
+const sum = obj => Object.values(obj).reduce((a, b) => a + b, 0);
+
+createApp({
+  setup() {
+    const labelOf = id => DATA.kinds.find(k => k.id === id).label;
+    const countOf = id => DATA.kinds.find(k => k.id === id).count;
+    return { bill: DATA.bill, kinds: DATA.kinds, findings: DATA.findings, delegations: DATA.delegations,
+             delegationRows: DATA.delegation_rows, evaluative: DATA.evaluative, priority: DATA.priority,
+             delegationTotal: sum(DATA.delegations), evaluativeTotal: sum(DATA.evaluative), priorityTotal: sum(DATA.priority),
+             theoremCount: DATA.theorem_count, leanUrl: DATA.lean_url, generated: DATA.generated, KIND_COLORS, labelOf, countOf };
+  },
+}).mount('#app');
+</script>
+</body>
+</html>
