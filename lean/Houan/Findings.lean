@@ -147,7 +147,12 @@ theorem f8_spouse_scope_changes_outcome :
     eligible paramsLoose false cohabitingWorker = true ∧
     eligibleWithDeFacto paramsLoose false cohabitingWorker = false := by decide
 
-/-! ## F9 衝突（解消済み）: 認定を取り消された人は、もう一度認定を受ける（第11条1項ただし書・5項・6項、第13条1項） -/
+/-! ## F9 あいまい: 認定を取り消された人は、認定を受け直すのか（第11条1項ただし書・5項・6項、第13条1項） -/
+
+/-- 二つの読みで、認定を受け直さなければならないかが分かれる人がいる（取り消された後に再び要件に当てはまった人）。 -/
+theorem f9_readings_disagree :
+    ∃ s : CertStatus, exemptLiteral s ≠ exemptContinuing s :=
+  ⟨{ certifiedBefore := true, revoked := true, sameMunicipality := true, eligibleNow := true }, by decide⟩
 
 /--
 ただし書を字面どおり読むと、取り消された後に再び要件に当てはまった人は、認定の義務を免れるのに
