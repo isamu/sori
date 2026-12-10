@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from amendment_checks import later_revisions, revision_at, row_labels, run_check, same_day_revisions
 from houan_payload import LEAN_CROSSLAW_FILE, amendment_rows, theorem_lines
-from law_refs import WHOLE_LAW, egov_num, find_references, kanji_num, location_label
+from law_refs import WHOLE_LAW, check_reference, egov_num, find_references, kanji_num, location_label
 import xml.etree.ElementTree as ET
 
 LAWS = ["所得税法", "地方税法"]
@@ -67,6 +67,11 @@ class FindReferencesTest(unittest.TestCase):
         text = "所得税法（昭和四十年法律第三十三号）の期間に関する規定を準用する。ただし、所得税法による。"
         self.assertEqual(self.refs(text), [("所得税法", None, None, None)])
         self.assertEqual(location_label(find_references(text, LAWS)[0]), WHOLE_LAW)
+
+    def test_whole_law_citation_borrows_no_term(self):
+        ref = find_references("所得税法（昭和四十年法律第三十三号）に規定する居住者", LAWS)[0]
+        root = ET.fromstring("<Law><LawBody><MainProvision><Article Num=\"2\"><Paragraph Num=\"1\"><ParagraphSentence><Sentence>居住者</Sentence></ParagraphSentence></Paragraph></Article></MainProvision></LawBody></Law>")
+        self.assertEqual(check_reference(ref, root), {"exists": True, "broken_at": None, "term": None})
 
     def test_whole_law_then_same_law_article(self):
         text = "地方税法（昭和二十五年法律第二百二十六号）の規定により、同法第九条"
@@ -230,6 +235,7 @@ class PublishedCrossLawTest(unittest.TestCase):
         for r in relations["relations"]:
             self.assertIn(r["kind"], kinds, r["id"])
             self.assertTrue(results[r["id"]]["bill_quote_found"] and results[r["id"]]["law_quote_found"], r["id"])
+            self.assertEqual(results[r["id"]]["absent_ok"], True if "law_absent" in r else None, r["id"])
 
     @unittest.skipUnless((ROOT / "raw" / "houan" / "g22209001.html").exists(), "法案本文が手元にない（houan_fetch.py）")
     def test_every_supplementary_amendment_is_checked_or_excluded(self):
@@ -245,6 +251,7 @@ class PublishedCrossLawTest(unittest.TestCase):
         refs = load("houan/refs.json")["refs"]
         self.assertTrue(refs)
         self.assertTrue(all(r["exists"] for r in refs))
+        self.assertTrue(all(r["term"] is None for r in refs if r["location"] == WHOLE_LAW))
 
 
 if __name__ == "__main__":

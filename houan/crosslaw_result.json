@@ -5,42 +5,49 @@
    "id": "C1",
    "bill_quote_found": true,
    "law_quote_found": true,
+   "absent_ok": null,
    "revision": "322AC0000000067_20261203_508AC0000000027"
   },
   {
    "id": "C2",
    "bill_quote_found": true,
    "law_quote_found": true,
+   "absent_ok": null,
    "revision": "415AC0000000057_20261102_508AC0000000062"
   },
   {
    "id": "C3",
    "bill_quote_found": true,
    "law_quote_found": true,
+   "absent_ok": null,
    "revision": "129AC0000000089_20260624_508AC0000000045"
   },
   {
    "id": "C4",
    "bill_quote_found": true,
    "law_quote_found": true,
+   "absent_ok": null,
    "revision": "140AC0000000045_20260521_507AC0000000039"
   },
   {
    "id": "C5",
    "bill_quote_found": true,
    "law_quote_found": true,
+   "absent_ok": true,
    "revision": "334AC0000000147_20260525_506AC0000000052"
   },
   {
    "id": "C6",
    "bill_quote_found": true,
    "law_quote_found": true,
+   "absent_ok": true,
    "revision": "340AC0000000033_20261201_508AC0000000012"
   },
   {
    "id": "C7",
    "bill_quote_found": true,
    "law_quote_found": true,
+   "absent_ok": true,
    "revision": "325AC0000000226_20261124_508AC0000000002"
   }
  ]

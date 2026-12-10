@@ -24,7 +24,17 @@ def verify(relation, bill_articles, laws):
     root, revision = laws[relation["law"]]
     law_text = paragraph_text(root, relation["location"]["article"], relation["location"]["paragraph"])
     return {"id": relation["id"], "bill_quote_found": squeeze(relation["bill_quote"]) in bill_articles[relation["bill_article"]],
-            "law_quote_found": squeeze(relation["law_quote"]) in law_text, "revision": revision["revision_id"]}
+            "law_quote_found": squeeze(relation["law_quote"]) in law_text, "absent_ok": absent_ok(relation, root),
+            "revision": revision["revision_id"]}
+
+
+def absent_ok(relation, root):
+    """読みが「相手の条に○○はない」と言うとき、その言葉が相手の条のどこにも出てこないこと。言わないときは None。"""
+    absent = relation.get("law_absent")
+    if absent is None:
+        return None
+    text = paragraph_text(root, absent["article"], absent.get("paragraph"))
+    return not any(word in text for word in absent["words"])
 
 
 def main():

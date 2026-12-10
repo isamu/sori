@@ -174,7 +174,9 @@ def check_reference(ref, root):
     node, broken_at = locate(root, ref)
     if node is None:
         return {"exists": False, "broken_at": broken_at, "term": None}
-    return {"exists": True, "broken_at": None, "term": cited_term(ref["following"], node_text(node))}
+    names_a_provision = any(ref.get(k) for k in ("appendix", "article", "paragraph", "item"))
+    term = cited_term(ref["following"], node_text(node)) if names_a_provision else None
+    return {"exists": True, "broken_at": None, "term": term}
 
 
 def revision_of(xml_text):

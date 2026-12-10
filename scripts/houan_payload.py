@@ -43,7 +43,9 @@ def amendment_rows(checks, results):
 
 def crosslaw_rows(crosslaw, results):
     by_id = {r["id"]: r for r in results}
-    return [{**r, "verified": by_id[r["id"]]["bill_quote_found"] and by_id[r["id"]]["law_quote_found"]} for r in crosslaw["relations"]]
+    def verified(found):
+        return found["bill_quote_found"] and found["law_quote_found"] and found.get("absent_ok") is not False
+    return [{**r, "verified": verified(by_id[r["id"]])} for r in crosslaw["relations"]]
 
 
 def other_laws_payload(refs, amendments, amendment_results, crosslaw, crosslaw_results, lines):
