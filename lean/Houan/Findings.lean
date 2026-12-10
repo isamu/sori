@@ -99,6 +99,13 @@ theorem f5_outcome_differs :
     eligible paramsLoose true parentAbroadChild = true ∧
     eligible paramsLoose false parentAbroadChild = false := by decide
 
+/-- 3 号で除かれる社会保険料だけで純負担基準額を超える人は、期間内だけ要件に当てはまる。 -/
+def insuredWorker : Person := { sampleWorker with netBurden := 0, excludedInsurance := 300000 }
+
+theorem f5_net_burden_shifts :
+    eligible paramsLoose true insuredWorker = true ∧
+    eligible paramsLoose false insuredWorker = false := by decide
+
 /-! ## F6 整合: 第21条1項の費用の分け方は合計がちょうど全額になる -/
 
 /--
@@ -140,15 +147,20 @@ theorem f8_spouse_scope_changes_outcome :
     eligible paramsLoose false cohabitingWorker = true ∧
     eligibleWithDeFacto paramsLoose false cohabitingWorker = false := by decide
 
-/-! ## F9 あいまい: 認定を取り消された人は、もう一度認定を受けるのか（第11条1項ただし書・5項・6項） -/
+/-! ## F9 衝突（解消済み）: 認定を取り消された人は、もう一度認定を受ける（第11条1項ただし書・5項・6項、第13条1項） -/
 
 /--
-前に認定を受けて取り消され、同じ市町村に住み続けている人は、ただし書の字面では
-認定の義務がないのに、第13条1項の「受給者（認定を受けている者）」ではない。
-第11条5項の額の決定も「引き続き」該当する人が対象なので、どの手続でもらうのかが条文から決まらない。
+ただし書を字面どおり読むと、取り消された後に再び要件に当てはまった人は、認定の義務を免れるのに
+認定を受けている者（受給者）でも、第11条5項で額を決めてもらえる人でもない。
 -/
-theorem f9_exempt_but_not_recipient :
-    ∃ s : CertStatus, exemptFromNewCert s = true ∧ isRecipient s = false :=
-  ⟨{ certifiedBefore := true, revoked := true, sameMunicipality := true }, rfl, rfl⟩
+theorem f9_literal_reading_leaves_gap :
+    ∃ s : CertStatus, exemptLiteral s = true ∧ holdsCertification s = false ∧ decidedByArt11_5 s = false :=
+  ⟨{ certifiedBefore := true, revoked := true, sameMunicipality := true, eligibleNow := true }, rfl, rfl, rfl⟩
+
+/-- 「引き続き」を認定が続いている人に限ると読めば、認定の義務を免れる人は必ず第11条5項で額が決まる。 -/
+theorem f9_continuing_reading_closes_gap (s : CertStatus) :
+    exemptContinuing s = true → decidedByArt11_5 s = true := by
+  cases s with
+  | mk c r m e => cases c <;> cases r <;> cases m <;> cases e <;> decide
 
 end Houan

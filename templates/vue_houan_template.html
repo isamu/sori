@@ -9,12 +9,12 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="総理の１年">
 <meta property="og:title" content="法案の矛盾を Lean で数える">
-<meta property="og:description" content="就業者負担軽減支援金の章を Lean 4 で検査。矛盾は見つからず、あいまいな点が 3 つ、誰がもらえるかの線はすべて政令まかせでした。">
+<meta property="og:description" content="就業者負担軽減支援金の章を Lean 4 で検査。矛盾は見つからず、読み方で結果が変わるあいまいな点が残り、誰がもらえるかの線はすべて政令まかせでした。">
 <meta property="og:url" content="https://isamu.github.io/sori/houan.html">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="法案の矛盾を Lean で数える">
-<meta name="twitter:description" content="就業者負担軽減支援金の章を Lean 4 で検査。矛盾は見つからず、あいまいな点が 3 つ、誰がもらえるかの線はすべて政令まかせでした。">
+<meta name="twitter:description" content="就業者負担軽減支援金の章を Lean 4 で検査。矛盾は見つからず、読み方で結果が変わるあいまいな点が残り、誰がもらえるかの線はすべて政令まかせでした。">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"法案の矛盾を Lean で数える","inLanguage":"ja","url":"https://isamu.github.io/sori/houan.html","about":"第222回国会 閣法第1号 第3章 就業者負担軽減支援金の支給"}
 </script>
@@ -49,7 +49,7 @@
         <div v-if="k.id === 'delegation'" class="text-xs text-muted dark:text-mutedd">政令 {{ delegations['政令'] || 0 }}・内閣府令 {{ delegations['内閣府令'] || 0 }}（条文から数えた）</div>
       </li>
     </ul>
-    <p class="mt-4 rounded-md bg-panel px-4 py-3 dark:bg-paneld">矛盾、つまりどう読んでも両立しない規定は見つかりませんでした。内閣法制局の審査を通った法案なので、予想どおりです。代わりに、読み方で受け取れるかどうかが変わる「あいまい」な点が {{ countOf('ambiguous') }} つ見つかりました。また、誰がもらえるか・いくらもらえるかの線は、法律では決まらず、すべて政令に任されていました。</p>
+    <p class="mt-4 rounded-md bg-panel px-4 py-3 dark:bg-paneld">矛盾、つまりどう読んでも両立しない規定は見つかりませんでした。内閣が出す法案は内閣法制局の審査を経ているので、正面からの矛盾は見つけにくいと予想していました。代わりに、読み方で受け取れるかどうかが変わる「あいまい」な点が {{ countOf('ambiguous') }} つ見つかりました。また、誰がもらえるか・いくらもらえるかの線は、法律では決まらず、すべて政令に任されていました。</p>
     <p class="mt-3 text-sm text-muted dark:text-mutedd">「矛盾 0」は、書き直した範囲で探して見つからなかったという意味で、矛盾がないことを証明したわけではありません。このほか「正当な理由」のような、場合ごとに判断が要る言葉が {{ evaluativeTotal }} か所、「にかかわらず」「この限りでない」で優先を決めている所が {{ priorityTotal }} か所ありました（4 章）。</p>
   </section>
 

@@ -41,8 +41,11 @@ structure Person where
   earned : Nat
   /-- 前年の合計所得金額（第9条1項2号） -/
   totalIncome : Nat
-  /-- 第9条1項3号の左辺（住民税所得割×倍数＋社会保険料控除−公的年金等収入）。負になりうる -/
+  /-- 第9条1項3号の左辺（住民税所得割×倍数＋社会保険料控除−公的年金等収入）。
+  社会保険料控除からは、内閣府令で定める社会保険料の分を除いた額。負になりうる -/
   netBurden : Int
+  /-- 第9条1項3号で除かれる「内閣府令で定める」社会保険料の控除額。第9条2項の期間は除かずに含める -/
+  excludedInsurance : Nat := 0
   children : List Child
   /-- 基準日に国内に住所があるか（第9条4項） -/
   livesInJapan : Bool
@@ -68,14 +71,18 @@ def spouseOk (P : Params) (spouse : Option Nat) : Bool :=
   | none => true
   | some s => decide (s ≤ P.spouseCap)
 
+/-- 第9条1項3号の純負担。第9条2項の期間は「内閣府令で定めるものに係るものを除く」が「いう」に読み替わる。 -/
+def netBurdenOf (window : Bool) (p : Person) : Int :=
+  if window then p.netBurden + p.excludedInsurance else p.netBurden
+
 /--
 第9条1項・2項・4項の支給要件。`window` が真なら第9条2項の読み替えで 4 号を外し、
-扶養児童の定義を差し替える。配偶者は法律上の配偶者だけを見る（読みの一つ。`Findings` の F8 参照）。
+扶養児童の定義と 3 号の社会保険料の範囲を差し替える。配偶者は法律上の配偶者だけを見る（読みの一つ。`Findings` の F8 参照）。
 -/
 def eligible (P : Params) (window : Bool) (p : Person) : Bool :=
   decide (p.earned > P.incomeFloor) &&
   decide (p.totalIncome ≤ P.incomeCap (childCount window p)) &&
-  decide (p.netBurden > P.netBurdenFloor) &&
+  decide (netBurdenOf window p > P.netBurdenFloor) &&
   (window || spouseOk P p.spouse) &&
   p.livesInJapan
 
@@ -115,19 +122,27 @@ def art10_3Applies (fy : Nat) : Bool := fy == 2027
 def art10_4Applies (fy : Nat) : Bool := fy == 2028
 def art10_5Applies (fy : Nat) : Bool := fy == 2029
 
-/-- 第11条1項ただし書と 6 項・第13条1項の状態。 -/
+/-- 第11条1項ただし書・5項・6項と第13条1項にかかわる、ある年度の初めの状態。 -/
 structure CertStatus where
   /-- 前年度までに認定を受けたことがある -/
   certifiedBefore : Bool
-  /-- その認定が第11条6項で取り消された -/
+  /-- その認定が第11条6項で取り消されている -/
   revoked : Bool
   /-- 基準日の住所が前年1月1日と同じ市町村 -/
   sameMunicipality : Bool
-
-/-- 第11条1項ただし書の字面: 前年度までに認定を受け、同じ市町村にいれば認定の義務がない。 -/
-def exemptFromNewCert (s : CertStatus) : Bool := s.certifiedBefore && s.sameMunicipality
+  /-- 当該年度に支給要件に当てはまる（受給資格者） -/
+  eligibleNow : Bool
 
 /-- 第13条1項: 受給者は「認定を受けている者」。取り消された認定は含まない。 -/
-def isRecipient (s : CertStatus) : Bool := s.certifiedBefore && !s.revoked
+def holdsCertification (s : CertStatus) : Bool := s.certifiedBefore && !s.revoked
+
+/-- ただし書の読み A:「前年度までに認定を受けた者」を字面どおり読み、取り消された人も含める。 -/
+def exemptLiteral (s : CertStatus) : Bool := s.eligibleNow && s.certifiedBefore && s.sameMunicipality
+
+/-- ただし書の読み B:「引き続き…支給を受けようとする」を、認定が続いている人に限ると読む。 -/
+def exemptContinuing (s : CertStatus) : Bool := s.eligibleNow && holdsCertification s && s.sameMunicipality
+
+/-- 第11条5項: 認定が続いていて、引き続き要件に当てはまる人は、市町村長が額を決める（請求は要らない）。 -/
+def decidedByArt11_5 (s : CertStatus) : Bool := s.eligibleNow && holdsCertification s
 
 end Houan
