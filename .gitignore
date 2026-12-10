@@ -2,3 +2,5 @@
 __pycache__/
 # 官邸ログのページそのものは手元だけに置く（git には動静の事実部分 dousei/ だけ入れる）
 raw/
+# Lean のビルド成果物
+lean/.lake/

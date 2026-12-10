@@ -22,6 +22,9 @@
 | `site/tedori.html` | 記事「手取りは激減したのか」。給料明細で引かれる割合（家計調査）、国民負担率と潜在的国民負担率、消費税と会社負担の社会保険料（対国民所得比）、物価を差し引いた手取りと実質賃金、世帯主と配偶者の稼ぎ、世帯主の年齢をそろえた比較、年収 10 段階ごとの実質手取りの変化、食料とエネルギーの物価を並べ、だれが苦しくなったかの考察と、本当の部分と違う部分を書く。文中の数字はすべてデータからテンプレートで組み立てる。`build_pages.py tedori` で生成。計画は `plans/feat-tedori-article.md` |
 | `site/kyujin.html` | 「求人：国会議員」。国会議員の待遇（歳費・期末手当・活動費・JR・秘書・議員宿舎）を求人票の形で見せ、求める人物像で皮肉を書くアート作品。データは埋めないが、ページ間リンクを差し込むため `templates/kyujin_template.html` から `build_pages.py kyujin` で生成。数字の出典はページ下部、計画は `plans/feat-kyujin-page.md` |
 | `site/iryo.html` | 「医療費シミュレーター」。1 年の国民医療費を、出どころ（保険料・税金・借金・窓口負担）と使い道（年齢ごと）の 2 本の帯で見せ、現役世代の保険料・高い給料への税・株の利益への税と保険料・高齢者の窓口負担・高額療養費・子どもの医療費助成・医療費 10 割負担をボタン（組み合わせられる）とつまみで変えると、医療費のための借金がすぐ変わる。2023 年度と 2040 年（人の数だけ社人研の推計にした試算）を切り替えられる。手で写した数字は `zaisei/simulation_inputs.csv`（出典つき）。`build_pages.py iryo` で生成。計画は `plans/feat-iryo-simulator.md` と `plans/feat-iryo-2040.md` |
+| `site/houan.html` | 「法案の矛盾を Lean で数える」。第222回国会 閣法第1号の第3章（就業者負担軽減支援金）を Lean 4 で形式化し、矛盾・あいまい・読み替えによる差・衝突（解消済み）・整合・委任に分けて数える。`build_pages.py houan` で生成。計画は `plans/feat-houan-lean.md` |
+| `lean/` | Lean 4 のプロジェクト（core だけ、toolchain は `lean-toolchain`）。`Houan/Basic.lean` が条文の読み、`Houan/Findings.lean` が定理。定理名は `houan/findings.json` の `theorems` と 1 対 1（テストで確かめる） |
+| `houan/` | `findings.json`（見つかったことを手で書いたもの）と `counts.json`（`houan_count.py` が条文から数えた委任・評価語・優先の言い回し）。法案本文は `raw/houan/`（手元だけ、`houan_fetch.py` で取り直せる） |
 | `site/og-kyujin.png` | `kyujin.html` の OGP 画像（1200×630）。`templates/og_kyujin.html` をヘッドレスの Chrome で撮る（下のパイプライン） |
 | `site/sitemap.xml` | 公開ページの一覧。`build_pages.py sitemap` で `scripts/site_nav.py` の `PAGES` から生成 |
 | `scripts/` | 取り込み → 解析 → 生成。`by_year.py` は暦年への振り分け・在任区間・出来事の窓の純粋関数。`events.py` は草の色を変える出来事の一覧（選挙・震度 7 の地震・豪雨、出典 URL つき）。`site_nav.py` は公開ページの一覧（`PAGES`）と、各ページのフッター（とトップの見出し）に `__SITE_NAV__` として差し込むページ間リンク・サイトマップ。ページを足したら `PAGES` に足して全ページを作り直す |
@@ -44,8 +47,12 @@ python3 build_pages.py zaisei         # site/zaisei.html（税と保険料の 10
 python3 build_pages.py tedori         # site/tedori.html（記事「手取りは激減したのか」。zaisei/*.csv を読む）
 python3 build_pages.py kyujin         # site/kyujin.html（求人「国会議員」）
 python3 build_pages.py iryo           # site/iryo.html（医療費シミュレーター。zaisei/*.csv を読む）
+python3 build_pages.py houan          # site/houan.html（法案の矛盾を Lean で数える。houan/ と lean/ を読む）
 python3 build_pages.py sitemap        # site/sitemap.xml
 python3 -m unittest discover -s test -p 'test_*.py'   # by_year.py・events.py・site_nav.py・iryo_payload.py・iryo_model.js（node があれば）と、生成したページのリンクの検証
+python3 houan_fetch.py                # 法案本文を raw/houan/ へ
+python3 houan_count.py                # raw/houan/ → houan/counts.json（第3章の委任・評価語を条ごとに）
+(cd ../lean && lake build)            # Lean の証明を検査（elan で入れた lake。テストからも走る）
 python3 build_og.py                   # site/og-grass.png（代替 OGP 画像。og.png は手製なので触らない）
 python3 parse_days.py <raw/html/.../x.html.gz>   # 1 ページ分の解析結果を眺める（デバッグ用）
 python3 zaisei_fetch.py               # 財政データの元資料を raw/zaisei/ へ（xls は soffice で xlsx に変換）

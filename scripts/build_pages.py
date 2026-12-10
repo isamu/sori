@@ -7,6 +7,7 @@
   python3 build_pages.py tedori   # site/tedori.html（記事「手取りは激減したのか」。zaisei/ の CSV を読む）
   python3 build_pages.py kyujin   # site/kyujin.html（求人「国会議員」。データは埋めない）
   python3 build_pages.py iryo     # site/iryo.html（医療費シミュレーター。zaisei/ の CSV を読む）
+  python3 build_pages.py houan    # site/houan.html（法案の矛盾を Lean で数える。houan/ と lean/ を読む）
   python3 build_pages.py sitemap  # site/sitemap.xml（site_nav.PAGES から）
 """
 import csv, datetime, json, re, sys
@@ -17,6 +18,7 @@ from parse_days import load_dousei
 from site_nav import site_nav_html, sitemap_xml
 from tedori_payload import tedori_payload
 from iryo_payload import iryo_payload
+from houan_payload import LEAN_FILE, houan_payload
 from zaisei_payload import pay_payload, spending_payload
 
 
@@ -129,6 +131,14 @@ def build_iryo():
     render("vue_iryo_template.html", payload, "iryo.html")
 
 
+def build_houan():
+    findings = json.loads((ROOT / "houan" / "findings.json").read_text(encoding="utf-8"))
+    counts = json.loads((ROOT / "houan" / "counts.json").read_text(encoding="utf-8"))
+    payload = houan_payload(findings, counts, (ROOT / LEAN_FILE).read_text(encoding="utf-8"))
+    payload["generated"] = datetime.date.today().isoformat()
+    render("vue_houan_template.html", payload, "houan.html")
+
+
 def build_sitemap():
     SITE_DIR.mkdir(exist_ok=True)
     (SITE_DIR / "sitemap.xml").write_text(sitemap_xml(), encoding="utf-8")
@@ -136,4 +146,4 @@ def build_sitemap():
 
 if __name__ == "__main__":
     {"index": build_index, "multi": build_multi, "all": build_all, "zaisei": build_zaisei, "tedori": build_tedori,
-     "kyujin": build_kyujin, "iryo": build_iryo, "sitemap": build_sitemap}[sys.argv[1]]()
+     "kyujin": build_kyujin, "iryo": build_iryo, "houan": build_houan, "sitemap": build_sitemap}[sys.argv[1]]()

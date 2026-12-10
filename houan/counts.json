@@ -1,0 +1,251 @@
+{
+ "source": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/honbun/houan/g22209001.htm",
+ "chapter": "第三章　就業者負担軽減支援金の支給",
+ "articles": [
+  {
+   "article": 9,
+   "delegations": {
+    "政令": 7,
+    "内閣府令": 1
+   },
+   "evaluative": {
+    "必要があると認める": 1
+   },
+   "priority": {
+    "にかかわらず": 1
+   }
+  },
+  {
+   "article": 10,
+   "delegations": {
+    "政令": 5
+   },
+   "evaluative": {
+    "必要があると認める": 1
+   },
+   "priority": {
+    "にかかわらず": 3
+   }
+  },
+  {
+   "article": 11,
+   "delegations": {
+    "政令": 3,
+    "内閣府令": 1
+   },
+   "evaluative": {
+    "やむを得ない理由": 1
+   },
+   "priority": {
+    "にかかわらず": 1,
+    "この限りでない": 1
+   }
+  },
+  {
+   "article": 12,
+   "delegations": {
+    "政令": 1,
+    "内閣府令": 2
+   },
+   "evaluative": {
+    "明らかであると認める": 1,
+    "速やかに": 1
+   },
+   "priority": {
+    "にかかわらず": 1
+   }
+  },
+  {
+   "article": 13,
+   "delegations": {},
+   "evaluative": {
+    "やむを得ない理由": 1
+   },
+   "priority": {}
+  },
+  {
+   "article": 14,
+   "delegations": {},
+   "evaluative": {
+    "正当な理由": 1
+   },
+   "priority": {}
+  },
+  {
+   "article": 15,
+   "delegations": {},
+   "evaluative": {
+    "正当な理由": 1
+   },
+   "priority": {}
+  },
+  {
+   "article": 16,
+   "delegations": {
+    "政令": 1
+   },
+   "evaluative": {},
+   "priority": {}
+  },
+  {
+   "article": 17,
+   "delegations": {},
+   "evaluative": {},
+   "priority": {}
+  },
+  {
+   "article": 18,
+   "delegations": {},
+   "evaluative": {
+    "不正の手段": 1
+   },
+   "priority": {}
+  },
+  {
+   "article": 19,
+   "delegations": {},
+   "evaluative": {},
+   "priority": {
+    "この限りでない": 1
+   }
+  },
+  {
+   "article": 20,
+   "delegations": {},
+   "evaluative": {},
+   "priority": {}
+  },
+  {
+   "article": 21,
+   "delegations": {
+    "政令": 1
+   },
+   "evaluative": {},
+   "priority": {}
+  },
+  {
+   "article": 22,
+   "delegations": {
+    "政令": 2
+   },
+   "evaluative": {},
+   "priority": {}
+  },
+  {
+   "article": 23,
+   "delegations": {},
+   "evaluative": {},
+   "priority": {}
+  },
+  {
+   "article": 24,
+   "delegations": {},
+   "evaluative": {},
+   "priority": {}
+  },
+  {
+   "article": 25,
+   "delegations": {
+    "内閣府令": 6
+   },
+   "evaluative": {},
+   "priority": {
+    "この限りでない": 1
+   }
+  },
+  {
+   "article": 26,
+   "delegations": {},
+   "evaluative": {
+    "必要があると認める": 1
+   },
+   "priority": {}
+  },
+  {
+   "article": 27,
+   "delegations": {
+    "内閣府令": 1
+   },
+   "evaluative": {
+    "必要があると認める": 1
+   },
+   "priority": {}
+  },
+  {
+   "article": 28,
+   "delegations": {
+    "内閣府令": 1
+   },
+   "evaluative": {
+    "速やかに": 1
+   },
+   "priority": {
+    "この限りでない": 1
+   }
+  },
+  {
+   "article": 29,
+   "delegations": {},
+   "evaluative": {},
+   "priority": {}
+  },
+  {
+   "article": 30,
+   "delegations": {
+    "内閣府令": 6
+   },
+   "evaluative": {},
+   "priority": {}
+  },
+  {
+   "article": 31,
+   "delegations": {},
+   "evaluative": {},
+   "priority": {}
+  },
+  {
+   "article": 32,
+   "delegations": {
+    "内閣府令": 1
+   },
+   "evaluative": {},
+   "priority": {}
+  },
+  {
+   "article": 33,
+   "delegations": {},
+   "evaluative": {
+    "不正の手段": 1
+   },
+   "priority": {}
+  },
+  {
+   "article": 34,
+   "delegations": {},
+   "evaluative": {},
+   "priority": {}
+  },
+  {
+   "article": 35,
+   "delegations": {},
+   "evaluative": {},
+   "priority": {}
+  }
+ ],
+ "delegations": {
+  "政令": 20,
+  "内閣府令": 19
+ },
+ "evaluative": {
+  "必要があると認める": 4,
+  "やむを得ない理由": 2,
+  "明らかであると認める": 1,
+  "速やかに": 2,
+  "正当な理由": 2,
+  "不正の手段": 2
+ },
+ "priority": {
+  "にかかわらず": 6,
+  "この限りでない": 4
+ }
+}
