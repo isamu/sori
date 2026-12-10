@@ -101,9 +101,65 @@
   </section>
 
   <section class="mt-10" aria-labelledby="s5">
-    <h2 id="s5" class="text-lg font-semibold">5. Lean が保証すること、しないこと</h2>
+    <h2 id="s5" class="text-lg font-semibold">5. 他の法律との関係</h2>
+    <p class="mt-2">法案は単独では動きません。ほかの法律の言葉を借り、ほかの法律を書き換え、ほかの法律と同じ事柄を決めています。この三つを、相手の法律の条文を取ってきて突き合わせました。条文は e-Gov 法令検索（デジタル庁）の法令 API から取得しています（{{ other.amendments_checked }} 時点）。</p>
+    <p class="mt-4 rounded-md bg-panel px-4 py-3 dark:bg-paneld">{{ otherTakeaway }}</p>
+
+    <h3 class="mt-6 font-semibold">5-1. 名指しで引いている法律</h3>
+    <p class="mt-2">第3章は、{{ other.refs_laws.join('・') }}の条・項・号を {{ other.refs.length }} か所で引いています。「同法」「同項」は直前に出た法律や項で補いました。参照先の条・項・号が現行の条文にあったのは {{ other.refs_found }} か所です。また「〜に規定する○○」の形で言葉を借りている {{ other.refs_cite_term }} か所のうち、{{ other.refs_term_found }} か所で、その言葉が参照先の条文に出てきました。</p>
+    <table class="mt-3 w-full text-sm">
+      <thead><tr class="border-b border-rule text-left dark:border-ruled"><th class="py-1 font-semibold">法案</th><th class="py-1 font-semibold">引いている先</th><th class="py-1 font-semibold">借りている言葉</th><th class="py-1 font-semibold">あるか</th></tr></thead>
+      <tbody>
+        <tr v-for="(r, i) in other.refs" :key="i" class="border-b border-rule dark:border-ruled">
+          <td class="py-1 tabular-nums">第 {{ r.bill_article }} 条</td>
+          <td class="py-1"><a class="text-link underline-offset-2 hover:underline dark:text-linkd" :href="r.url">{{ r.law }}</a> {{ r.location }}</td>
+          <td class="py-1">{{ r.term === null ? '（言葉は借りていない）' : r.term || '見つからない' }}</td>
+          <td class="py-1">{{ r.exists ? 'ある' : 'ない' }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="mt-8 font-semibold">5-2. 附則で書き換えている法律</h3>
+    <p class="mt-2">附則は、支援金の章を動かすためにほかの法律を書き換えています。書き換えは「〇〇の下に△△を加える」「第三十六号を加える」のように相手の条文を前提にするので、その前提（書き換える文言、最後の号、表の項）が、施行日の時点の相手の法律にそろっているかを確かめました。施行日の前日の版、その日に施行されるほかの改正が入った版、施行日より後に施行が決まっているほかの改正の版を、それぞれ確かめています。</p>
+    <ul class="mt-3 space-y-3">
+      <li v-for="a in other.amendments" :key="a.id" class="rounded-md border border-rule p-3 dark:border-ruled">
+        <div class="flex flex-wrap items-baseline gap-x-2 text-sm">
+          <span class="rounded px-1.5 py-0.5 text-xs font-semibold" :class="a.ok ? KIND_COLORS.consistent : KIND_COLORS.contradiction">{{ a.ok ? 'かみ合う' : 'かみ合わない' }}</span>
+          <span class="font-semibold">{{ a.supp }}</span><span>{{ a.law }}</span><span class="text-muted dark:text-mutedd">施行 {{ a.effective }}</span>
+        </div>
+        <p class="mt-1 text-sm">{{ a.purpose }}。</p>
+        <p class="mt-1 text-xs text-muted dark:text-mutedd">確かめた版 {{ a.versions_checked }}<span v-if="a.versions_unavailable">（ほかに e-Gov が本文を出していない版が {{ a.versions_unavailable }}）</span><span v-if="a.current_ok === false">。いまの版には書き換える文言がまだなく、施行日を本則より遅らせてあることで初めてかみ合う</span>。</p>
+      </li>
+    </ul>
+    <p class="mt-3 text-sm">施行日のかみ合いの Lean の定理：
+      <template v-for="(t, i) in other.amendment_theorems" :key="t.name"><span v-if="i">、</span><a class="font-mono text-link underline-offset-2 hover:underline dark:text-linkd" :href="t.url">{{ t.name }}</a></template>
+    </p>
+
+    <h3 class="mt-8 font-semibold">5-3. 名指ししていないのに、同じ事柄を決めている法律</h3>
+    <p class="mt-2">時効・個人情報・罰則・差押え・課税は、ほかの法律にも決まりがあります。ぶつかる組み合わせを選び、両方の条文を並べました。どちらの引用も、条文にそのとおりあることを確かめています。片付き方で三つに分けると、次のとおりです。</p>
+    <dl class="mt-3 divide-y divide-rule border-y border-rule dark:divide-ruled dark:border-ruled">
+      <div v-for="k in other.relation_kinds" :key="k.id" class="grid grid-cols-[11em_2em_1fr] gap-2 py-2 text-sm">
+        <dt class="font-semibold">{{ k.label }}</dt><dd class="tabular-nums">{{ k.count }}</dd><dd>{{ k.means }}</dd>
+      </div>
+    </dl>
+    <article v-for="r in other.relations" :key="r.id" class="mt-4 rounded-md border border-rule p-4 dark:border-ruled">
+      <div class="flex flex-wrap items-baseline gap-x-2 text-sm">
+        <span class="rounded px-1.5 py-0.5 text-xs font-semibold" :class="RELATION_COLORS[r.kind]">{{ relationLabel(r.kind) }}</span>
+        <span class="font-semibold">{{ r.topic }}</span>
+      </div>
+      <div class="mt-2 grid gap-2 text-sm sm:grid-cols-2">
+        <blockquote class="border-l-4 border-rule pl-3 dark:border-ruled"><div class="text-xs text-muted dark:text-mutedd">法案 第 {{ r.bill_article }} 条</div>{{ r.bill_quote }}</blockquote>
+        <blockquote class="border-l-4 border-rule pl-3 dark:border-ruled"><div class="text-xs text-muted dark:text-mutedd">{{ r.law }} {{ r.law_label }}</div>{{ r.law_quote }}</blockquote>
+      </div>
+      <p class="mt-2">{{ r.reading }}</p>
+    </article>
+    <p class="mt-3 text-sm text-muted dark:text-mutedd">この節で選んだ組み合わせは網羅ではありません。同じ事柄を決めている法律を漏れなく探す方法はなく、ここに挙げたのは第3章の条文から思いつけたものです。</p>
+  </section>
+
+  <section class="mt-10" aria-labelledby="s6">
+    <h2 id="s6" class="text-lg font-semibold">6. Lean が保証すること、しないこと</h2>
     <p class="mt-2">Lean が保証するのは「こちらが書いた論理式のもとで、定理が正しい」ことだけです。論理式が条文を正しく写しているかは、人が読んで確かめるしかありません。たとえば F2 は、第28条の「前年の合計所得金額」を届け出る本人の所得と読んだうえでの結果です。</p>
-    <p class="mt-2">対象外：{{ bill.out_of_scope }}。条文が引いている所得税法・地方税法などの中身にも立ち入っていません。</p>
+    <p class="mt-2">対象外：{{ bill.out_of_scope }}。5 節の他の法律は、条文の在りかと文言を機械で確かめ、施行日のかみ合いを Lean で確かめましたが、借りている言葉の中身（合計所得金額の計算のしかたなど）までは論理式にしていません。</p>
     <p class="mt-2">ソースは <a class="text-link underline-offset-2 hover:underline dark:text-linkd" :href="leanUrl">lean/</a> にあります。手元で確かめるには、<code class="font-mono text-sm">elan</code> を入れて <code class="font-mono text-sm">cd lean &amp;&amp; lake build</code> を実行します。</p>
   </section>
 
@@ -126,16 +182,34 @@ const KIND_COLORS = {
   consistent: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-100',
   delegation: 'bg-stone-200 text-stone-800 dark:bg-stone-700 dark:text-stone-100',
 };
+const RELATION_COLORS = {
+  other_defers: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-100',
+  bill_decides: 'bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-100',
+  principle: 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-100',
+};
 const sum = obj => Object.values(obj).reduce((a, b) => a + b, 0);
+
+function otherLawsTakeaway(o) {
+  const refsOk = o.refs_found === o.refs.length;
+  const amendOk = o.amendments.every(a => a.ok);
+  const principle = o.relation_kinds.find(k => k.id === 'principle').count;
+  const parts = [refsOk ? `名指しで引いている ${o.refs.length} か所はすべて相手の条文にありました。` : `名指しで引いている ${o.refs.length} か所のうち ${o.refs.length - o.refs_found} か所が相手の条文に見つかりませんでした。`,
+                 amendOk ? `附則の書き換え ${o.amendments.length} か所は、施行日の時点の相手の法律とかみ合っていました。` : '附則の書き換えに、施行日の時点の相手の法律とかみ合わないものがありました。',
+                 `同じ事柄を決めている法律との関係で、片付け方がどちらの条文にも書いていないものが ${principle} つありました。原則で片付くので矛盾ではありませんが、条文だけを読む人には分かりません。`];
+  return parts.join('');
+}
 
 createApp({
   setup() {
     const labelOf = id => DATA.kinds.find(k => k.id === id).label;
     const countOf = id => DATA.kinds.find(k => k.id === id).count;
+    const other = DATA.other_laws;
+    const relationLabel = id => other.relation_kinds.find(k => k.id === id).label;
     return { bill: DATA.bill, kinds: DATA.kinds, findings: DATA.findings, delegations: DATA.delegations,
              delegationRows: DATA.delegation_rows, evaluative: DATA.evaluative, priority: DATA.priority,
              delegationTotal: sum(DATA.delegations), evaluativeTotal: sum(DATA.evaluative), priorityTotal: sum(DATA.priority),
-             theoremCount: DATA.theorem_count, leanUrl: DATA.lean_url, generated: DATA.generated, KIND_COLORS, labelOf, countOf };
+             theoremCount: DATA.theorem_count, leanUrl: DATA.lean_url, generated: DATA.generated, KIND_COLORS, labelOf, countOf,
+             other, otherTakeaway: otherLawsTakeaway(other), RELATION_COLORS, relationLabel };
   },
 }).mount('#app');
 </script>

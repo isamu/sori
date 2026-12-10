@@ -18,7 +18,7 @@ from parse_days import load_dousei
 from site_nav import site_nav_html, sitemap_xml
 from tedori_payload import tedori_payload
 from iryo_payload import iryo_payload
-from houan_payload import LEAN_FILE, houan_payload
+from houan_payload import LEAN_CROSSLAW_FILE, LEAN_FILE, houan_payload
 from zaisei_payload import pay_payload, spending_payload
 
 
@@ -131,10 +131,16 @@ def build_iryo():
     render("vue_iryo_template.html", payload, "iryo.html")
 
 
+HOUAN_OTHER_LAWS = ("refs", "amendments", "amendments_result", "crosslaw", "crosslaw_result")
+
+
+def houan_json(name):
+    return json.loads((ROOT / "houan" / f"{name}.json").read_text(encoding="utf-8"))
+
+
 def build_houan():
-    findings = json.loads((ROOT / "houan" / "findings.json").read_text(encoding="utf-8"))
-    counts = json.loads((ROOT / "houan" / "counts.json").read_text(encoding="utf-8"))
-    payload = houan_payload(findings, counts, (ROOT / LEAN_FILE).read_text(encoding="utf-8"))
+    lean = [(ROOT / f).read_text(encoding="utf-8") for f in (LEAN_FILE, LEAN_CROSSLAW_FILE)]
+    payload = houan_payload(houan_json("findings"), houan_json("counts"), *lean, [houan_json(n) for n in HOUAN_OTHER_LAWS])
     payload["generated"] = datetime.date.today().isoformat()
     render("vue_houan_template.html", payload, "houan.html")
 
