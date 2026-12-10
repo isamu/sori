@@ -181,6 +181,16 @@ class AmendmentCheckTest(unittest.TestCase):
         self.assertTrue(run_check({"kind": "phrase", "suppl": True, "article": "2", "paragraph": "1", "phrases": ["六号"]}, LAW_XML)["ok"])
 
 
+class AbsentTest(unittest.TestCase):
+    def test_absent_word_passes_and_present_word_fails(self):
+        from houan_crosslaw import absent_ok
+        root = ET.fromstring(LAW_XML)
+        rel = {"law_absent": {"article": "10", "paragraph": "1", "words": ["支援金"]}}
+        self.assertTrue(absent_ok(rel, root))
+        self.assertFalse(absent_ok({"law_absent": {**rel["law_absent"], "words": ["支援金", "経費"]}}, root))
+        self.assertIsNone(absent_ok({}, root))
+
+
 class AmendmentRowsTest(unittest.TestCase):
     CHECK = {"id": "A", "supp": "附則", "law": "法", "effective": "2027-04-01", "purpose": "p"}
 
@@ -252,6 +262,37 @@ class PublishedCrossLawTest(unittest.TestCase):
         self.assertTrue(refs)
         self.assertTrue(all(r["exists"] for r in refs))
         self.assertTrue(all(r["term"] is None for r in refs if r["location"] == WHOLE_LAW))
+
+
+RAW = ROOT / "raw"
+HAS_SOURCES = (RAW / "houan" / "g22209001.html").exists() and (RAW / "egov").is_dir()
+
+
+@unittest.skipUnless(HAS_SOURCES, "法案本文と e-Gov の条文が手元にない（houan_fetch.py・egov_fetch.py・houan_amendments.py）")
+class RegeneratedFromSourcesTest(unittest.TestCase):
+    """保存した結果の JSON を、手元の法案本文と e-Gov の条文から計算し直したものと比べる。"""
+
+    def test_refs(self):
+        from houan_count import CHAPTER
+        from houan_refs import checked_rows
+        from houan_text import chapter_lines, html_to_text, split_articles
+        text = html_to_text((RAW / "houan" / "g22209001.html").read_text(encoding="utf-8"))
+        rows, _ = checked_rows(split_articles(chapter_lines(text, *CHAPTER)))
+        self.assertEqual(rows, load("houan/refs.json")["refs"])
+
+    def test_crosslaw(self):
+        from houan_crosslaw import crosslaw_results
+        self.assertEqual(crosslaw_results(load("houan/crosslaw.json")["relations"]), load("houan/crosslaw_result.json")["results"])
+
+    def test_amendments(self):
+        checks = {c["id"]: c for c in load("houan/amendments.json")["checks"]}
+        for result in load("houan/amendments_result.json")["results"]:
+            for name, version in result["versions"].items():
+                path = RAW / "egov" / f"rev-{version['revision']}.xml"
+                if version["ok"] is None or not path.exists():
+                    continue
+                again = {"revision": version["revision"], **run_check(checks[result["id"]], path.read_text(encoding="utf-8"))}
+                self.assertEqual(again, version, f"{result['id']} {name}")
 
 
 if __name__ == "__main__":

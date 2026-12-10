@@ -37,15 +37,19 @@ def absent_ok(relation, root):
     return not any(word in text for word in absent["words"])
 
 
-def main():
-    relations = json.loads(CROSSLAW_PATH.read_text(encoding="utf-8"))["relations"]
+def crosslaw_results(relations):
+    """法案本文（raw/houan）と手元の e-Gov 条文（raw/egov）で、関係ごとの確かめを計算する。"""
     text = html_to_text(RAW_PATH.read_text(encoding="utf-8"))
     bill_articles = {a["article"]: squeeze(a["text"]) for a in split_articles(chapter_lines(text, *CHAPTER))}
     laws = {}
     for alias in {r["law"] for r in relations}:
         xml_text = (EGOV_DIR / f"{title_of(alias)}.xml").read_text(encoding="utf-8")
         laws[alias] = (ET.fromstring(xml_text), revision_of(xml_text))
-    results = [verify(r, bill_articles, laws) for r in relations]
+    return [verify(r, bill_articles, laws) for r in relations]
+
+
+def main():
+    results = crosslaw_results(json.loads(CROSSLAW_PATH.read_text(encoding="utf-8"))["relations"])
     RESULT_PATH.write_text(json.dumps({"checked": datetime.date.today().isoformat(), "results": results}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print([(r["id"], r["bill_quote_found"], r["law_quote_found"]) for r in results])
 
