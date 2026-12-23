@@ -11,6 +11,7 @@ PAGES = [
     {"file": "tedori.html", "href": "tedori.html", "title": "手取りは激減したのか"},
     {"file": "iryo.html", "href": "iryo.html", "title": "医療費シミュレーター"},
     {"file": "houan.html", "href": "houan.html", "title": "法案の矛盾を Lean で数える"},
+    {"file": "saifu.html", "href": "saifu.html", "title": "党首の財布"},
     {"file": "kyujin.html", "href": "kyujin.html", "title": "求人：国会議員"},
 ]
 
