@@ -1,0 +1,6023 @@
+[
+ {
+  "person": "高市早苗",
+  "group": "新時代政策研究会",
+  "category": "donations",
+  "summary_page": 140,
+  "summary_yen": 2724720,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T05:31:44+00:00",
+  "pages": [
+   {
+    "page": 155,
+    "category": "8.寄附・交付金（寄附金）",
+    "rows": [
+     {
+      "purpose": "寄附金",
+      "yen": 2000000,
+      "date": "R7/2/14",
+      "payee_kind": "organization",
+      "payee_name": "高市早苗連合後援会"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 24000,
+      "date": "R7/4/28",
+      "payee_kind": "organization",
+      "payee_name": "(一財)国民政治協会"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 600000,
+      "date": "R7/4/28",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党本部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 100000,
+      "date": "R7/9/10",
+      "payee_kind": "organization",
+      "payee_name": "高市早苗連合後援会"
+     }
+    ],
+    "page_subtotal": 2724000,
+    "other_spending": 720,
+    "page_total": 2724720,
+    "notes": ""
+   }
+  ]
+ },
+ {
+  "person": "高市早苗",
+  "group": "新時代政策研究会",
+  "category": "publicity",
+  "summary_page": 140,
+  "summary_yen": 42551457,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T02:25:31+00:00",
+  "pages": [
+   {
+    "page": 151,
+    "category": "4.宣伝事業費",
+    "rows": [
+     {
+      "purpose": "サーバー使用料",
+      "yen": 27500,
+      "date": "R7/1/27",
+      "payee_kind": "company",
+      "payee_name": "(株)奈良新聞社"
+     },
+     {
+      "purpose": "サーバー使用料",
+      "yen": 35200,
+      "date": "R7/2/28",
+      "payee_kind": "company",
+      "payee_name": "(株)奈良新聞社"
+     },
+     {
+      "purpose": "サーバー使用料",
+      "yen": 35200,
+      "date": "R7/3/27",
+      "payee_kind": "company",
+      "payee_name": "(株)奈良新聞社"
+     },
+     {
+      "purpose": "サーバー使用料",
+      "yen": 35200,
+      "date": "R7/4/28",
+      "payee_kind": "company",
+      "payee_name": "(株)奈良新聞社"
+     },
+     {
+      "purpose": "サーバー使用料",
+      "yen": 35200,
+      "date": "R7/5/27",
+      "payee_kind": "company",
+      "payee_name": "(株)奈良新聞社"
+     },
+     {
+      "purpose": "サーバー使用料",
+      "yen": 35200,
+      "date": "R7/6/27",
+      "payee_kind": "company",
+      "payee_name": "(株)奈良新聞社"
+     },
+     {
+      "purpose": "サーバー使用料",
+      "yen": 35200,
+      "date": "R7/7/28",
+      "payee_kind": "company",
+      "payee_name": "(株)奈良新聞社"
+     },
+     {
+      "purpose": "サーバー使用料",
+      "yen": 44000,
+      "date": "R7/8/27",
+      "payee_kind": "company",
+      "payee_name": "(株)奈良新聞社"
+     },
+     {
+      "purpose": "サーバー使用料",
+      "yen": 55000,
+      "date": "R7/9/29",
+      "payee_kind": "company",
+      "payee_name": "(株)奈良新聞社"
+     },
+     {
+      "purpose": "サーバー使用料",
+      "yen": 61600,
+      "date": "R7/10/27",
+      "payee_kind": "company",
+      "payee_name": "(株)奈良新聞社"
+     },
+     {
+      "purpose": "ネット献金システム継続費",
+      "yen": 158400,
+      "date": "R7/11/10",
+      "payee_kind": "company",
+      "payee_name": "イチニ(株)"
+     },
+     {
+      "purpose": "サーバー使用料",
+      "yen": 86900,
+      "date": "R7/11/27",
+      "payee_kind": "company",
+      "payee_name": "(株)奈良新聞社"
+     },
+     {
+      "purpose": "サーバー使用料",
+      "yen": 34100,
+      "date": "R7/12/29",
+      "payee_kind": "company",
+      "payee_name": "(株)奈良新聞社"
+     }
+    ],
+    "page_subtotal": 678700,
+    "other_spending": 445,
+    "page_total": 679145,
+    "notes": ""
+   },
+   {
+    "page": 152,
+    "category": "4.宣伝事業費（宣伝広報費）",
+    "rows": [
+     {
+      "purpose": "YouTubeチャンネル撮影：編集費",
+      "yen": 650000,
+      "date": "R7/1/9",
+      "payee_kind": "company",
+      "payee_name": "(株)VideoCG"
+     },
+     {
+      "purpose": "YouTubeチャンネル撮影・編集費",
+      "yen": 453000,
+      "date": "R7/4/10",
+      "payee_kind": "company",
+      "payee_name": "(株)VideoCG"
+     },
+     {
+      "purpose": "YouTubeチャンネル撮影・編集費",
+      "yen": 400000,
+      "date": "R7/5/9",
+      "payee_kind": "company",
+      "payee_name": "(株)VideoCG"
+     },
+     {
+      "purpose": "動画撮影編集費",
+      "yen": 1181400,
+      "date": "R7/5/23",
+      "payee_kind": "company",
+      "payee_name": "PoliLab(同)"
+     },
+     {
+      "purpose": "YouTubeチャンネル撮影・編集費",
+      "yen": 457000,
+      "date": "R7/6/10",
+      "payee_kind": "company",
+      "payee_name": "(株)VideoCG"
+     },
+     {
+      "purpose": "動画撮影編集費",
+      "yen": 1719300,
+      "date": "R7/6/26",
+      "payee_kind": "company",
+      "payee_name": "PoliLab(同)"
+     },
+     {
+      "purpose": "YouTubeチャンネル撮影・編集費",
+      "yen": 203000,
+      "date": "R7/7/10",
+      "payee_kind": "company",
+      "payee_name": "(株)VideoCG"
+     },
+     {
+      "purpose": "動画撮影編集費",
+      "yen": 1241900,
+      "date": "R7/7/25",
+      "payee_kind": "company",
+      "payee_name": "PoliLab(同)"
+     },
+     {
+      "purpose": "YouTubeチャンネル撮影・編集費",
+      "yen": 232000,
+      "date": "R7/8/12",
+      "payee_kind": "company",
+      "payee_name": "(株)VideoCG"
+     },
+     {
+      "purpose": "動画撮影編集費",
+      "yen": 5487900,
+      "date": "R7/8/25",
+      "payee_kind": "company",
+      "payee_name": "PoliLab(同)"
+     },
+     {
+      "purpose": "YouTubeチャンネル撮影・編集費",
+      "yen": 200000,
+      "date": "R7/9/10",
+      "payee_kind": "company",
+      "payee_name": "(株)VideoCG"
+     },
+     {
+      "purpose": "YouTubeチャンネル撮影・編集費",
+      "yen": 650000,
+      "date": "R7/10/17",
+      "payee_kind": "company",
+      "payee_name": "(株)VideoCG"
+     },
+     {
+      "purpose": "動画撮影編集費",
+      "yen": 14000000,
+      "date": "R7/10/17",
+      "payee_kind": "company",
+      "payee_name": "PoliLab(同)"
+     },
+     {
+      "purpose": "記者会見実施支援費用",
+      "yen": 3850000,
+      "date": "R7/10/29",
+      "payee_kind": "company",
+      "payee_name": "(株)カエカ"
+     },
+     {
+      "purpose": "コンサルティング費用",
+      "yen": 3300000,
+      "date": "R7/10/29",
+      "payee_kind": "company",
+      "payee_name": "(株)カエカ"
+     }
+    ],
+    "page_subtotal": 34025500,
+    "other_spending": null,
+    "page_total": null,
+    "notes": ""
+   },
+   {
+    "page": 153,
+    "category": "4.宣伝事業費（宣伝広報費）",
+    "rows": [
+     {
+      "purpose": "メイクアップ費用",
+      "yen": 1210000,
+      "date": "R7/10/29",
+      "payee_kind": "company",
+      "payee_name": "(株)カエカ"
+     },
+     {
+      "purpose": "宣材撮影・パネルデザイン費用",
+      "yen": 596762,
+      "date": "R7/10/29",
+      "payee_kind": "company",
+      "payee_name": "(株)カエカ"
+     },
+     {
+      "purpose": "ビジュアルブランディング支援費用",
+      "yen": 3300000,
+      "date": "R7/10/29",
+      "payee_kind": "company",
+      "payee_name": "(株)カエカ"
+     },
+     {
+      "purpose": "ヘアメイク支援費用",
+      "yen": 660000,
+      "date": "R7/12/10",
+      "payee_kind": "company",
+      "payee_name": "(株)カエカ"
+     }
+    ],
+    "page_subtotal": 5766762,
+    "other_spending": 11500,
+    "page_total": 39803762,
+    "notes": ""
+   },
+   {
+    "page": 154,
+    "category": "4.宣伝事業費（印刷製本費）",
+    "rows": [
+     {
+      "purpose": "ポスター・パネル印刷費",
+      "yen": 2068000,
+      "date": "R7/10/29",
+      "payee_kind": "company",
+      "payee_name": "(株)天理時報社"
+     }
+    ],
+    "page_subtotal": 2068000,
+    "other_spending": 550,
+    "page_total": 2068550,
+    "notes": ""
+   }
+  ]
+ },
+ {
+  "person": "高市早苗",
+  "group": "自由民主党奈良県第二選挙区支部",
+  "category": "donations",
+  "summary_page": 20,
+  "summary_yen": 4677325,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T05:36:53+00:00",
+  "pages": [
+   {
+    "page": 82,
+    "category": "8.寄附・交付金（交付金）",
+    "rows": [
+     {
+      "purpose": "交付金",
+      "yen": 50000,
+      "date": "R7/1/25",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党大和郡山市支部"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 303000,
+      "date": "R7/12/15",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党大和郡山市支部"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 300000,
+      "date": "R7/8/25",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党奈良県支部連合会"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 300000,
+      "date": "R7/12/25",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党奈良県支部連合会"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 10000,
+      "date": "R7/9/21",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党三郷町支部"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 192000,
+      "date": "R7/12/15",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党三郷町支部"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 50000,
+      "date": "R7/10/25",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党山添村支部"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 243000,
+      "date": "R7/12/15",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党山添村支部"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 12000,
+      "date": "R7/10/14",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党田原本町支部"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 50000,
+      "date": "R7/10/29",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党田原本町支部"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 194000,
+      "date": "R7/12/15",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党田原本町支部"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 133000,
+      "date": "R7/12/15",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党河合町支部"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 144000,
+      "date": "R7/12/15",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党安堵町支部"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 159000,
+      "date": "R7/12/15",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党斑鳩町支部"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 137000,
+      "date": "R7/12/15",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党川西町支部"
+     }
+    ],
+    "page_subtotal": 2277000,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "第9～15行および小計は、取消線のある記載を除き、訂正後の記載を採用。"
+   },
+   {
+    "page": 83,
+    "category": "8.寄附・交付金（交付金）",
+    "rows": [
+     {
+      "purpose": "交付金",
+      "yen": 252000,
+      "date": "R7/12/15",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党広陵町支部"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 199000,
+      "date": "R7/12/15",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党王寺町支部"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 150000,
+      "date": "R7/12/15",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党上牧町支部"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 129000,
+      "date": "R7/12/15",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党三宅町支部"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 122000,
+      "date": "R7/12/15",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党平群町支部"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 322000,
+      "date": "R7/12/15",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党都祁支部"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 259000,
+      "date": "R7/12/15",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党香芝市支部"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 220000,
+      "date": "R7/12/15",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党天理市支部"
+     }
+    ],
+    "page_subtotal": 1653000,
+    "other_spending": 6440,
+    "page_total": 3936440,
+    "notes": "行番号16～23。取消線のある記載は除外し、訂正後の金額・支出先を転記。"
+   },
+   {
+    "page": 84,
+    "category": "8.寄附・交付金（寄附金）",
+    "rows": [
+     {
+      "purpose": "寄附金",
+      "yen": 50000,
+      "date": "R7/3/5",
+      "payee_kind": "organization",
+      "payee_name": "木下みつひろ後援会"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 200000,
+      "date": "R7/3/5",
+      "payee_kind": "organization",
+      "payee_name": "下村佳史後援会"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 150000,
+      "date": "R7/8/8",
+      "payee_kind": "organization",
+      "payee_name": "植田昌孝後援会"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 150000,
+      "date": "R7/8/8",
+      "payee_kind": "organization",
+      "payee_name": "藤井誠人後援会"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 70000,
+      "date": "R7/8/8",
+      "payee_kind": "organization",
+      "payee_name": "村上きよじ後援会"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 100000,
+      "date": "R7/8/22",
+      "payee_kind": "organization",
+      "payee_name": "高市早苗石川県後援会"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 20000,
+      "date": "R7/11/25",
+      "payee_kind": "organization",
+      "payee_name": "自由民主党愛知県第十四選挙区支部"
+     }
+    ],
+    "page_subtotal": 740000,
+    "other_spending": 885,
+    "page_total": 740885,
+    "notes": "7行目は訂正後の記載を採用。8・9行目は取消線があるため除外。小計・合計も訂正後の印字額を採用。6行目の幹事長の個人名は省略。"
+   }
+  ]
+ },
+ {
+  "person": "高市早苗",
+  "group": "自由民主党奈良県第二選挙区支部",
+  "category": "publicity",
+  "summary_page": 20,
+  "summary_yen": 39471277,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T02:29:02+00:00",
+  "pages": [
+   {
+    "page": 79,
+    "category": "4.宣伝事業費（印刷製本費）",
+    "rows": [
+     {
+      "purpose": "ポスター製作費",
+      "yen": 514800,
+      "date": "R7/1/24",
+      "payee_kind": "company",
+      "payee_name": "(株)昭文社"
+     },
+     {
+      "purpose": "自由民主印刷代",
+      "yen": 1806600,
+      "date": "R7/6/27",
+      "payee_kind": "company",
+      "payee_name": "イノウエ印刷"
+     }
+    ],
+    "page_subtotal": 2321400,
+    "other_spending": 220,
+    "page_total": 2321620,
+    "notes": ""
+   },
+   {
+    "page": 80,
+    "category": "4.宣伝事業費",
+    "rows": [
+     {
+      "purpose": "自由民主折込費",
+      "yen": 445027,
+      "date": "R7/6/17",
+      "payee_kind": "company",
+      "payee_name": "（株）読宣"
+     },
+     {
+      "purpose": "自由民主折発送費",
+      "yen": 2816000,
+      "date": "R7/6/18",
+      "payee_kind": "company",
+      "payee_name": "日本郵便(株)"
+     },
+     {
+      "purpose": "自由民主折発送費",
+      "yen": 1133000,
+      "date": "R7/6/20",
+      "payee_kind": "company",
+      "payee_name": "日本郵便(株)"
+     }
+    ],
+    "page_subtotal": 4394027,
+    "other_spending": 445,
+    "page_total": 4394472,
+    "notes": "項目別区分の括弧内は冒頭2文字が判読困難。末尾は「発送費」。"
+   },
+   {
+    "page": 81,
+    "category": "4.宣伝事業費（宣伝広報費）",
+    "rows": [
+     {
+      "purpose": "動画撮影編集費",
+      "yen": 1336907,
+      "date": "R7/4/25",
+      "payee_kind": "company",
+      "payee_name": "ＰｏｌｉＬａｂ(同)"
+     },
+     {
+      "purpose": "広告掲載費",
+      "yen": 20000000,
+      "date": "R7/6/30",
+      "payee_kind": "company",
+      "payee_name": "ＰｏｌｉＬａｂ(同)"
+     },
+     {
+      "purpose": "ＷＥＢサイト等企画制作費",
+      "yen": 9527250,
+      "date": "R7/10/17",
+      "payee_kind": "organization",
+      "payee_name": "(一社)藤川選挙戦略研究所"
+     },
+     {
+      "purpose": "レンタカー代",
+      "yen": 130000,
+      "date": "R7/10/17",
+      "payee_kind": "company",
+      "payee_name": "(株)ﾄﾖﾀﾚﾝﾀﾘｰｽ奈良"
+     },
+     {
+      "purpose": "写真代",
+      "yen": 95568,
+      "date": "R7/12/2",
+      "payee_kind": "company",
+      "payee_name": "(株)ラボ東京"
+     },
+     {
+      "purpose": "動画撮影編集費",
+      "yen": 1540000,
+      "date": "R7/12/26",
+      "payee_kind": "company",
+      "payee_name": "ＰｏｌｉＬａｂ(同)"
+     },
+     {
+      "purpose": "レンタカー代",
+      "yen": 110000,
+      "date": "R7/12/26",
+      "payee_kind": "company",
+      "payee_name": "(株)ﾄﾖﾀﾚﾝﾀﾘｰｽ奈良"
+     }
+    ],
+    "page_subtotal": 32739725,
+    "other_spending": 15460,
+    "page_total": 32755185,
+    "notes": ""
+   }
+  ]
+ },
+ {
+  "person": "水岡俊一",
+  "group": "みずおか俊一後援会",
+  "category": "newsletter",
+  "summary_page": 5,
+  "summary_yen": 2918116,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T02:24:03+00:00",
+  "pages": [
+   {
+    "page": 8,
+    "category": "3.機関紙誌の発行事業費（印刷・発送費）",
+    "rows": [
+     {
+      "purpose": "活動報告紙印刷・発送費",
+      "yen": 2807566,
+      "date": "R7/12/26",
+      "payee_kind": "company",
+      "payee_name": "大和出版印刷(株)"
+     }
+    ],
+    "page_subtotal": 2807566,
+    "other_spending": 110,
+    "page_total": 2807676,
+    "notes": ""
+   },
+   {
+    "page": 9,
+    "category": "3.機関紙誌の発行事業費（制作費）",
+    "rows": [
+     {
+      "purpose": "デザイン料",
+      "yen": 110000,
+      "date": "R7/12/24",
+      "payee_kind": "company",
+      "payee_name": "㈱ANAGUMA"
+     }
+    ],
+    "page_subtotal": 110000,
+    "other_spending": 440,
+    "page_total": 110440,
+    "notes": ""
+   }
+  ]
+ },
+ {
+  "person": "水岡俊一",
+  "group": "立憲民主党参議院比例区第5総支部",
+  "category": "newsletter",
+  "summary_page": 8,
+  "summary_yen": 5455417,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T02:23:52+00:00",
+  "pages": [
+   {
+    "page": 14,
+    "category": "3.機関紙誌の発行事業費（制作・印刷費・発送費）",
+    "rows": [
+     {
+      "purpose": "活動報告紙印刷・発送費",
+      "yen": 2130150,
+      "date": "R7/4/17",
+      "payee_kind": "company",
+      "payee_name": "大和出版印刷株式会社"
+     },
+     {
+      "purpose": "活動報告紙印刷・発送費",
+      "yen": 3325267,
+      "date": "R7/8/28",
+      "payee_kind": "company",
+      "payee_name": "大和出版印刷株式会社"
+     }
+    ],
+    "page_subtotal": 5455417,
+    "other_spending": 0,
+    "page_total": 5455417,
+    "notes": ""
+   }
+  ]
+ },
+ {
+  "person": "岡本三成",
+  "group": "三成会",
+  "category": "office",
+  "summary_page": 7,
+  "summary_yen": 1114451,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T02:25:56+00:00",
+  "pages": [
+   {
+    "page": 9,
+    "category": "4.事務所費",
+    "rows": [
+     {
+      "purpose": "コピー機リース料",
+      "yen": 19140,
+      "date": "R7/1/27",
+      "payee_kind": "company",
+      "payee_name": "三菱HCビジネスリース㈱"
+     },
+     {
+      "purpose": "読売・日経新聞",
+      "yen": 10300,
+      "date": "R7/1/28",
+      "payee_kind": "company",
+      "payee_name": "丸の内新聞㈱"
+     },
+     {
+      "purpose": "政治資金監査報告書作成報酬",
+      "yen": 49895,
+      "date": "R7/2/26",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "コピー機リース料",
+      "yen": 19140,
+      "date": "R7/2/27",
+      "payee_kind": "company",
+      "payee_name": "三菱HCビジネスリース㈱"
+     },
+     {
+      "purpose": "読売・日経新聞",
+      "yen": 10300,
+      "date": "R7/2/28",
+      "payee_kind": "company",
+      "payee_name": "丸の内新聞㈱"
+     },
+     {
+      "purpose": "各種コンテンツ利用料",
+      "yen": 25190,
+      "date": "R7/2/28",
+      "payee_kind": "company",
+      "payee_name": "オフィスサービス㈱"
+     },
+     {
+      "purpose": "ネクスタ名刺管理システム年間利用料",
+      "yen": 33000,
+      "date": "R7/3/4",
+      "payee_kind": "company",
+      "payee_name": "東日印刷㈱"
+     },
+     {
+      "purpose": "コピー機リース料",
+      "yen": 19140,
+      "date": "R7/3/27",
+      "payee_kind": "company",
+      "payee_name": "三菱HCビジネスリース㈱"
+     },
+     {
+      "purpose": "読売・日経新聞",
+      "yen": 10300,
+      "date": "R7/3/28",
+      "payee_kind": "company",
+      "payee_name": "丸の内新聞㈱"
+     },
+     {
+      "purpose": "システム使用料",
+      "yen": 145380,
+      "date": "R7/4/12",
+      "payee_kind": "company",
+      "payee_name": "*1"
+     },
+     {
+      "purpose": "読売・日経新聞",
+      "yen": 10300,
+      "date": "R7/4/28",
+      "payee_kind": "company",
+      "payee_name": "丸の内新聞㈱"
+     },
+     {
+      "purpose": "コピー機リース料",
+      "yen": 19140,
+      "date": "R7/4/28",
+      "payee_kind": "company",
+      "payee_name": "三菱HCビジネスリース㈱"
+     },
+     {
+      "purpose": "コピー機リース料",
+      "yen": 19140,
+      "date": "R7/5/27",
+      "payee_kind": "company",
+      "payee_name": "三菱HCビジネスリース㈱"
+     },
+     {
+      "purpose": "読売・日経新聞",
+      "yen": 10300,
+      "date": "R7/5/28",
+      "payee_kind": "company",
+      "payee_name": "丸の内新聞㈱"
+     },
+     {
+      "purpose": "コピー機メンテナンス・カウント代等",
+      "yen": 10296,
+      "date": "R7/6/6",
+      "payee_kind": "company",
+      "payee_name": "*4"
+     }
+    ],
+    "page_subtotal": 410961,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "10行目と15行目の支出先はそれぞれ「*1」「*4」と印字されており、名称はこの頁では確認できない。payee_kindは支出目的から推定。"
+   },
+   {
+    "page": 10,
+    "category": "4.事務所費",
+    "rows": [
+     {
+      "purpose": "コピー機リース料",
+      "yen": 19140,
+      "date": "R7/6/27",
+      "payee_kind": "company",
+      "payee_name": "三菱HCビジネスリース㈱"
+     },
+     {
+      "purpose": "読売・日経新聞",
+      "yen": 10300,
+      "date": "R7/6/30",
+      "payee_kind": "company",
+      "payee_name": "丸の内新聞㈱"
+     },
+     {
+      "purpose": "コピー機リース料",
+      "yen": 19140,
+      "date": "R7/7/28",
+      "payee_kind": "company",
+      "payee_name": "三菱HCビジネスリース㈱"
+     },
+     {
+      "purpose": "読売・日経新聞",
+      "yen": 10300,
+      "date": "R7/7/28",
+      "payee_kind": "company",
+      "payee_name": "丸の内新聞㈱"
+     },
+     {
+      "purpose": "コピー機リース料",
+      "yen": 19140,
+      "date": "R7/8/27",
+      "payee_kind": "company",
+      "payee_name": "三菱HCビジネスリース㈱"
+     },
+     {
+      "purpose": "読売・日経新聞",
+      "yen": 10300,
+      "date": "R7/8/28",
+      "payee_kind": "company",
+      "payee_name": "丸の内新聞㈱"
+     },
+     {
+      "purpose": "読売・日経新聞",
+      "yen": 10300,
+      "date": "R7/9/29",
+      "payee_kind": "company",
+      "payee_name": "丸の内新聞㈱"
+     },
+     {
+      "purpose": "コピー機リース料",
+      "yen": 19140,
+      "date": "R7/9/29",
+      "payee_kind": "company",
+      "payee_name": "三菱HCビジネスリース㈱"
+     },
+     {
+      "purpose": "コピー機メンテナンス・カウント代等",
+      "yen": 26568,
+      "date": "R7/10/6",
+      "payee_kind": "company",
+      "payee_name": "*5"
+     },
+     {
+      "purpose": "コピー機リース料",
+      "yen": 19140,
+      "date": "R7/10/27",
+      "payee_kind": "company",
+      "payee_name": "三菱HCビジネスリース㈱"
+     },
+     {
+      "purpose": "読売・日経新聞",
+      "yen": 10300,
+      "date": "R7/10/28",
+      "payee_kind": "company",
+      "payee_name": "丸の内新聞㈱"
+     },
+     {
+      "purpose": "ChatGPT年間利用料",
+      "yen": 156259,
+      "date": "R7/10/29",
+      "payee_kind": "company",
+      "payee_name": "OpenAI"
+     },
+     {
+      "purpose": "通信費",
+      "yen": 26400,
+      "date": "R7/11/20",
+      "payee_kind": "company",
+      "payee_name": "KDDI Digital Life㈱"
+     },
+     {
+      "purpose": "コピー機リース料",
+      "yen": 19140,
+      "date": "R7/11/27",
+      "payee_kind": "company",
+      "payee_name": "三菱HCビジネスリース㈱"
+     },
+     {
+      "purpose": "読売・日経新聞",
+      "yen": 10300,
+      "date": "R7/11/28",
+      "payee_kind": "company",
+      "payee_name": "丸の内新聞㈱"
+     }
+    ],
+    "page_subtotal": 385867,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "行番号16～30。24行目の支払先は「*5」と印刷されており、会社と推定。27行目の住所欄に「*6」、28行目の備考欄に「*7」と記載。"
+   },
+   {
+    "page": 11,
+    "category": "4.事務所費",
+    "rows": [
+     {
+      "purpose": "コピー機リース料",
+      "yen": 19140,
+      "date": "R7/12/29",
+      "payee_kind": "company",
+      "payee_name": "三菱HCビジネスリース㈱"
+     },
+     {
+      "purpose": "読売・日経新聞",
+      "yen": 10300,
+      "date": "R7/12/29",
+      "payee_kind": "company",
+      "payee_name": "丸の内新聞㈱"
+     }
+    ],
+    "page_subtotal": 29440,
+    "other_spending": 288183,
+    "page_total": 1114451,
+    "notes": ""
+   }
+  ]
+ },
+ {
+  "person": "岡本三成",
+  "group": "公明党衆議院小選挙区東京第29総支部",
+  "category": "donations",
+  "summary_page": 6,
+  "summary_yen": 2825000,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T05:31:44+00:00",
+  "pages": [
+   {
+    "page": 16,
+    "category": "8.寄附・交付金（寄附金）",
+    "rows": [
+     {
+      "purpose": "寄附金",
+      "yen": 2000000,
+      "date": "R7/12/18",
+      "payee_kind": "organization",
+      "payee_name": "三成会"
+     },
+     {
+      "purpose": "金銭以外のものによる寄附相当分",
+      "yen": 825000,
+      "date": "R7/12/25",
+      "payee_kind": "organization",
+      "payee_name": "三成会"
+     }
+    ],
+    "page_subtotal": 2825000,
+    "other_spending": 0,
+    "page_total": 2825000,
+    "notes": ""
+   }
+  ]
+ },
+ {
+  "person": "岡本三成",
+  "group": "公明党衆議院小選挙区東京第29総支部",
+  "category": "office",
+  "summary_page": 6,
+  "summary_yen": 3769930,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T02:26:06+00:00",
+  "pages": [
+   {
+    "page": 10,
+    "category": "4.事務所費",
+    "rows": [
+     {
+      "purpose": "荒川事務所駐車場",
+      "yen": 36600,
+      "date": "R7/1/27",
+      "payee_kind": "company",
+      "payee_name": "㈱アズーム"
+     },
+     {
+      "purpose": "1月分荒川事務所家賃",
+      "yen": 137500,
+      "date": "R7/1/28",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "車両修理代",
+      "yen": 251427,
+      "date": "R7/2/6",
+      "payee_kind": "company",
+      "payee_name": "山岸モータース"
+     },
+     {
+      "purpose": "政治資金監査報告書作成報酬",
+      "yen": 99790,
+      "date": "R7/2/18",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "携帯電話代",
+      "yen": 21432,
+      "date": "R7/2/25",
+      "payee_kind": "company",
+      "payee_name": "KDDI㈱"
+     },
+     {
+      "purpose": "政治資金監査報告書源泉徴収税",
+      "yen": 10210,
+      "date": "R7/2/27",
+      "payee_kind": "organization",
+      "payee_name": "荒川税務署"
+     },
+     {
+      "purpose": "荒川事務所駐車場",
+      "yen": 36600,
+      "date": "R7/2/27",
+      "payee_kind": "company",
+      "payee_name": "㈱アズーム"
+     },
+     {
+      "purpose": "2月分荒川事務所家賃",
+      "yen": 140206,
+      "date": "R7/2/27",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "車検・法定点検費用",
+      "yen": 39250,
+      "date": "R7/3/4",
+      "payee_kind": "company",
+      "payee_name": "トヨタモビリティ東京㈱"
+     },
+     {
+      "purpose": "3月分荒川事務所家賃",
+      "yen": 137500,
+      "date": "R7/3/25",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "車検代",
+      "yen": 150976,
+      "date": "R7/3/25",
+      "payee_kind": "company",
+      "payee_name": "トヨタモビリティ東京㈱"
+     },
+     {
+      "purpose": "荒川事務所駐車場",
+      "yen": 36600,
+      "date": "R7/3/27",
+      "payee_kind": "company",
+      "payee_name": "㈱アズーム"
+     },
+     {
+      "purpose": "車両保険代",
+      "yen": 92380,
+      "date": "R7/4/10",
+      "payee_kind": "company",
+      "payee_name": "SBI損害保険㈱"
+     },
+     {
+      "purpose": "荒川事務所再契約料",
+      "yen": 132000,
+      "date": "R7/4/15",
+      "payee_kind": "company",
+      "payee_name": "㈱ブルーノートシステム"
+     },
+     {
+      "purpose": "火災・地震保険料",
+      "yen": 10570,
+      "date": "R7/4/17",
+      "payee_kind": "company",
+      "payee_name": "損害保険ジャパン㈱"
+     }
+    ],
+    "page_subtotal": 1333041,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "山岸モータースは屋号からcompanyに分類。その他の支出と合計は空欄。"
+   },
+   {
+    "page": 11,
+    "category": "4.事務所費",
+    "rows": [
+     {
+      "purpose": "4月分荒川事務所家賃",
+      "yen": 140206,
+      "date": "R7/4/25",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "荒川事務所駐車場",
+      "yen": 36600,
+      "date": "R7/4/28",
+      "payee_kind": "company",
+      "payee_name": "㈱アズーム"
+     },
+     {
+      "purpose": "R7.4月分電報代",
+      "yen": 20570,
+      "date": "R7/5/8",
+      "payee_kind": "company",
+      "payee_name": "㈱KSGインターナショナル"
+     },
+     {
+      "purpose": "5月分荒川事務所家賃",
+      "yen": 137500,
+      "date": "R7/5/27",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "荒川事務所駐車場",
+      "yen": 36600,
+      "date": "R7/5/27",
+      "payee_kind": "company",
+      "payee_name": "㈱アズーム"
+     },
+     {
+      "purpose": "6月分荒川事務所家賃",
+      "yen": 140206,
+      "date": "R7/6/24",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "荒川事務所駐車場",
+      "yen": 36600,
+      "date": "R7/6/27",
+      "payee_kind": "company",
+      "payee_name": "㈱アズーム"
+     },
+     {
+      "purpose": "7月分荒川事務所家賃",
+      "yen": 137500,
+      "date": "R7/7/25",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "荒川事務所駐車場",
+      "yen": 52600,
+      "date": "R7/7/28",
+      "payee_kind": "company",
+      "payee_name": "㈱アズーム"
+     },
+     {
+      "purpose": "荒川事務所駐車場",
+      "yen": 36600,
+      "date": "R7/8/27",
+      "payee_kind": "company",
+      "payee_name": "㈱アズーム"
+     },
+     {
+      "purpose": "8月分荒川事務所家賃",
+      "yen": 140206,
+      "date": "R7/8/27",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "9月分荒川事務所家賃",
+      "yen": 137500,
+      "date": "R7/9/25",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "荒川事務所駐車場",
+      "yen": 36600,
+      "date": "R7/9/29",
+      "payee_kind": "company",
+      "payee_name": "㈱アズーム"
+     },
+     {
+      "purpose": "荒川事務所駐車場",
+      "yen": 36600,
+      "date": "R7/10/27",
+      "payee_kind": "company",
+      "payee_name": "㈱アズーム"
+     },
+     {
+      "purpose": "10月分荒川事務所家賃",
+      "yen": 140206,
+      "date": "R7/10/28",
+      "payee_kind": "individual",
+      "payee_name": ""
+     }
+    ],
+    "page_subtotal": 1266094,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "行番号16～30の順。その他の支出、合計は空欄。"
+   },
+   {
+    "page": 12,
+    "category": "4.事務所費",
+    "rows": [
+     {
+      "purpose": "自動車修理代",
+      "yen": 21450,
+      "date": "R7/11/7",
+      "payee_kind": "company",
+      "payee_name": "㈱山岸モータース"
+     },
+     {
+      "purpose": "自動車整備代",
+      "yen": 16259,
+      "date": "R7/11/14",
+      "payee_kind": "company",
+      "payee_name": "トヨタモビリティ東京㈱"
+     },
+     {
+      "purpose": "11月分荒川事務所家賃",
+      "yen": 137500,
+      "date": "R7/11/25",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "携帯電話代",
+      "yen": 12906,
+      "date": "R7/11/25",
+      "payee_kind": "company",
+      "payee_name": "KDDI㈱"
+     },
+     {
+      "purpose": "荒川事務所駐車場",
+      "yen": 36600,
+      "date": "R7/11/27",
+      "payee_kind": "company",
+      "payee_name": "㈱アズーム"
+     },
+     {
+      "purpose": "12月分荒川事務所家賃",
+      "yen": 139719,
+      "date": "R7/12/23",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "荒川事務所駐車場",
+      "yen": 36600,
+      "date": "R7/12/29",
+      "payee_kind": "company",
+      "payee_name": "㈱アズーム"
+     }
+    ],
+    "page_subtotal": 401034,
+    "other_spending": 769761,
+    "page_total": 3769930,
+    "notes": ""
+   }
+  ]
+ },
+ {
+  "person": "吉村洋文",
+  "group": "友洋会",
+  "category": "publicity",
+  "summary_page": 5,
+  "summary_yen": 177200,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T02:43:52+00:00",
+  "pages": [
+   {
+    "page": 8,
+    "category": "4. 宣伝事業費／宣伝広報費",
+    "rows": [],
+    "page_subtotal": null,
+    "other_spending": 177200,
+    "page_total": 177200,
+    "notes": "行番号1～15はすべて空欄。"
+   }
+  ]
+ },
+ {
+  "person": "吉村洋文",
+  "group": "日本維新の会大阪府総支部",
+  "category": "donations",
+  "summary_page": 8,
+  "summary_yen": 22995000,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T05:34:44+00:00",
+  "pages": [
+   {
+    "page": 33,
+    "category": "8. 寄附・交付金（寄附金）",
+    "rows": [
+     {
+      "purpose": "寄附金",
+      "yen": 452000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市北区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 167000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市都島区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 66000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市福島区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 120000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市此花区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 204000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市中央区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 194000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市西区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 482000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市港区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 107000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市大正区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 132000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市天王寺区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 60000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市浪速区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 137000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市西淀川区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 934000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市淀川区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 200000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市東淀川区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 174000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市東成区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 477000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市生野区支部"
+     }
+    ],
+    "page_subtotal": 3906000,
+    "other_spending": null,
+    "page_total": null,
+    "notes": ""
+   },
+   {
+    "page": 34,
+    "category": "8．寄附・交付金　寄附金",
+    "rows": [
+     {
+      "purpose": "寄附金",
+      "yen": 114000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市旭区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 550000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市城東区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 513000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市鶴見区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 957000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市阿倍野区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 622000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市住之江区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 271000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市住吉区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 189000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市東住吉区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 431000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市平野区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 274000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪市西成区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 415000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会堺市堺区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 216000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会堺市中区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 407000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会堺市東区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 878000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会堺市西区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 213000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会堺市南区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 172000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会堺市北区支部"
+     }
+    ],
+    "page_subtotal": 6222000,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "行番号16～30。その他の支出、合計の記載なし。"
+   },
+   {
+    "page": 35,
+    "category": "8．寄附・交付金　寄附金",
+    "rows": [
+     {
+      "purpose": "寄附金",
+      "yen": 57000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会堺市美原区支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 184000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府岸和田市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 885000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府豊中市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 246000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府池田市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 685000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府吹田市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 258000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府泉大津市及び泉北郡忠岡町支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 506000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府高槻市三島郡支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 284000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府貝塚市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 623000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府守口市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 825000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府枚方市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 423000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府茨木市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 769000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府八尾市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 363000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府泉佐野市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 244000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府富田林市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 87000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府大阪狭山市支部"
+     }
+    ],
+    "page_subtotal": 6439000,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "行番号31～45。"
+   },
+   {
+    "page": 36,
+    "category": "8．寄附・交付金（寄附金）",
+    "rows": [
+     {
+      "purpose": "寄附金",
+      "yen": 442000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府寝屋川市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 527000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府松原市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 243000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府大東市及び四條畷市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 210000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府和泉市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 249000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府箕面市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 144000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府豊能郡支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 251000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府柏原市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 351000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府羽曳野市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 431000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府門真市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 123000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府摂津市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 521000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府高石市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 60000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府藤井寺市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 1488000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府東大阪市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 148000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府交野市支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 205000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府阪南市及び泉南郡岬町支部"
+     }
+    ],
+    "page_subtotal": 5393000,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "行番号46～60の順。"
+   },
+   {
+    "page": 37,
+    "category": "8. 寄附・交付金（寄附金）",
+    "rows": [
+     {
+      "purpose": "寄附金",
+      "yen": 201000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府泉南市及び泉南郡田尻町支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 120000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府泉南郡熊取町支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 70000,
+      "date": "R7/3/21",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府南河内郡支部"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 53000,
+      "date": "R7/10/15",
+      "payee_kind": "organization",
+      "payee_name": "中川あきひと後援会"
+     }
+    ],
+    "page_subtotal": 444000,
+    "other_spending": 591000,
+    "page_total": 22995000,
+    "notes": "行番号61～64に記載あり。65は空欄。"
+   }
+  ]
+ },
+ {
+  "person": "吉村洋文",
+  "group": "日本維新の会大阪府総支部",
+  "category": "publicity",
+  "summary_page": 8,
+  "summary_yen": 62821936,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T02:48:19+00:00",
+  "pages": [
+   {
+    "page": 19,
+    "category": "4．宣伝事業費　宣伝広報費",
+    "rows": [
+     {
+      "purpose": "動画撮影代",
+      "yen": 330000,
+      "date": "R7/1/24",
+      "payee_kind": "company",
+      "payee_name": "ユーキャスト㈱"
+     },
+     {
+      "purpose": "撮影業務委託料",
+      "yen": 943560,
+      "date": "R7/1/24",
+      "payee_kind": "company",
+      "payee_name": "㈱ジェイ・ビジョン"
+     },
+     {
+      "purpose": "動画撮影代",
+      "yen": 330000,
+      "date": "R7/2/10",
+      "payee_kind": "company",
+      "payee_name": "ユーキャスト㈱"
+     },
+     {
+      "purpose": "サイト保守管理費",
+      "yen": 165000,
+      "date": "R7/2/10",
+      "payee_kind": "company",
+      "payee_name": "㈱CREATEONE"
+     },
+     {
+      "purpose": "サイト構築費",
+      "yen": 2420000,
+      "date": "R7/2/10",
+      "payee_kind": "company",
+      "payee_name": "㈱チューンアップ"
+     },
+     {
+      "purpose": "広報業務委託費",
+      "yen": 550000,
+      "date": "R7/2/10",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "SEOサービス関連費",
+      "yen": 646250,
+      "date": "R7/2/10",
+      "payee_kind": "company",
+      "payee_name": "㈱チューンアップ"
+     },
+     {
+      "purpose": "SEOサービス関連費",
+      "yen": 646250,
+      "date": "R7/2/10",
+      "payee_kind": "company",
+      "payee_name": "㈱チューンアップ"
+     },
+     {
+      "purpose": "SEOサービス関連費",
+      "yen": 646250,
+      "date": "R7/2/10",
+      "payee_kind": "company",
+      "payee_name": "㈱チューンアップ"
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 341000,
+      "date": "R7/2/28",
+      "payee_kind": "organization",
+      "payee_name": "トライバルワークス"
+     },
+     {
+      "purpose": "サイト保守管理費",
+      "yen": 165000,
+      "date": "R7/3/10",
+      "payee_kind": "company",
+      "payee_name": "㈱CREATEONE"
+     },
+     {
+      "purpose": "動画撮影代",
+      "yen": 330000,
+      "date": "R7/3/10",
+      "payee_kind": "company",
+      "payee_name": "ユーキャスト㈱"
+     },
+     {
+      "purpose": "撮影業務委託料",
+      "yen": 648520,
+      "date": "R7/3/10",
+      "payee_kind": "company",
+      "payee_name": "㈱ジェイ・ビジョン"
+     },
+     {
+      "purpose": "動画配信費",
+      "yen": 132000,
+      "date": "R7/3/10",
+      "payee_kind": "company",
+      "payee_name": "㈱ジェイアール東日本企画"
+     },
+     {
+      "purpose": "広報業務委託費",
+      "yen": 1100000,
+      "date": "R7/3/25",
+      "payee_kind": "individual",
+      "payee_name": ""
+     }
+    ],
+    "page_subtotal": 9393830,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "10行目のトライバルワークスは法人格の表記がないため、organizationに分類。"
+   },
+   {
+    "page": 20,
+    "category": "4．宣伝事業費　宣伝広報費",
+    "rows": [
+     {
+      "purpose": "動画撮影代",
+      "yen": 330000,
+      "date": "R7/4/10",
+      "payee_kind": "company",
+      "payee_name": "エーキャスト(株)"
+     },
+     {
+      "purpose": "サイト保守管理費",
+      "yen": 165000,
+      "date": "R7/4/10",
+      "payee_kind": "company",
+      "payee_name": "(株)CREATEONE"
+     },
+     {
+      "purpose": "撮影業務委託料",
+      "yen": 778380,
+      "date": "R7/4/10",
+      "payee_kind": "company",
+      "payee_name": "(株)ジェイ・ビジョン"
+     },
+     {
+      "purpose": "動画撮影代",
+      "yen": 330000,
+      "date": "R7/4/25",
+      "payee_kind": "company",
+      "payee_name": "エーキャスト(株)"
+     },
+     {
+      "purpose": "撮影料",
+      "yen": 50435,
+      "date": "R7/5/3",
+      "payee_kind": "company",
+      "payee_name": "(有)スタジオクライム"
+     },
+     {
+      "purpose": "サイト保守管理費",
+      "yen": 165000,
+      "date": "R7/5/9",
+      "payee_kind": "company",
+      "payee_name": "(株)CREATEONE"
+     },
+     {
+      "purpose": "撮影業務委託料",
+      "yen": 594390,
+      "date": "R7/5/9",
+      "payee_kind": "company",
+      "payee_name": "(株)ジェイ・ビジョン"
+     },
+     {
+      "purpose": "動画撮影代",
+      "yen": 330000,
+      "date": "R7/6/10",
+      "payee_kind": "company",
+      "payee_name": "エーキャスト(株)"
+     },
+     {
+      "purpose": "動画制作費",
+      "yen": 550000,
+      "date": "R7/6/10",
+      "payee_kind": "company",
+      "payee_name": "(株)NAC"
+     },
+     {
+      "purpose": "サイト保守管理費",
+      "yen": 165000,
+      "date": "R7/6/25",
+      "payee_kind": "company",
+      "payee_name": "(株)CREATEONE"
+     },
+     {
+      "purpose": "ポロシャツ代",
+      "yen": 495059,
+      "date": "R7/6/25",
+      "payee_kind": "company",
+      "payee_name": "(株)たまゆら"
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 77000,
+      "date": "R7/6/30",
+      "payee_kind": "organization",
+      "payee_name": "トライバルワークス"
+     },
+     {
+      "purpose": "動画撮影代",
+      "yen": 330000,
+      "date": "R7/7/10",
+      "payee_kind": "company",
+      "payee_name": "エーキャスト(株)"
+     },
+     {
+      "purpose": "サイト保守管理費",
+      "yen": 165000,
+      "date": "R7/7/25",
+      "payee_kind": "company",
+      "payee_name": "(株)CREATEONE"
+     },
+     {
+      "purpose": "動画制作費",
+      "yen": 1100000,
+      "date": "R7/7/25",
+      "payee_kind": "company",
+      "payee_name": "(株)ジェイアール東日本企画"
+     }
+    ],
+    "page_subtotal": 5625264,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "行番号16～30。27行目は法人格の記載がないためorganizationに分類。"
+   },
+   {
+    "page": 21,
+    "category": "4. 宣伝事業費　宣伝広報費",
+    "rows": [
+     {
+      "purpose": "撮影業務委託料",
+      "yen": 648820,
+      "date": "R7/7/25",
+      "payee_kind": "company",
+      "payee_name": "㈱ジェイ・ビジョン"
+     },
+     {
+      "purpose": "撮影業務委託料",
+      "yen": 610300,
+      "date": "R7/7/25",
+      "payee_kind": "company",
+      "payee_name": "㈱ジェイ・ビジョン"
+     },
+     {
+      "purpose": "HP製作費",
+      "yen": 237600,
+      "date": "R7/7/29",
+      "payee_kind": "organization",
+      "payee_name": "福本企画"
+     },
+     {
+      "purpose": "動画撮影代",
+      "yen": 330000,
+      "date": "R7/8/8",
+      "payee_kind": "company",
+      "payee_name": "ユーキャスト㈱"
+     },
+     {
+      "purpose": "動画撮影代",
+      "yen": 891000,
+      "date": "R7/8/8",
+      "payee_kind": "company",
+      "payee_name": "㈱アークレア"
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 77000,
+      "date": "R7/8/28",
+      "payee_kind": "organization",
+      "payee_name": "トライバルワークス"
+     },
+     {
+      "purpose": "動画撮影代",
+      "yen": 528000,
+      "date": "R7/9/10",
+      "payee_kind": "company",
+      "payee_name": "ユーキャスト㈱"
+     },
+     {
+      "purpose": "動画撮影代",
+      "yen": 330000,
+      "date": "R7/9/10",
+      "payee_kind": "company",
+      "payee_name": "ユーキャスト㈱"
+     },
+     {
+      "purpose": "撮影業務委託料",
+      "yen": 537230,
+      "date": "R7/9/10",
+      "payee_kind": "company",
+      "payee_name": "㈱ジェイ・ビジョン"
+     },
+     {
+      "purpose": "撮影業務委託料",
+      "yen": 701600,
+      "date": "R7/9/25",
+      "payee_kind": "company",
+      "payee_name": "㈱ジェイ・ビジョン"
+     },
+     {
+      "purpose": "動画撮影代",
+      "yen": 330000,
+      "date": "R7/10/10",
+      "payee_kind": "company",
+      "payee_name": "ユーキャスト㈱"
+     },
+     {
+      "purpose": "撮影業務委託料",
+      "yen": 590070,
+      "date": "R7/10/10",
+      "payee_kind": "company",
+      "payee_name": "㈱ジェイ・ビジョン"
+     },
+     {
+      "purpose": "HP保守管理費",
+      "yen": 132000,
+      "date": "R7/10/31",
+      "payee_kind": "organization",
+      "payee_name": "福本企画"
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 77000,
+      "date": "R7/11/18",
+      "payee_kind": "organization",
+      "payee_name": "トライバルワークス"
+     },
+     {
+      "purpose": "サイト保守管理費",
+      "yen": 165000,
+      "date": "R7/11/25",
+      "payee_kind": "company",
+      "payee_name": "㈱CREATEONE"
+     }
+    ],
+    "page_subtotal": 6185620,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "行番号31～45。福本企画、トライバルワークスは法人格の表記がないためorganizationに分類。"
+   },
+   {
+    "page": 22,
+    "category": "4．宣伝事業費　宣伝広報費",
+    "rows": [
+     {
+      "purpose": "広報対策費",
+      "yen": 27830000,
+      "date": "R7/11/25",
+      "payee_kind": "company",
+      "payee_name": "㈱ジェイアール東日本企画"
+     },
+     {
+      "purpose": "各種製作費",
+      "yen": 462000,
+      "date": "R7/11/25",
+      "payee_kind": "company",
+      "payee_name": "㈱ジェイアール東日本企画"
+     },
+     {
+      "purpose": "撮影業務委託料",
+      "yen": 1190590,
+      "date": "R7/11/25",
+      "payee_kind": "company",
+      "payee_name": "㈱ジェイ・ビジョン"
+     },
+     {
+      "purpose": "コンサル料",
+      "yen": 139040,
+      "date": "R7/11/25",
+      "payee_kind": "company",
+      "payee_name": "㈲キャステージ"
+     },
+     {
+      "purpose": "サイト保守管理費",
+      "yen": 330000,
+      "date": "R7/12/25",
+      "payee_kind": "company",
+      "payee_name": "㈱CREATEONE"
+     },
+     {
+      "purpose": "各種製作費",
+      "yen": 709500,
+      "date": "R7/12/25",
+      "payee_kind": "company",
+      "payee_name": "㈱ジェイアール東日本企画"
+     }
+    ],
+    "page_subtotal": 30661130,
+    "other_spending": 364625,
+    "page_total": 52230469,
+    "notes": "行番号46～51に記載あり。行番号52は空欄。"
+   },
+   {
+    "page": 23,
+    "category": "4．宣伝事業費　荷造発送費",
+    "rows": [
+     {
+      "purpose": "ポスティング代",
+      "yen": 137389,
+      "date": "R7/1/22",
+      "payee_kind": "company",
+      "payee_name": "aster㈱"
+     },
+     {
+      "purpose": "折込み料",
+      "yen": 60390,
+      "date": "R7/1/31",
+      "payee_kind": "company",
+      "payee_name": "㈱ねこまご新聞"
+     },
+     {
+      "purpose": "ポスティング代",
+      "yen": 131877,
+      "date": "R7/11/15",
+      "payee_kind": "company",
+      "payee_name": "aster㈱"
+     }
+    ],
+    "page_subtotal": 329656,
+    "other_spending": 220221,
+    "page_total": 549877,
+    "notes": "行番号4～15は空欄。"
+   },
+   {
+    "page": 24,
+    "category": "4．宣伝事業費　印刷製本費",
+    "rows": [
+     {
+      "purpose": "チラシ印刷代",
+      "yen": 105070,
+      "date": "R7/1/7",
+      "payee_kind": "company",
+      "payee_name": "㈱プリントパック"
+     },
+     {
+      "purpose": "ポスター製作費",
+      "yen": 282700,
+      "date": "R7/1/24",
+      "payee_kind": "company",
+      "payee_name": "㈱CREATEONE"
+     },
+     {
+      "purpose": "広報物作成費",
+      "yen": 1000000,
+      "date": "R7/2/10",
+      "payee_kind": "company",
+      "payee_name": "T-BLOOD＆Co."
+     },
+     {
+      "purpose": "為書きポスター代",
+      "yen": 106700,
+      "date": "R7/2/25",
+      "payee_kind": "company",
+      "payee_name": "㈱CREATEONE"
+     },
+     {
+      "purpose": "ポスター製作費",
+      "yen": 75900,
+      "date": "R7/3/30",
+      "payee_kind": "company",
+      "payee_name": "伸亜印刷"
+     },
+     {
+      "purpose": "ポスター製作費",
+      "yen": 154000,
+      "date": "R7/4/1",
+      "payee_kind": "company",
+      "payee_name": "伸亜印刷"
+     },
+     {
+      "purpose": "ポスター製作費",
+      "yen": 227700,
+      "date": "R7/6/9",
+      "payee_kind": "company",
+      "payee_name": "福本企画"
+     },
+     {
+      "purpose": "ビラ製作費",
+      "yen": 1089000,
+      "date": "R7/7/25",
+      "payee_kind": "company",
+      "payee_name": "㈱ジェイアール東日本企画"
+     },
+     {
+      "purpose": "ポスター・ビラ製作費",
+      "yen": 1667324,
+      "date": "R7/8/8",
+      "payee_kind": "company",
+      "payee_name": "プリント・ファースト"
+     },
+     {
+      "purpose": "チラシ印刷代",
+      "yen": 398200,
+      "date": "R7/8/12",
+      "payee_kind": "company",
+      "payee_name": "大蔵印刷工業㈱"
+     },
+     {
+      "purpose": "パネル作成費",
+      "yen": 105600,
+      "date": "R7/9/10",
+      "payee_kind": "company",
+      "payee_name": "㈱CREATEONE"
+     },
+     {
+      "purpose": "為書きポスター代",
+      "yen": 84700,
+      "date": "R7/9/10",
+      "payee_kind": "company",
+      "payee_name": "㈱CREATEONE"
+     },
+     {
+      "purpose": "為書きポスター代",
+      "yen": 750750,
+      "date": "R7/9/25",
+      "payee_kind": "company",
+      "payee_name": "㈱CREATEONE"
+     },
+     {
+      "purpose": "為書きポスター代",
+      "yen": 71500,
+      "date": "R7/9/25",
+      "payee_kind": "company",
+      "payee_name": "㈱CREATEONE"
+     },
+     {
+      "purpose": "チラシ印刷代",
+      "yen": 95700,
+      "date": "R7/10/31",
+      "payee_kind": "company",
+      "payee_name": "福本企画"
+     }
+    ],
+    "page_subtotal": 6214844,
+    "other_spending": null,
+    "page_total": null,
+    "notes": ""
+   },
+   {
+    "page": 25,
+    "category": "4．宣伝事業費　印刷製本費",
+    "rows": [
+     {
+      "purpose": "チラシ印刷代",
+      "yen": 112920,
+      "date": "R7/11/1",
+      "payee_kind": "company",
+      "payee_name": "㈱プリントパック"
+     },
+     {
+      "purpose": "ポスター製作費",
+      "yen": 182600,
+      "date": "R7/11/18",
+      "payee_kind": "company",
+      "payee_name": "伸亜印刷"
+     },
+     {
+      "purpose": "印刷代",
+      "yen": 132000,
+      "date": "R7/12/25",
+      "payee_kind": "company",
+      "payee_name": "㈱CREATEONE"
+     }
+    ],
+    "page_subtotal": 427520,
+    "other_spending": 449239,
+    "page_total": 7091603,
+    "notes": "19行目は空欄。"
+   },
+   {
+    "page": 26,
+    "category": "4．宣伝事業費　宣伝自動車リース料・維持費",
+    "rows": [
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/1/10",
+      "payee_kind": "company",
+      "payee_name": "(有)プロフィット"
+     },
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/1/22",
+      "payee_kind": "company",
+      "payee_name": "(有)松宏建設"
+     },
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/2/10",
+      "payee_kind": "company",
+      "payee_name": "(有)プロフィット"
+     },
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/2/21",
+      "payee_kind": "company",
+      "payee_name": "(有)松宏建設"
+     },
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/3/10",
+      "payee_kind": "company",
+      "payee_name": "(有)プロフィット"
+     },
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/3/17",
+      "payee_kind": "company",
+      "payee_name": "(有)松宏建設"
+     },
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/4/10",
+      "payee_kind": "company",
+      "payee_name": "(有)プロフィット"
+     },
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/4/21",
+      "payee_kind": "company",
+      "payee_name": "(有)松宏建設"
+     },
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/5/12",
+      "payee_kind": "company",
+      "payee_name": "(有)プロフィット"
+     },
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/5/19",
+      "payee_kind": "company",
+      "payee_name": "(有)松宏建設"
+     },
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/6/10",
+      "payee_kind": "company",
+      "payee_name": "(有)プロフィット"
+     },
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/6/19",
+      "payee_kind": "company",
+      "payee_name": "(有)松宏建設"
+     },
+     {
+      "purpose": "街宣車整備代",
+      "yen": 76000,
+      "date": "R7/6/19",
+      "payee_kind": "company",
+      "payee_name": "(株)糀谷モータース商会"
+     },
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/7/10",
+      "payee_kind": "company",
+      "payee_name": "(有)プロフィット"
+     },
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/7/18",
+      "payee_kind": "company",
+      "payee_name": "(有)松宏建設"
+     }
+    ],
+    "page_subtotal": 1000000,
+    "other_spending": null,
+    "page_total": null,
+    "notes": ""
+   },
+   {
+    "page": 27,
+    "category": "4．宣伝事業費　宣伝自動車リース料・維持費",
+    "rows": [
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/8/12",
+      "payee_kind": "company",
+      "payee_name": "㈲プロフィット"
+     },
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/8/20",
+      "payee_kind": "company",
+      "payee_name": "㈲松宏建設"
+     },
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/9/10",
+      "payee_kind": "company",
+      "payee_name": "㈲プロフィット"
+     },
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/9/19",
+      "payee_kind": "company",
+      "payee_name": "㈲松宏建設"
+     },
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/10/10",
+      "payee_kind": "company",
+      "payee_name": "㈲プロフィット"
+     },
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/10/20",
+      "payee_kind": "company",
+      "payee_name": "㈲松宏建設"
+     },
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/11/10",
+      "payee_kind": "company",
+      "payee_name": "㈲プロフィット"
+     },
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/11/21",
+      "payee_kind": "company",
+      "payee_name": "㈲松宏建設"
+     },
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/12/10",
+      "payee_kind": "company",
+      "payee_name": "㈲プロフィット"
+     },
+     {
+      "purpose": "街宣車リース料",
+      "yen": 66000,
+      "date": "R7/12/16",
+      "payee_kind": "company",
+      "payee_name": "㈲松宏建設"
+     }
+    ],
+    "page_subtotal": 660000,
+    "other_spending": 1289987,
+    "page_total": 2949987,
+    "notes": "行番号16～25を記載。行番号26は空欄。"
+   }
+  ]
+ },
+ {
+  "person": "藤田文武",
+  "group": "藤田文武後援会",
+  "category": "donations",
+  "summary_page": 7,
+  "summary_yen": 2420000,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T05:32:48+00:00",
+  "pages": [
+   {
+    "page": 13,
+    "category": "8．寄附・交付金　寄付",
+    "rows": [
+     {
+      "purpose": "寄付",
+      "yen": 1220000,
+      "date": "R7/11/25",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府大東市及び四條畷市支部"
+     },
+     {
+      "purpose": "寄付",
+      "yen": 1200000,
+      "date": "R7/12/8",
+      "payee_kind": "organization",
+      "payee_name": "日本維新の会大阪府寝屋川市支部"
+     }
+    ],
+    "page_subtotal": null,
+    "other_spending": 0,
+    "page_total": 2420000,
+    "notes": "行番号3～15は空欄。この頁の小計の記載なし。"
+   }
+  ]
+ },
+ {
+  "person": "藤田文武",
+  "group": "藤田文武後援会",
+  "category": "office",
+  "summary_page": 7,
+  "summary_yen": 143356,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T02:30:34+00:00",
+  "pages": [
+   {
+    "page": 9,
+    "category": "4. 事務所費",
+    "rows": [
+     {
+      "purpose": "車両保険",
+      "yen": 51798,
+      "date": "R7/7/29",
+      "payee_kind": "company",
+      "payee_name": "イーデザイン損害保険株式会社"
+     },
+     {
+      "purpose": "車両保険",
+      "yen": 70083,
+      "date": "R7/7/29",
+      "payee_kind": "company",
+      "payee_name": "イーデザイン損害保険株式会社"
+     }
+    ],
+    "page_subtotal": null,
+    "other_spending": 21475,
+    "page_total": 143356,
+    "notes": "3～15行は空欄。"
+   }
+  ]
+ },
+ {
+  "person": "藤田文武",
+  "group": "日本維新の会衆議院大阪府第12選挙区支部",
+  "category": "office",
+  "summary_page": 5,
+  "summary_yen": 5760763,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T02:30:56+00:00",
+  "pages": [
+   {
+    "page": 8,
+    "category": "4．事務所費",
+    "rows": [
+     {
+      "purpose": "電話料金 1月分",
+      "yen": 10516,
+      "date": "R7/1/22",
+      "payee_kind": "company",
+      "payee_name": "NTTファイナンス株式会社"
+     },
+     {
+      "purpose": "電話料金 2月分",
+      "yen": 11220,
+      "date": "R7/2/26",
+      "payee_kind": "company",
+      "payee_name": "NTTファイナンス株式会社"
+     },
+     {
+      "purpose": "電話料金 3月分",
+      "yen": 11528,
+      "date": "R7/4/1",
+      "payee_kind": "company",
+      "payee_name": "NTTファイナンス株式会社"
+     },
+     {
+      "purpose": "電話料金 4月分",
+      "yen": 10076,
+      "date": "R7/4/25",
+      "payee_kind": "company",
+      "payee_name": "NTTファイナンス株式会社"
+     },
+     {
+      "purpose": "電話料金 5月分",
+      "yen": 11000,
+      "date": "R7/6/2",
+      "payee_kind": "company",
+      "payee_name": "NTTファイナンス株式会社"
+     },
+     {
+      "purpose": "電話料金 6月分",
+      "yen": 12539,
+      "date": "R7/6/28",
+      "payee_kind": "company",
+      "payee_name": "NTTファイナンス株式会社"
+     },
+     {
+      "purpose": "電話料金 7月分",
+      "yen": 12135,
+      "date": "R7/7/29",
+      "payee_kind": "company",
+      "payee_name": "NTTファイナンス株式会社"
+     },
+     {
+      "purpose": "電話料金 8月分",
+      "yen": 15287,
+      "date": "R7/8/26",
+      "payee_kind": "company",
+      "payee_name": "NTTファイナンス株式会社"
+     },
+     {
+      "purpose": "電話料金 9月分",
+      "yen": 15776,
+      "date": "R7/9/25",
+      "payee_kind": "company",
+      "payee_name": "NTTファイナンス株式会社"
+     },
+     {
+      "purpose": "電話料金 10月分",
+      "yen": 16845,
+      "date": "R7/10/28",
+      "payee_kind": "company",
+      "payee_name": "NTTファイナンス株式会社"
+     },
+     {
+      "purpose": "電話料金 11月分",
+      "yen": 17760,
+      "date": "R7/12/3",
+      "payee_kind": "company",
+      "payee_name": "NTTファイナンス株式会社"
+     },
+     {
+      "purpose": "電話料金 12月分",
+      "yen": 14302,
+      "date": "R7/12/24",
+      "payee_kind": "company",
+      "payee_name": "NTTファイナンス株式会社"
+     },
+     {
+      "purpose": "事務所賃料（2025年2月～2026年6月）",
+      "yen": 3740000,
+      "date": "R7/12/8",
+      "payee_kind": "company",
+      "payee_name": "辻一建設株式会社"
+     },
+     {
+      "purpose": "税理士報酬",
+      "yen": 88000,
+      "date": "R7/6/24",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "タクシー代",
+      "yen": 10440,
+      "date": "R7/6/19",
+      "payee_kind": "company",
+      "payee_name": "栄交通株式会社"
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 239800,
+      "date": "R7/2/27",
+      "payee_kind": "company",
+      "payee_name": "株式会社ドリームランド"
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 495000,
+      "date": "R7/3/21",
+      "payee_kind": "company",
+      "payee_name": "株式会社ドリームランド"
+     }
+    ],
+    "page_subtotal": null,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "この頁の小計、その他の支出、合計の記載なし。"
+   },
+   {
+    "page": 9,
+    "category": "4. 事務所費",
+    "rows": [],
+    "page_subtotal": null,
+    "other_spending": 1028539,
+    "page_total": 5760763,
+    "notes": "行番号18は空欄。"
+   }
+  ]
+ },
+ {
+  "person": "玉木雄一郎",
+  "group": "雄志会",
+  "category": "office",
+  "summary_page": 4,
+  "summary_yen": 303835,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T02:27:06+00:00",
+  "pages": [
+   {
+    "page": 6,
+    "category": "4.事務所費",
+    "rows": [
+     {
+      "purpose": "コピー機リース料",
+      "yen": 11330,
+      "date": "R7/1/6",
+      "payee_kind": "company",
+      "payee_name": "リコーリース㈱"
+     },
+     {
+      "purpose": "コピー機リース料",
+      "yen": 11330,
+      "date": "R7/2/4",
+      "payee_kind": "company",
+      "payee_name": "リコーリース㈱"
+     },
+     {
+      "purpose": "コピー機リース料",
+      "yen": 11330,
+      "date": "R7/3/4",
+      "payee_kind": "company",
+      "payee_name": "リコーリース㈱"
+     },
+     {
+      "purpose": "コピー機リース料",
+      "yen": 11330,
+      "date": "R7/4/4",
+      "payee_kind": "company",
+      "payee_name": "リコーリース㈱"
+     },
+     {
+      "purpose": "コピー機リース料",
+      "yen": 11330,
+      "date": "R7/5/7",
+      "payee_kind": "company",
+      "payee_name": "リコーリース㈱"
+     },
+     {
+      "purpose": "コピー機リース料",
+      "yen": 11330,
+      "date": "R7/6/4",
+      "payee_kind": "company",
+      "payee_name": "リコーリース㈱"
+     },
+     {
+      "purpose": "コピー機リース料",
+      "yen": 11330,
+      "date": "R7/7/4",
+      "payee_kind": "company",
+      "payee_name": "リコーリース㈱"
+     },
+     {
+      "purpose": "コピー機リース料",
+      "yen": 11330,
+      "date": "R7/8/4",
+      "payee_kind": "company",
+      "payee_name": "リコーリース㈱"
+     },
+     {
+      "purpose": "コピー機リース料",
+      "yen": 11330,
+      "date": "R7/9/4",
+      "payee_kind": "company",
+      "payee_name": "リコーリース㈱"
+     },
+     {
+      "purpose": "コピー機リース料",
+      "yen": 11330,
+      "date": "R7/10/6",
+      "payee_kind": "company",
+      "payee_name": "リコーリース㈱"
+     },
+     {
+      "purpose": "コピー機リース料",
+      "yen": 11330,
+      "date": "R7/11/4",
+      "payee_kind": "company",
+      "payee_name": "リコーリース㈱"
+     },
+     {
+      "purpose": "コピー機リース料",
+      "yen": 11330,
+      "date": "R7/12/4",
+      "payee_kind": "company",
+      "payee_name": "リコーリース㈱"
+     },
+     {
+      "purpose": "コピー機使用料",
+      "yen": 18488,
+      "date": "R7/5/20",
+      "payee_kind": "company",
+      "payee_name": "リコージャパン㈱"
+     },
+     {
+      "purpose": "コピー機使用料",
+      "yen": 21242,
+      "date": "R7/10/20",
+      "payee_kind": "company",
+      "payee_name": "リコージャパン㈱"
+     },
+     {
+      "purpose": "コピー機使用料",
+      "yen": 17666,
+      "date": "R7/12/22",
+      "payee_kind": "company",
+      "payee_name": "リコージャパン㈱"
+     }
+    ],
+    "page_subtotal": 193356,
+    "other_spending": null,
+    "page_total": null,
+    "notes": ""
+   },
+   {
+    "page": 7,
+    "category": "4.事務所費",
+    "rows": [
+     {
+      "purpose": "NHK受信料",
+      "yen": 32647,
+      "date": "R7/4/28",
+      "payee_kind": "organization",
+      "payee_name": "日本放送協会"
+     }
+    ],
+    "page_subtotal": 32647,
+    "other_spending": 77832,
+    "page_total": 303835,
+    "notes": ""
+   }
+  ]
+ },
+ {
+  "person": "玉木雄一郎",
+  "group": "国民民主党香川県第2区総支部",
+  "category": "donations",
+  "summary_page": 8,
+  "summary_yen": 2620000,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T05:35:30+00:00",
+  "pages": [
+   {
+    "page": 40,
+    "category": "8．寄附・交付金　寄附",
+    "rows": [
+     {
+      "purpose": "寄附",
+      "yen": 102000,
+      "date": "R7/11/29",
+      "payee_kind": "organization",
+      "payee_name": "山本さとし後援会"
+     },
+     {
+      "purpose": "寄附",
+      "yen": 104000,
+      "date": "R7/11/29",
+      "payee_kind": "organization",
+      "payee_name": "かねとうゆかり後援会"
+     },
+     {
+      "purpose": "寄附",
+      "yen": 113000,
+      "date": "R7/11/29",
+      "payee_kind": "organization",
+      "payee_name": "三木由美子後援会"
+     },
+     {
+      "purpose": "寄附",
+      "yen": 111000,
+      "date": "R7/11/29",
+      "payee_kind": "organization",
+      "payee_name": "かがみはら慎一郎後援会"
+     },
+     {
+      "purpose": "寄附",
+      "yen": 100000,
+      "date": "R7/11/29",
+      "payee_kind": "organization",
+      "payee_name": "五味のぶあき志の後援会"
+     },
+     {
+      "purpose": "寄附",
+      "yen": 70000,
+      "date": "R7/11/29",
+      "payee_kind": "organization",
+      "payee_name": "大西智後援会"
+     },
+     {
+      "purpose": "寄附",
+      "yen": 70000,
+      "date": "R7/11/29",
+      "payee_kind": "organization",
+      "payee_name": "米田優後援会"
+     },
+     {
+      "purpose": "寄附",
+      "yen": 73000,
+      "date": "R7/11/29",
+      "payee_kind": "organization",
+      "payee_name": "前川こうき後援会"
+     },
+     {
+      "purpose": "寄附",
+      "yen": 50000,
+      "date": "R7/11/29",
+      "payee_kind": "organization",
+      "payee_name": "中川むつひこ後援会"
+     },
+     {
+      "purpose": "寄附",
+      "yen": 50000,
+      "date": "R7/11/29",
+      "payee_kind": "organization",
+      "payee_name": "濱岡ひろき後援会"
+     },
+     {
+      "purpose": "寄附",
+      "yen": 57000,
+      "date": "R7/11/29",
+      "payee_kind": "organization",
+      "payee_name": "山口だいすけ後援会"
+     },
+     {
+      "purpose": "寄附",
+      "yen": 55000,
+      "date": "R7/11/29",
+      "payee_kind": "organization",
+      "payee_name": "淀きすず後援会"
+     },
+     {
+      "purpose": "寄附",
+      "yen": 55000,
+      "date": "R7/11/29",
+      "payee_kind": "organization",
+      "payee_name": "おがさわら浩後援会"
+     },
+     {
+      "purpose": "寄附",
+      "yen": 52000,
+      "date": "R7/11/29",
+      "payee_kind": "organization",
+      "payee_name": "わたなべ拓馬後援会"
+     },
+     {
+      "purpose": "寄附",
+      "yen": 50000,
+      "date": "R7/11/29",
+      "payee_kind": "organization",
+      "payee_name": "大倉流星後援会"
+     }
+    ],
+    "page_subtotal": 1112000,
+    "other_spending": null,
+    "page_total": null,
+    "notes": ""
+   },
+   {
+    "page": 41,
+    "category": "8．寄附・交付金　寄附",
+    "rows": [
+     {
+      "purpose": "寄附",
+      "yen": 50000,
+      "date": "R7/11/29",
+      "payee_kind": "organization",
+      "payee_name": "原田ゆりえ後援会"
+     },
+     {
+      "purpose": "寄附",
+      "yen": 50000,
+      "date": "R7/11/29",
+      "payee_kind": "organization",
+      "payee_name": "神田やすたかと元気会"
+     },
+     {
+      "purpose": "寄附",
+      "yen": 52000,
+      "date": "R7/11/29",
+      "payee_kind": "organization",
+      "payee_name": "ともやす陽子後援会"
+     },
+     {
+      "purpose": "寄附",
+      "yen": 54000,
+      "date": "R7/11/29",
+      "payee_kind": "organization",
+      "payee_name": "沼田友紀後援会"
+     },
+     {
+      "purpose": "寄附",
+      "yen": 52000,
+      "date": "R7/11/29",
+      "payee_kind": "organization",
+      "payee_name": "寺岡いよ後援会"
+     },
+     {
+      "purpose": "寄附",
+      "yen": 50000,
+      "date": "R7/11/29",
+      "payee_kind": "organization",
+      "payee_name": "川崎やすふみ後援会"
+     }
+    ],
+    "page_subtotal": 308000,
+    "other_spending": 0,
+    "page_total": 1420000,
+    "notes": "行番号16～21"
+   },
+   {
+    "page": 42,
+    "category": "8．寄附・交付金　交付金",
+    "rows": [
+     {
+      "purpose": "交付金",
+      "yen": 100000,
+      "date": "R7/1/15",
+      "payee_kind": "organization",
+      "payee_name": "国民民主党香川県総支部連合会"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 100000,
+      "date": "R7/2/14",
+      "payee_kind": "organization",
+      "payee_name": "国民民主党香川県総支部連合会"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 100000,
+      "date": "R7/3/13",
+      "payee_kind": "organization",
+      "payee_name": "国民民主党香川県総支部連合会"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 100000,
+      "date": "R7/4/15",
+      "payee_kind": "organization",
+      "payee_name": "国民民主党香川県総支部連合会"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 100000,
+      "date": "R7/5/15",
+      "payee_kind": "organization",
+      "payee_name": "国民民主党香川県総支部連合会"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 100000,
+      "date": "R7/6/13",
+      "payee_kind": "organization",
+      "payee_name": "国民民主党香川県総支部連合会"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 100000,
+      "date": "R7/7/15",
+      "payee_kind": "organization",
+      "payee_name": "国民民主党香川県総支部連合会"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 100000,
+      "date": "R7/8/14",
+      "payee_kind": "organization",
+      "payee_name": "国民民主党香川県総支部連合会"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 100000,
+      "date": "R7/9/12",
+      "payee_kind": "organization",
+      "payee_name": "国民民主党香川県総支部連合会"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 100000,
+      "date": "R7/10/15",
+      "payee_kind": "organization",
+      "payee_name": "国民民主党香川県総支部連合会"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 100000,
+      "date": "R7/11/14",
+      "payee_kind": "organization",
+      "payee_name": "国民民主党香川県総支部連合会"
+     },
+     {
+      "purpose": "交付金",
+      "yen": 100000,
+      "date": "R7/12/15",
+      "payee_kind": "organization",
+      "payee_name": "国民民主党香川県総支部連合会"
+     }
+    ],
+    "page_subtotal": 1200000,
+    "other_spending": null,
+    "page_total": 1200000,
+    "notes": "行番号13〜15は空欄。その他の支出は空欄。"
+   }
+  ]
+ },
+ {
+  "person": "玉木雄一郎",
+  "group": "国民民主党香川県第2区総支部",
+  "category": "office",
+  "summary_page": 8,
+  "summary_yen": 21096475,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T02:37:43+00:00",
+  "pages": [
+   {
+    "page": 14,
+    "category": "4. 事務所費",
+    "rows": [
+     {
+      "purpose": "事務所家賃",
+      "yen": 150000,
+      "date": "R7/1/31",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 220000,
+      "date": "R7/1/31",
+      "payee_kind": "company",
+      "payee_name": "讃岐エステイト有限会社"
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 150000,
+      "date": "R7/2/28",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 220000,
+      "date": "R7/2/28",
+      "payee_kind": "company",
+      "payee_name": "讃岐エステイト有限会社"
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 150000,
+      "date": "R7/3/28",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 220000,
+      "date": "R7/3/28",
+      "payee_kind": "company",
+      "payee_name": "讃岐エステイト有限会社"
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 150000,
+      "date": "R7/4/30",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 220000,
+      "date": "R7/4/30",
+      "payee_kind": "company",
+      "payee_name": "讃岐エステイト有限会社"
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 150000,
+      "date": "R7/5/29",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 220000,
+      "date": "R7/5/29",
+      "payee_kind": "company",
+      "payee_name": "讃岐エステイト有限会社"
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 150000,
+      "date": "R7/6/30",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 220000,
+      "date": "R7/6/30",
+      "payee_kind": "company",
+      "payee_name": "讃岐エステイト有限会社"
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 150000,
+      "date": "R7/7/31",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 220000,
+      "date": "R7/7/31",
+      "payee_kind": "company",
+      "payee_name": "讃岐エステイト有限会社"
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 150000,
+      "date": "R7/8/29",
+      "payee_kind": "individual",
+      "payee_name": ""
+     }
+    ],
+    "page_subtotal": 2740000,
+    "other_spending": null,
+    "page_total": null,
+    "notes": ""
+   },
+   {
+    "page": 15,
+    "category": "4．事務所費",
+    "rows": [
+     {
+      "purpose": "事務所家賃",
+      "yen": 220000,
+      "date": "R7/8/29",
+      "payee_kind": "company",
+      "payee_name": "讃岐エステイト有限会社"
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 150000,
+      "date": "R7/9/30",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 220000,
+      "date": "R7/9/30",
+      "payee_kind": "company",
+      "payee_name": "讃岐エステイト有限会社"
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 150000,
+      "date": "R7/10/30",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 220000,
+      "date": "R7/10/30",
+      "payee_kind": "company",
+      "payee_name": "讃岐エステイト有限会社"
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 150000,
+      "date": "R7/11/26",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 220000,
+      "date": "R7/11/26",
+      "payee_kind": "company",
+      "payee_name": "讃岐エステイト有限会社"
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 150000,
+      "date": "R7/12/26",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 220000,
+      "date": "R7/12/26",
+      "payee_kind": "company",
+      "payee_name": "讃岐エステイト有限会社"
+     },
+     {
+      "purpose": "事務機器リース料",
+      "yen": 40040,
+      "date": "R7/1/14",
+      "payee_kind": "company",
+      "payee_name": "株式会社ヨンコービジネス"
+     },
+     {
+      "purpose": "事務機器リース料",
+      "yen": 40040,
+      "date": "R7/2/12",
+      "payee_kind": "company",
+      "payee_name": "株式会社ヨンコービジネス"
+     },
+     {
+      "purpose": "事務機器リース料",
+      "yen": 40040,
+      "date": "R7/3/11",
+      "payee_kind": "company",
+      "payee_name": "株式会社ヨンコービジネス"
+     },
+     {
+      "purpose": "事務機器リース料",
+      "yen": 40040,
+      "date": "R7/4/11",
+      "payee_kind": "company",
+      "payee_name": "株式会社ヨンコービジネス"
+     },
+     {
+      "purpose": "事務機器リース料",
+      "yen": 40040,
+      "date": "R7/5/12",
+      "payee_kind": "company",
+      "payee_name": "株式会社ヨンコービジネス"
+     },
+     {
+      "purpose": "事務機器リース料",
+      "yen": 40040,
+      "date": "R7/6/11",
+      "payee_kind": "company",
+      "payee_name": "株式会社ヨンコービジネス"
+     }
+    ],
+    "page_subtotal": 1940240,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "行番号16～30の順に記載。"
+   },
+   {
+    "page": 16,
+    "category": "4. 事務所費",
+    "rows": [
+     {
+      "purpose": "事務機器リース料",
+      "yen": 40040,
+      "date": "R7/7/11",
+      "payee_kind": "company",
+      "payee_name": "株式会社ヨンコービジネス"
+     },
+     {
+      "purpose": "事務機器リース料",
+      "yen": 40040,
+      "date": "R7/8/12",
+      "payee_kind": "company",
+      "payee_name": "株式会社ヨンコービジネス"
+     },
+     {
+      "purpose": "事務機器リース料",
+      "yen": 40040,
+      "date": "R7/9/11",
+      "payee_kind": "company",
+      "payee_name": "株式会社ヨンコービジネス"
+     },
+     {
+      "purpose": "事務機器リース料",
+      "yen": 40040,
+      "date": "R7/10/14",
+      "payee_kind": "company",
+      "payee_name": "株式会社ヨンコービジネス"
+     },
+     {
+      "purpose": "事務機器リース料",
+      "yen": 40040,
+      "date": "R7/11/11",
+      "payee_kind": "company",
+      "payee_name": "株式会社ヨンコービジネス"
+     },
+     {
+      "purpose": "事務機器リース料",
+      "yen": 40040,
+      "date": "R7/12/13",
+      "payee_kind": "company",
+      "payee_name": "株式会社ヨンコービジネス"
+     },
+     {
+      "purpose": "事務機器リース料",
+      "yen": 28930,
+      "date": "R7/1/6",
+      "payee_kind": "company",
+      "payee_name": "シャープファイナンス株式会社"
+     },
+     {
+      "purpose": "事務機器リース料",
+      "yen": 28930,
+      "date": "R7/2/3",
+      "payee_kind": "company",
+      "payee_name": "シャープファイナンス株式会社"
+     },
+     {
+      "purpose": "事務機器リース料",
+      "yen": 28930,
+      "date": "R7/3/3",
+      "payee_kind": "company",
+      "payee_name": "シャープファイナンス株式会社"
+     },
+     {
+      "purpose": "事務機器リース料",
+      "yen": 28930,
+      "date": "R7/4/3",
+      "payee_kind": "company",
+      "payee_name": "シャープファイナンス株式会社"
+     },
+     {
+      "purpose": "事務機器リース料",
+      "yen": 28930,
+      "date": "R7/5/7",
+      "payee_kind": "company",
+      "payee_name": "シャープファイナンス株式会社"
+     },
+     {
+      "purpose": "事務機器リース料",
+      "yen": 28930,
+      "date": "R7/6/3",
+      "payee_kind": "company",
+      "payee_name": "シャープファイナンス株式会社"
+     },
+     {
+      "purpose": "事務機器リース料",
+      "yen": 28930,
+      "date": "R7/7/3",
+      "payee_kind": "company",
+      "payee_name": "シャープファイナンス株式会社"
+     },
+     {
+      "purpose": "事務機器リース料",
+      "yen": 28930,
+      "date": "R7/8/4",
+      "payee_kind": "company",
+      "payee_name": "シャープファイナンス株式会社"
+     },
+     {
+      "purpose": "事務機器リース料",
+      "yen": 28930,
+      "date": "R7/9/3",
+      "payee_kind": "company",
+      "payee_name": "シャープファイナンス株式会社"
+     }
+    ],
+    "page_subtotal": 500610,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "行番号31～45の順に記載。"
+   },
+   {
+    "page": 17,
+    "category": "4．事務所費",
+    "rows": [
+     {
+      "purpose": "事務機器リース料",
+      "yen": 28930,
+      "date": "R7/10/3",
+      "payee_kind": "company",
+      "payee_name": "シャープファイナンス株式会社"
+     },
+     {
+      "purpose": "事務機器リース料",
+      "yen": 28930,
+      "date": "R7/11/4",
+      "payee_kind": "company",
+      "payee_name": "シャープファイナンス株式会社"
+     },
+     {
+      "purpose": "事務機器リース料",
+      "yen": 28930,
+      "date": "R7/12/3",
+      "payee_kind": "company",
+      "payee_name": "シャープファイナンス株式会社"
+     },
+     {
+      "purpose": "コピー機カウンター料",
+      "yen": 19008,
+      "date": "R7/1/17",
+      "payee_kind": "company",
+      "payee_name": "アカマツ株式会社高松営業所"
+     },
+     {
+      "purpose": "コピー機カウンター料",
+      "yen": 11985,
+      "date": "R7/2/14",
+      "payee_kind": "company",
+      "payee_name": "アカマツ株式会社高松営業所"
+     },
+     {
+      "purpose": "コピー機カウンター料",
+      "yen": 15728,
+      "date": "R7/3/12",
+      "payee_kind": "company",
+      "payee_name": "アカマツ株式会社高松営業所"
+     },
+     {
+      "purpose": "コピー機カウンター料",
+      "yen": 28019,
+      "date": "R7/4/10",
+      "payee_kind": "company",
+      "payee_name": "アカマツ株式会社高松営業所"
+     },
+     {
+      "purpose": "コピー機カウンター料",
+      "yen": 50461,
+      "date": "R7/5/10",
+      "payee_kind": "company",
+      "payee_name": "アカマツ株式会社高松営業所"
+     },
+     {
+      "purpose": "コピー機カウンター料",
+      "yen": 32837,
+      "date": "R7/6/13",
+      "payee_kind": "company",
+      "payee_name": "アカマツ株式会社高松営業所"
+     },
+     {
+      "purpose": "コピー機カウンター料",
+      "yen": 26951,
+      "date": "R7/7/11",
+      "payee_kind": "company",
+      "payee_name": "アカマツ株式会社高松営業所"
+     },
+     {
+      "purpose": "コピー機カウンター料",
+      "yen": 18948,
+      "date": "R7/8/8",
+      "payee_kind": "company",
+      "payee_name": "アカマツ株式会社高松営業所"
+     },
+     {
+      "purpose": "コピー機カウンター料",
+      "yen": 37591,
+      "date": "R7/10/17",
+      "payee_kind": "company",
+      "payee_name": "アカマツ株式会社高松営業所"
+     },
+     {
+      "purpose": "コピー機カウンター料",
+      "yen": 15173,
+      "date": "R7/11/10",
+      "payee_kind": "company",
+      "payee_name": "アカマツ株式会社高松営業所"
+     },
+     {
+      "purpose": "コピー機カウンター料",
+      "yen": 23350,
+      "date": "R7/12/5",
+      "payee_kind": "company",
+      "payee_name": "アカマツ株式会社高松営業所"
+     },
+     {
+      "purpose": "電話代",
+      "yen": 10749,
+      "date": "R7/1/6",
+      "payee_kind": "company",
+      "payee_name": "ＮＴＴファイナンス株式会社"
+     }
+    ],
+    "page_subtotal": 377590,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "行番号46～60"
+   },
+   {
+    "page": 18,
+    "category": "4. 事務所費",
+    "rows": [
+     {
+      "purpose": "電話代",
+      "yen": 10766,
+      "date": "R7/1/31",
+      "payee_kind": "company",
+      "payee_name": "ＮＴＴファイナンス株式会社"
+     },
+     {
+      "purpose": "電話代",
+      "yen": 10566,
+      "date": "R7/2/28",
+      "payee_kind": "company",
+      "payee_name": "ＮＴＴファイナンス株式会社"
+     },
+     {
+      "purpose": "電話代",
+      "yen": 10637,
+      "date": "R7/3/31",
+      "payee_kind": "company",
+      "payee_name": "ＮＴＴファイナンス株式会社"
+     },
+     {
+      "purpose": "電話代",
+      "yen": 10709,
+      "date": "R7/4/30",
+      "payee_kind": "company",
+      "payee_name": "ＮＴＴファイナンス株式会社"
+     },
+     {
+      "purpose": "電話代",
+      "yen": 10890,
+      "date": "R7/6/2",
+      "payee_kind": "company",
+      "payee_name": "ＮＴＴファイナンス株式会社"
+     },
+     {
+      "purpose": "電話代",
+      "yen": 10632,
+      "date": "R7/6/30",
+      "payee_kind": "company",
+      "payee_name": "ＮＴＴファイナンス株式会社"
+     },
+     {
+      "purpose": "電話代",
+      "yen": 12188,
+      "date": "R7/7/31",
+      "payee_kind": "company",
+      "payee_name": "ＮＴＴファイナンス株式会社"
+     },
+     {
+      "purpose": "電話代",
+      "yen": 12713,
+      "date": "R7/9/1",
+      "payee_kind": "company",
+      "payee_name": "ＮＴＴファイナンス株式会社"
+     },
+     {
+      "purpose": "電話代",
+      "yen": 12735,
+      "date": "R7/9/30",
+      "payee_kind": "company",
+      "payee_name": "ＮＴＴファイナンス株式会社"
+     },
+     {
+      "purpose": "電話代",
+      "yen": 11070,
+      "date": "R7/10/31",
+      "payee_kind": "company",
+      "payee_name": "ＮＴＴファイナンス株式会社"
+     },
+     {
+      "purpose": "電話代",
+      "yen": 10912,
+      "date": "R7/12/1",
+      "payee_kind": "company",
+      "payee_name": "ＮＴＴファイナンス株式会社"
+     },
+     {
+      "purpose": "電話代",
+      "yen": 24504,
+      "date": "R7/1/27",
+      "payee_kind": "company",
+      "payee_name": "ＫＤＤＩ株式会社"
+     },
+     {
+      "purpose": "電話代",
+      "yen": 24504,
+      "date": "R7/2/25",
+      "payee_kind": "company",
+      "payee_name": "ＫＤＤＩ株式会社"
+     },
+     {
+      "purpose": "電話代",
+      "yen": 24504,
+      "date": "R7/3/25",
+      "payee_kind": "company",
+      "payee_name": "ＫＤＤＩ株式会社"
+     },
+     {
+      "purpose": "電話代",
+      "yen": 24504,
+      "date": "R7/4/25",
+      "payee_kind": "company",
+      "payee_name": "ＫＤＤＩ株式会社"
+     }
+    ],
+    "page_subtotal": 221834,
+    "other_spending": null,
+    "page_total": null,
+    "notes": ""
+   },
+   {
+    "page": 19,
+    "category": "4. 事務所費",
+    "rows": [
+     {
+      "purpose": "電話代",
+      "yen": 24504,
+      "date": "R7/5/26",
+      "payee_kind": "company",
+      "payee_name": "ＫＤＤＩ株式会社"
+     },
+     {
+      "purpose": "電話代",
+      "yen": 24504,
+      "date": "R7/6/25",
+      "payee_kind": "company",
+      "payee_name": "ＫＤＤＩ株式会社"
+     },
+     {
+      "purpose": "電話代",
+      "yen": 24504,
+      "date": "R7/7/25",
+      "payee_kind": "company",
+      "payee_name": "ＫＤＤＩ株式会社"
+     },
+     {
+      "purpose": "電話代",
+      "yen": 24730,
+      "date": "R7/8/25",
+      "payee_kind": "company",
+      "payee_name": "ＫＤＤＩ株式会社"
+     },
+     {
+      "purpose": "電話代",
+      "yen": 25390,
+      "date": "R7/9/25",
+      "payee_kind": "company",
+      "payee_name": "ＫＤＤＩ株式会社"
+     },
+     {
+      "purpose": "電話代",
+      "yen": 25390,
+      "date": "R7/10/27",
+      "payee_kind": "company",
+      "payee_name": "ＫＤＤＩ株式会社"
+     },
+     {
+      "purpose": "電話代",
+      "yen": 25390,
+      "date": "R7/11/25",
+      "payee_kind": "company",
+      "payee_name": "ＫＤＤＩ株式会社"
+     },
+     {
+      "purpose": "電話代",
+      "yen": 25390,
+      "date": "R7/12/25",
+      "payee_kind": "company",
+      "payee_name": "ＫＤＤＩ株式会社"
+     },
+     {
+      "purpose": "携帯電話代",
+      "yen": 123093,
+      "date": "R7/1/27",
+      "payee_kind": "company",
+      "payee_name": "ソフトバンク株式会社"
+     },
+     {
+      "purpose": "携帯電話代",
+      "yen": 124615,
+      "date": "R7/2/26",
+      "payee_kind": "company",
+      "payee_name": "ソフトバンク株式会社"
+     },
+     {
+      "purpose": "携帯電話代",
+      "yen": 130045,
+      "date": "R7/3/26",
+      "payee_kind": "company",
+      "payee_name": "ソフトバンク株式会社"
+     },
+     {
+      "purpose": "携帯電話代",
+      "yen": 117723,
+      "date": "R7/4/28",
+      "payee_kind": "company",
+      "payee_name": "ソフトバンク株式会社"
+     },
+     {
+      "purpose": "携帯電話代",
+      "yen": 115809,
+      "date": "R7/5/26",
+      "payee_kind": "company",
+      "payee_name": "ソフトバンク株式会社"
+     },
+     {
+      "purpose": "携帯電話代",
+      "yen": 119610,
+      "date": "R7/6/26",
+      "payee_kind": "company",
+      "payee_name": "ソフトバンク株式会社"
+     },
+     {
+      "purpose": "携帯電話代",
+      "yen": 118152,
+      "date": "R7/7/28",
+      "payee_kind": "company",
+      "payee_name": "ソフトバンク株式会社"
+     }
+    ],
+    "page_subtotal": 1048849,
+    "other_spending": null,
+    "page_total": null,
+    "notes": ""
+   },
+   {
+    "page": 20,
+    "category": "4. 事務所費",
+    "rows": [
+     {
+      "purpose": "携帯電話代",
+      "yen": 113709,
+      "date": "R7/8/26",
+      "payee_kind": "company",
+      "payee_name": "ソフトバンク株式会社"
+     },
+     {
+      "purpose": "携帯電話代",
+      "yen": 123507,
+      "date": "R7/9/26",
+      "payee_kind": "company",
+      "payee_name": "ソフトバンク株式会社"
+     },
+     {
+      "purpose": "携帯電話代",
+      "yen": 146070,
+      "date": "R7/10/27",
+      "payee_kind": "company",
+      "payee_name": "ソフトバンク株式会社"
+     },
+     {
+      "purpose": "携帯電話代",
+      "yen": 129541,
+      "date": "R7/11/26",
+      "payee_kind": "company",
+      "payee_name": "ソフトバンク株式会社"
+     },
+     {
+      "purpose": "携帯電話代",
+      "yen": 122813,
+      "date": "R7/12/26",
+      "payee_kind": "company",
+      "payee_name": "ソフトバンク株式会社"
+     },
+     {
+      "purpose": "後納郵便",
+      "yen": 2337180,
+      "date": "R7/1/20",
+      "payee_kind": "company",
+      "payee_name": "日本郵便株式会社"
+     },
+     {
+      "purpose": "後納郵便",
+      "yen": 17900,
+      "date": "R7/2/20",
+      "payee_kind": "company",
+      "payee_name": "日本郵便株式会社"
+     },
+     {
+      "purpose": "後納郵便",
+      "yen": 16820,
+      "date": "R7/3/21",
+      "payee_kind": "company",
+      "payee_name": "日本郵便株式会社"
+     },
+     {
+      "purpose": "後納郵便",
+      "yen": 10880,
+      "date": "R7/4/21",
+      "payee_kind": "company",
+      "payee_name": "日本郵便株式会社"
+     },
+     {
+      "purpose": "後納郵便",
+      "yen": 1491752,
+      "date": "R7/5/20",
+      "payee_kind": "company",
+      "payee_name": "日本郵便株式会社"
+     },
+     {
+      "purpose": "後納郵便",
+      "yen": 22340,
+      "date": "R7/6/20",
+      "payee_kind": "company",
+      "payee_name": "日本郵便株式会社"
+     },
+     {
+      "purpose": "後納郵便",
+      "yen": 15640,
+      "date": "R7/7/22",
+      "payee_kind": "company",
+      "payee_name": "日本郵便株式会社"
+     },
+     {
+      "purpose": "後納郵便",
+      "yen": 12240,
+      "date": "R7/9/22",
+      "payee_kind": "company",
+      "payee_name": "日本郵便株式会社"
+     },
+     {
+      "purpose": "後納郵便",
+      "yen": 22290,
+      "date": "R7/10/20",
+      "payee_kind": "company",
+      "payee_name": "日本郵便株式会社"
+     },
+     {
+      "purpose": "後納郵便",
+      "yen": 10100,
+      "date": "R7/11/20",
+      "payee_kind": "company",
+      "payee_name": "日本郵便株式会社"
+     }
+    ],
+    "page_subtotal": 4592782,
+    "other_spending": null,
+    "page_total": null,
+    "notes": ""
+   },
+   {
+    "page": 21,
+    "category": "4．事務所費",
+    "rows": [
+     {
+      "purpose": "後納郵便",
+      "yen": 13520,
+      "date": "R7/12/22",
+      "payee_kind": "company",
+      "payee_name": "日本郵便株式会社"
+     },
+     {
+      "purpose": "郵送料",
+      "yen": 21230,
+      "date": "R7/3/7",
+      "payee_kind": "company",
+      "payee_name": "日本郵便株式会社"
+     },
+     {
+      "purpose": "郵送料",
+      "yen": 12500,
+      "date": "R7/12/2",
+      "payee_kind": "company",
+      "payee_name": "日本郵便株式会社"
+     },
+     {
+      "purpose": "はがき、切手、レターパック代",
+      "yen": 144500,
+      "date": "R7/6/6",
+      "payee_kind": "company",
+      "payee_name": "日本郵便株式会社"
+     },
+     {
+      "purpose": "はがき、切手、レターパック代",
+      "yen": 17000,
+      "date": "R7/9/2",
+      "payee_kind": "company",
+      "payee_name": "日本郵便株式会社"
+     },
+     {
+      "purpose": "はがき、切手、レターパック代",
+      "yen": 17000,
+      "date": "R7/9/24",
+      "payee_kind": "company",
+      "payee_name": "日本郵便株式会社"
+     },
+     {
+      "purpose": "はがき、切手、レターパック代",
+      "yen": 13300,
+      "date": "R7/11/26",
+      "payee_kind": "company",
+      "payee_name": "日本郵便株式会社"
+     },
+     {
+      "purpose": "機械警備料",
+      "yen": 11000,
+      "date": "R7/1/6",
+      "payee_kind": "company",
+      "payee_name": "四国警備保障株式会社"
+     },
+     {
+      "purpose": "機械警備料",
+      "yen": 11000,
+      "date": "R7/1/31",
+      "payee_kind": "company",
+      "payee_name": "四国警備保障株式会社"
+     },
+     {
+      "purpose": "機械警備料",
+      "yen": 11000,
+      "date": "R7/2/28",
+      "payee_kind": "company",
+      "payee_name": "四国警備保障株式会社"
+     },
+     {
+      "purpose": "機械警備料",
+      "yen": 11000,
+      "date": "R7/3/31",
+      "payee_kind": "company",
+      "payee_name": "四国警備保障株式会社"
+     },
+     {
+      "purpose": "機械警備料",
+      "yen": 11000,
+      "date": "R7/4/30",
+      "payee_kind": "company",
+      "payee_name": "四国警備保障株式会社"
+     },
+     {
+      "purpose": "機械警備料",
+      "yen": 11000,
+      "date": "R7/6/2",
+      "payee_kind": "company",
+      "payee_name": "四国警備保障株式会社"
+     },
+     {
+      "purpose": "機械警備料",
+      "yen": 11000,
+      "date": "R7/6/30",
+      "payee_kind": "company",
+      "payee_name": "四国警備保障株式会社"
+     },
+     {
+      "purpose": "機械警備料",
+      "yen": 11000,
+      "date": "R7/7/31",
+      "payee_kind": "company",
+      "payee_name": "四国警備保障株式会社"
+     }
+    ],
+    "page_subtotal": 327050,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "行番号106～120。"
+   },
+   {
+    "page": 22,
+    "category": "4．事務所費",
+    "rows": [
+     {
+      "purpose": "機械警備料",
+      "yen": 11000,
+      "date": "R7/9/1",
+      "payee_kind": "company",
+      "payee_name": "四国警備保障株式会社"
+     },
+     {
+      "purpose": "機械警備料",
+      "yen": 11000,
+      "date": "R7/9/30",
+      "payee_kind": "company",
+      "payee_name": "四国警備保障株式会社"
+     },
+     {
+      "purpose": "機械警備料",
+      "yen": 11000,
+      "date": "R7/10/31",
+      "payee_kind": "company",
+      "payee_name": "四国警備保障株式会社"
+     },
+     {
+      "purpose": "機械警備料",
+      "yen": 11000,
+      "date": "R7/12/1",
+      "payee_kind": "company",
+      "payee_name": "四国警備保障株式会社"
+     },
+     {
+      "purpose": "保険基本料金・ガードシステム料金",
+      "yen": 12620,
+      "date": "R7/1/20",
+      "payee_kind": "company",
+      "payee_name": "綜合警備保障株式会社"
+     },
+     {
+      "purpose": "保険基本料金・ガードシステム料金",
+      "yen": 12620,
+      "date": "R7/2/20",
+      "payee_kind": "company",
+      "payee_name": "綜合警備保障株式会社"
+     },
+     {
+      "purpose": "保険基本料金・ガードシステム料金",
+      "yen": 12620,
+      "date": "R7/3/21",
+      "payee_kind": "company",
+      "payee_name": "綜合警備保障株式会社"
+     },
+     {
+      "purpose": "保険基本料金・ガードシステム料金",
+      "yen": 12620,
+      "date": "R7/4/21",
+      "payee_kind": "company",
+      "payee_name": "綜合警備保障株式会社"
+     },
+     {
+      "purpose": "保険基本料金・ガードシステム料金",
+      "yen": 12620,
+      "date": "R7/5/20",
+      "payee_kind": "company",
+      "payee_name": "綜合警備保障株式会社"
+     },
+     {
+      "purpose": "保険基本料金・ガードシステム料金",
+      "yen": 12620,
+      "date": "R7/6/20",
+      "payee_kind": "company",
+      "payee_name": "綜合警備保障株式会社"
+     },
+     {
+      "purpose": "保険基本料金・ガードシステム料金",
+      "yen": 12620,
+      "date": "R7/7/22",
+      "payee_kind": "company",
+      "payee_name": "綜合警備保障株式会社"
+     },
+     {
+      "purpose": "保険基本料金・ガードシステム料金",
+      "yen": 12620,
+      "date": "R7/8/20",
+      "payee_kind": "company",
+      "payee_name": "綜合警備保障株式会社"
+     },
+     {
+      "purpose": "保険基本料金・ガードシステム料金",
+      "yen": 12620,
+      "date": "R7/9/22",
+      "payee_kind": "company",
+      "payee_name": "ALSOK株式会社香川支社"
+     },
+     {
+      "purpose": "保険基本料金・ガードシステム料金",
+      "yen": 12620,
+      "date": "R7/10/20",
+      "payee_kind": "company",
+      "payee_name": "ALSOK株式会社香川支社"
+     },
+     {
+      "purpose": "保険基本料金・ガードシステム料金",
+      "yen": 12620,
+      "date": "R7/11/20",
+      "payee_kind": "company",
+      "payee_name": "ALSOK株式会社香川支社"
+     }
+    ],
+    "page_subtotal": 182820,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "行番号121～135。"
+   },
+   {
+    "page": 23,
+    "category": "4．事務所費",
+    "rows": [
+     {
+      "purpose": "保険基本料金・ガードシステム料金",
+      "yen": 12620,
+      "date": "R7/12/22",
+      "payee_kind": "company",
+      "payee_name": "ALSOK株式会社香川支社"
+     },
+     {
+      "purpose": "保険料",
+      "yen": 57000,
+      "date": "R7/1/31",
+      "payee_kind": "company",
+      "payee_name": "AIG損害保険株式会社"
+     },
+     {
+      "purpose": "保険料",
+      "yen": 30885,
+      "date": "R7/2/7",
+      "payee_kind": "organization",
+      "payee_name": "香川県農業協同組合"
+     },
+     {
+      "purpose": "車検費用",
+      "yen": 229575,
+      "date": "R7/3/12",
+      "payee_kind": "company",
+      "payee_name": "株式会社エス・エー・シー"
+     },
+     {
+      "purpose": "自動車税",
+      "yen": 51700,
+      "date": "R7/5/7",
+      "payee_kind": "organization",
+      "payee_name": "香川県県税事務所長"
+     },
+     {
+      "purpose": "浄化槽維持管理料",
+      "yen": 22000,
+      "date": "R7/2/18",
+      "payee_kind": "company",
+      "payee_name": "株式会社サヌキ"
+     },
+     {
+      "purpose": "書籍購入",
+      "yen": 115500,
+      "date": "R7/6/17",
+      "payee_kind": "company",
+      "payee_name": "株式会社河出書房新社"
+     },
+     {
+      "purpose": "書籍購入",
+      "yen": 11550,
+      "date": "R7/9/9",
+      "payee_kind": "company",
+      "payee_name": "株式会社河出書房新社"
+     },
+     {
+      "purpose": "書籍購入",
+      "yen": 103950,
+      "date": "R7/5/29",
+      "payee_kind": "company",
+      "payee_name": "株式会社河出書房新社"
+     },
+     {
+      "purpose": "ケーブルテレビCMS",
+      "yen": 20815,
+      "date": "R7/7/25",
+      "payee_kind": "company",
+      "payee_name": "株式会社ケーブルメディア四国"
+     },
+     {
+      "purpose": "ウイルスソフト代",
+      "yen": 32670,
+      "date": "R7/8/8",
+      "payee_kind": "company",
+      "payee_name": "アカマツ株式会社高松営業所"
+     },
+     {
+      "purpose": "システム制作費",
+      "yen": 132000,
+      "date": "R7/4/10",
+      "payee_kind": "company",
+      "payee_name": "合同会社千駄谷企画制作所"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 29040,
+      "date": "R7/3/10",
+      "payee_kind": "company",
+      "payee_name": "さくらインターネット株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 118800,
+      "date": "R7/1/24",
+      "payee_kind": "company",
+      "payee_name": "ジャッグジャパン株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 39600,
+      "date": "R7/12/29",
+      "payee_kind": "company",
+      "payee_name": "株式会社フリーウェイジャパン"
+     }
+    ],
+    "page_subtotal": 1007705,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "行番号136～150。その他の支出、合計の記載なし。"
+   },
+   {
+    "page": 24,
+    "category": "4. 事務所費",
+    "rows": [
+     {
+      "purpose": "システム利用料",
+      "yen": 1100000,
+      "date": "R7/10/3",
+      "payee_kind": "company",
+      "payee_name": "株式会社グリーン・シップ"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 10635,
+      "date": "R7/10/10",
+      "payee_kind": "company",
+      "payee_name": "GMOインターネットグループ"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 26928,
+      "date": "R7/1/10",
+      "payee_kind": "company",
+      "payee_name": "グーグル・クラウド・ジャパン合同会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 26928,
+      "date": "R7/2/10",
+      "payee_kind": "company",
+      "payee_name": "グーグル・クラウド・ジャパン合同会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 26928,
+      "date": "R7/3/10",
+      "payee_kind": "company",
+      "payee_name": "グーグル・クラウド・ジャパン合同会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 26928,
+      "date": "R7/4/10",
+      "payee_kind": "company",
+      "payee_name": "グーグル・クラウド・ジャパン合同会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 28135,
+      "date": "R7/5/12",
+      "payee_kind": "company",
+      "payee_name": "グーグル・クラウド・ジャパン合同会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 33440,
+      "date": "R7/6/10",
+      "payee_kind": "company",
+      "payee_name": "グーグル・クラウド・ジャパン合同会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 33440,
+      "date": "R7/7/10",
+      "payee_kind": "company",
+      "payee_name": "グーグル・クラウド・ジャパン合同会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 33440,
+      "date": "R7/8/12",
+      "payee_kind": "company",
+      "payee_name": "グーグル・クラウド・ジャパン合同会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 33440,
+      "date": "R7/9/10",
+      "payee_kind": "company",
+      "payee_name": "グーグル・クラウド・ジャパン合同会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 35259,
+      "date": "R7/10/10",
+      "payee_kind": "company",
+      "payee_name": "グーグル・クラウド・ジャパン合同会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 35530,
+      "date": "R7/11/10",
+      "payee_kind": "company",
+      "payee_name": "グーグル・クラウド・ジャパン合同会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 35867,
+      "date": "R7/12/10",
+      "payee_kind": "company",
+      "payee_name": "グーグル・クラウド・ジャパン合同会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 16500,
+      "date": "R7/1/10",
+      "payee_kind": "company",
+      "payee_name": "LINEヤフー株式会社"
+     }
+    ],
+    "page_subtotal": 1503398,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "行番号151～165の順に記載。"
+   },
+   {
+    "page": 25,
+    "category": "4. 事務所費",
+    "rows": [
+     {
+      "purpose": "システム利用料",
+      "yen": 11000,
+      "date": "R7/3/10",
+      "payee_kind": "company",
+      "payee_name": "LINEヤフー株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 16500,
+      "date": "R7/4/10",
+      "payee_kind": "company",
+      "payee_name": "LINEヤフー株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 16500,
+      "date": "R7/5/12",
+      "payee_kind": "company",
+      "payee_name": "LINEヤフー株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 16500,
+      "date": "R7/6/10",
+      "payee_kind": "company",
+      "payee_name": "LINEヤフー株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 16500,
+      "date": "R7/7/10",
+      "payee_kind": "company",
+      "payee_name": "LINEヤフー株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 16500,
+      "date": "R7/8/12",
+      "payee_kind": "company",
+      "payee_name": "LINEヤフー株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 16500,
+      "date": "R7/9/10",
+      "payee_kind": "company",
+      "payee_name": "LINEヤフー株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 16500,
+      "date": "R7/10/10",
+      "payee_kind": "company",
+      "payee_name": "LINEヤフー株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 16500,
+      "date": "R7/11/10",
+      "payee_kind": "company",
+      "payee_name": "LINEヤフー株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 16500,
+      "date": "R7/12/10",
+      "payee_kind": "company",
+      "payee_name": "LINEヤフー株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 34811,
+      "date": "R7/4/10",
+      "payee_kind": "company",
+      "payee_name": "OpenAI Japan合同会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 33792,
+      "date": "R7/5/12",
+      "payee_kind": "company",
+      "payee_name": "OpenAI Japan合同会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 32530,
+      "date": "R7/6/10",
+      "payee_kind": "company",
+      "payee_name": "OpenAI Japan合同会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 33172,
+      "date": "R7/7/10",
+      "payee_kind": "company",
+      "payee_name": "OpenAI Japan合同会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 32875,
+      "date": "R7/8/12",
+      "payee_kind": "company",
+      "payee_name": "OpenAI Japan合同会社"
+     }
+    ],
+    "page_subtotal": 326680,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "行番号166～180。その他の支出、合計の記載なし。"
+   },
+   {
+    "page": 26,
+    "category": "4. 事務所費",
+    "rows": [
+     {
+      "purpose": "システム利用料",
+      "yen": 33754,
+      "date": "R7/9/10",
+      "payee_kind": "company",
+      "payee_name": "OpenAI Japan合同会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 33595,
+      "date": "R7/10/10",
+      "payee_kind": "company",
+      "payee_name": "OpenAI Japan合同会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 33517,
+      "date": "R7/11/10",
+      "payee_kind": "company",
+      "payee_name": "OpenAI Japan合同会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 34416,
+      "date": "R7/12/10",
+      "payee_kind": "company",
+      "payee_name": "OpenAI Japan合同会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 377256,
+      "date": "R7/9/4",
+      "payee_kind": "company",
+      "payee_name": "Sansan株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 13134,
+      "date": "R7/2/5",
+      "payee_kind": "company",
+      "payee_name": "Sansan株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 25542,
+      "date": "R7/3/12",
+      "payee_kind": "company",
+      "payee_name": "Sansan株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 11715,
+      "date": "R7/4/10",
+      "payee_kind": "company",
+      "payee_name": "Sansan株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 13827,
+      "date": "R7/6/13",
+      "payee_kind": "company",
+      "payee_name": "Sansan株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 13860,
+      "date": "R7/1/10",
+      "payee_kind": "company",
+      "payee_name": "Slack Japan株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 13860,
+      "date": "R7/2/10",
+      "payee_kind": "company",
+      "payee_name": "Slack Japan株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 13860,
+      "date": "R7/3/10",
+      "payee_kind": "company",
+      "payee_name": "Slack Japan株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 13695,
+      "date": "R7/4/10",
+      "payee_kind": "company",
+      "payee_name": "Slack Japan株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 13860,
+      "date": "R7/5/12",
+      "payee_kind": "company",
+      "payee_name": "Slack Japan株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 13860,
+      "date": "R7/6/10",
+      "payee_kind": "company",
+      "payee_name": "Slack Japan株式会社"
+     }
+    ],
+    "page_subtotal": 659751,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "行番号181～195の順に記載。"
+   },
+   {
+    "page": 27,
+    "category": "4. 事務所費",
+    "rows": [
+     {
+      "purpose": "システム利用料",
+      "yen": 15686,
+      "date": "R7/7/10",
+      "payee_kind": "company",
+      "payee_name": "Slack Japan株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 15015,
+      "date": "R7/8/12",
+      "payee_kind": "company",
+      "payee_name": "Slack Japan株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 13227,
+      "date": "R7/9/10",
+      "payee_kind": "company",
+      "payee_name": "Slack Japan株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 17921,
+      "date": "R7/10/10",
+      "payee_kind": "company",
+      "payee_name": "Slack Japan株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 14553,
+      "date": "R7/11/10",
+      "payee_kind": "company",
+      "payee_name": "Slack Japan株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 15015,
+      "date": "R7/12/10",
+      "payee_kind": "company",
+      "payee_name": "Slack Japan株式会社"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 64419,
+      "date": "R7/7/10",
+      "payee_kind": "company",
+      "payee_name": "StreamYard, Inc."
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 61497,
+      "date": "R7/5/12",
+      "payee_kind": "company",
+      "payee_name": "WPSIMPLEPAY.COM"
+     },
+     {
+      "purpose": "システム利用料",
+      "yen": 10280,
+      "date": "R7/7/10",
+      "payee_kind": "company",
+      "payee_name": "X CORP.JAPAN"
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 166400,
+      "date": "R7/1/15",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 166400,
+      "date": "R7/2/14",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 166400,
+      "date": "R7/3/13",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 166400,
+      "date": "R7/4/15",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 166400,
+      "date": "R7/5/15",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 166400,
+      "date": "R7/6/13",
+      "payee_kind": "individual",
+      "payee_name": ""
+     }
+    ],
+    "page_subtotal": 1226013,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "行番号196～210。その他の支出・合計の記載なし。"
+   },
+   {
+    "page": 28,
+    "category": "4. 事務所費",
+    "rows": [
+     {
+      "purpose": "業務委託料",
+      "yen": 166400,
+      "date": "R7/7/15",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 166400,
+      "date": "R7/8/14",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 166400,
+      "date": "R7/9/12",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 166400,
+      "date": "R7/10/15",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 166400,
+      "date": "R7/11/14",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 166400,
+      "date": "R7/12/15",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 164080,
+      "date": "R7/1/15",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 164080,
+      "date": "R7/2/14",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 152360,
+      "date": "R7/3/13",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 187520,
+      "date": "R7/4/15",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 175800,
+      "date": "R7/5/15",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 140640,
+      "date": "R7/6/13",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 175800,
+      "date": "R7/7/15",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 234400,
+      "date": "R7/8/14",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 140640,
+      "date": "R7/9/12",
+      "payee_kind": "individual",
+      "payee_name": ""
+     }
+    ],
+    "page_subtotal": 2533720,
+    "other_spending": null,
+    "page_total": null,
+    "notes": "行番号211～225の順に記載。"
+   },
+   {
+    "page": 29,
+    "category": "4．事務所費",
+    "rows": [
+     {
+      "purpose": "業務委託料",
+      "yen": 152360,
+      "date": "R7/10/15",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 222680,
+      "date": "R7/11/14",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "業務委託料",
+      "yen": 175800,
+      "date": "R7/12/15",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "報酬",
+      "yen": 30000,
+      "date": "R7/1/15",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "報酬",
+      "yen": 30000,
+      "date": "R7/2/14",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "報酬",
+      "yen": 30000,
+      "date": "R7/3/13",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "報酬",
+      "yen": 30000,
+      "date": "R7/4/15",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "報酬",
+      "yen": 30000,
+      "date": "R7/5/15",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "報酬",
+      "yen": 30000,
+      "date": "R7/6/13",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "報酬",
+      "yen": 30000,
+      "date": "R7/7/15",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "報酬",
+      "yen": 30000,
+      "date": "R7/8/14",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "報酬",
+      "yen": 30000,
+      "date": "R7/9/12",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "報酬",
+      "yen": 30000,
+      "date": "R7/10/15",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "報酬",
+      "yen": 30000,
+      "date": "R7/11/14",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "報酬",
+      "yen": 30000,
+      "date": "R7/12/15",
+      "payee_kind": "individual",
+      "payee_name": ""
+     }
+    ],
+    "page_subtotal": 910840,
+    "other_spending": 996593,
+    "page_total": 21096475,
+    "notes": ""
+   }
+  ]
+ },
+ {
+  "person": "玉木雄一郎",
+  "group": "たまき雄一郎後援会",
+  "category": "office",
+  "summary_page": 65,
+  "summary_yen": 18230718,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T02:31:03+00:00",
+  "pages": [
+   {
+    "page": 68,
+    "category": "4．事務所費",
+    "rows": [
+     {
+      "purpose": "負担分",
+      "yen": 11747804,
+      "date": "R7/12/31",
+      "payee_kind": "organization",
+      "payee_name": "国民民主党香川県第２区総支部"
+     },
+     {
+      "purpose": "郵送料",
+      "yen": 2460040,
+      "date": "R7/1/20",
+      "payee_kind": "company",
+      "payee_name": "日本郵便株式会社"
+     },
+     {
+      "purpose": "郵送料",
+      "yen": 41690,
+      "date": "R7/3/21",
+      "payee_kind": "company",
+      "payee_name": "日本郵便株式会社"
+     },
+     {
+      "purpose": "郵送料",
+      "yen": 3231570,
+      "date": "R7/4/21",
+      "payee_kind": "company",
+      "payee_name": "日本郵便株式会社"
+     },
+     {
+      "purpose": "ゆうちょ銀行払出手数料",
+      "yen": 22462,
+      "date": "R7/3/24",
+      "payee_kind": "company",
+      "payee_name": "ゆうちょ銀行"
+     },
+     {
+      "purpose": "ゆうちょ銀行払出手数料",
+      "yen": 21248,
+      "date": "R7/3/25",
+      "payee_kind": "company",
+      "payee_name": "ゆうちょ銀行"
+     },
+     {
+      "purpose": "ゆうちょ銀行払出手数料",
+      "yen": 14265,
+      "date": "R7/3/26",
+      "payee_kind": "company",
+      "payee_name": "ゆうちょ銀行"
+     },
+     {
+      "purpose": "ゆうちょ銀行払出手数料",
+      "yen": 11169,
+      "date": "R7/3/27",
+      "payee_kind": "company",
+      "payee_name": "ゆうちょ銀行"
+     },
+     {
+      "purpose": "クレカ決済手数料",
+      "yen": 24902,
+      "date": "R7/4/4",
+      "payee_kind": "company",
+      "payee_name": "Stripe Japan Inc."
+     },
+     {
+      "purpose": "クレカ決済手数料",
+      "yen": 67408,
+      "date": "R7/4/11",
+      "payee_kind": "company",
+      "payee_name": "Stripe Japan Inc."
+     },
+     {
+      "purpose": "クレカ決済手数料",
+      "yen": 10573,
+      "date": "R7/9/26",
+      "payee_kind": "company",
+      "payee_name": "Stripe Japan Inc."
+     },
+     {
+      "purpose": "クレカ決済手数料",
+      "yen": 20502,
+      "date": "R7/11/7",
+      "payee_kind": "company",
+      "payee_name": "Stripe Japan Inc."
+     },
+     {
+      "purpose": "クレカ決済手数料",
+      "yen": 14395,
+      "date": "R7/11/14",
+      "payee_kind": "company",
+      "payee_name": "Stripe Japan Inc."
+     },
+     {
+      "purpose": "集金代行手数料",
+      "yen": 59668,
+      "date": "R7/12/31",
+      "payee_kind": "company",
+      "payee_name": "トモニシステムサービス株式会社"
+     }
+    ],
+    "page_subtotal": 17747696,
+    "other_spending": 483022,
+    "page_total": 18230718,
+    "notes": "行番号15は空欄。"
+   }
+  ]
+ },
+ {
+  "person": "山本ジョージ",
+  "group": "山本ジョージの会",
+  "category": "office",
+  "summary_page": 4,
+  "summary_yen": 264000,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T02:27:34+00:00",
+  "pages": [
+   {
+    "page": 5,
+    "category": "4.事務所費",
+    "rows": [
+     {
+      "purpose": "サーバ保守",
+      "yen": 264000,
+      "date": "R7/9/18",
+      "payee_kind": "company",
+      "payee_name": "有限会社SBI"
+     }
+    ],
+    "page_subtotal": 264000,
+    "other_spending": 0,
+    "page_total": 264000,
+    "notes": ""
+   }
+  ]
+ },
+ {
+  "person": "天畠大輔",
+  "group": "天の畠",
+  "category": "organization",
+  "summary_page": 5,
+  "summary_yen": 753137,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T02:28:28+00:00",
+  "pages": [
+   {
+    "page": 9,
+    "category": "1.組織活動費（旅費交通費）",
+    "rows": [
+     {
+      "purpose": "ETC利用代",
+      "yen": 21700,
+      "date": "R7/1/10",
+      "payee_kind": "company",
+      "payee_name": "首都高速道路株式会社"
+     },
+     {
+      "purpose": "ETC利用代",
+      "yen": 12590,
+      "date": "R7/2/10",
+      "payee_kind": "company",
+      "payee_name": "首都高速道路株式会社"
+     },
+     {
+      "purpose": "宿泊費",
+      "yen": 75500,
+      "date": "R7/2/17",
+      "payee_kind": "company",
+      "payee_name": "ホテルモンテエルマーナ東京"
+     },
+     {
+      "purpose": "介護タクシー代",
+      "yen": 80275,
+      "date": "R7/3/5",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "宿泊税",
+      "yen": 19276,
+      "date": "R7/3/5",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "宿泊税",
+      "yen": 20719,
+      "date": "R7/3/5",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "ETC利用代",
+      "yen": 15650,
+      "date": "R7/5/12",
+      "payee_kind": "company",
+      "payee_name": "首都高速道路株式会社"
+     },
+     {
+      "purpose": "ETC利用代",
+      "yen": 15380,
+      "date": "R7/6/10",
+      "payee_kind": "company",
+      "payee_name": "首都高速道路株式会社"
+     },
+     {
+      "purpose": "ETC利用代",
+      "yen": 15710,
+      "date": "R7/7/10",
+      "payee_kind": "company",
+      "payee_name": "首都高速道路株式会社"
+     },
+     {
+      "purpose": "ETC利用代",
+      "yen": 12870,
+      "date": "R7/8/12",
+      "payee_kind": "company",
+      "payee_name": "首都高速道路株式会社"
+     }
+    ],
+    "page_subtotal": 289670,
+    "other_spending": 399457,
+    "page_total": 689127,
+    "notes": "4～6行目の支出先欄はそれぞれ「*4」「*7」「*10」と記載されており、支出先の種別は確認できないため、individualを暫定設定した。"
+   },
+   {
+    "page": 10,
+    "category": "1.組織活動費（渉外費）",
+    "rows": [
+     {
+      "purpose": "年会費",
+      "yen": 20000,
+      "date": "R7/2/25",
+      "payee_kind": "organization",
+      "payee_name": "障害者の自立と政治参加をすすめるネットワーク"
+     },
+     {
+      "purpose": "情報公開クリアリングハウス年会費",
+      "yen": 24000,
+      "date": "R7/6/10",
+      "payee_kind": "organization",
+      "payee_name": "特定非営利活動法人情報公開クリアリングハウス"
+     }
+    ],
+    "page_subtotal": 44000,
+    "other_spending": 15600,
+    "page_total": 59600,
+    "notes": ""
+   },
+   {
+    "page": 11,
+    "category": "Ⅰ.組織活動費（会議費）",
+    "rows": [],
+    "page_subtotal": 0,
+    "other_spending": 4410,
+    "page_total": 4410,
+    "notes": "行番号1は支出内容の記載なし。"
+   }
+  ]
+ },
+ {
+  "person": "天畠大輔",
+  "group": "れいわ新選組参議院第六総支部",
+  "category": "organization",
+  "summary_page": 5,
+  "summary_yen": 3953580,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T02:28:47+00:00",
+  "pages": [
+   {
+    "page": 7,
+    "category": "1.組織活動費（通訳介助費）",
+    "rows": [
+     {
+      "purpose": "通訳介助業務料",
+      "yen": 252000,
+      "date": "R7/1/16",
+      "payee_kind": "company",
+      "payee_name": "株式会社Dai-job high"
+     },
+     {
+      "purpose": "通訳介助業務料",
+      "yen": 280000,
+      "date": "R7/2/17",
+      "payee_kind": "company",
+      "payee_name": "株式会社Dai-job high"
+     },
+     {
+      "purpose": "通訳介助業務料",
+      "yen": 248500,
+      "date": "R7/3/19",
+      "payee_kind": "company",
+      "payee_name": "株式会社Dai-job high"
+     },
+     {
+      "purpose": "通訳介助業務料",
+      "yen": 248500,
+      "date": "R7/4/8",
+      "payee_kind": "company",
+      "payee_name": "株式会社Dai-job high"
+     },
+     {
+      "purpose": "通訳介助業務料",
+      "yen": 14000,
+      "date": "R7/5/1",
+      "payee_kind": "company",
+      "payee_name": "株式会社Dai-job high"
+     },
+     {
+      "purpose": "通訳介助業務料",
+      "yen": 245000,
+      "date": "R7/5/13",
+      "payee_kind": "company",
+      "payee_name": "株式会社Dai-job high"
+     },
+     {
+      "purpose": "通訳介助業務料",
+      "yen": 238000,
+      "date": "R7/6/18",
+      "payee_kind": "company",
+      "payee_name": "株式会社Dai-job high"
+     },
+     {
+      "purpose": "通訳介助業務料",
+      "yen": 252000,
+      "date": "R7/7/22",
+      "payee_kind": "company",
+      "payee_name": "株式会社Dai-job high"
+     },
+     {
+      "purpose": "通訳介助業務料",
+      "yen": 178500,
+      "date": "R7/8/15",
+      "payee_kind": "company",
+      "payee_name": "株式会社Dai-job high"
+     },
+     {
+      "purpose": "通訳介助業務料",
+      "yen": 297500,
+      "date": "R7/9/22",
+      "payee_kind": "company",
+      "payee_name": "株式会社Dai-job high"
+     },
+     {
+      "purpose": "通訳介助業務料",
+      "yen": 315000,
+      "date": "R7/10/10",
+      "payee_kind": "company",
+      "payee_name": "株式会社Dai-job high"
+     },
+     {
+      "purpose": "通訳介助業務料",
+      "yen": 304500,
+      "date": "R7/11/17",
+      "payee_kind": "company",
+      "payee_name": "株式会社Dai-job high"
+     },
+     {
+      "purpose": "通訳介助業務料",
+      "yen": 238000,
+      "date": "R7/12/11",
+      "payee_kind": "company",
+      "payee_name": "株式会社Dai-job high"
+     }
+    ],
+    "page_subtotal": 3111500,
+    "other_spending": 0,
+    "page_total": 3111500,
+    "notes": ""
+   },
+   {
+    "page": 8,
+    "category": "1.組織活動費（旅費交通費）",
+    "rows": [
+     {
+      "purpose": "乗車券代",
+      "yen": 25780,
+      "date": "R7/4/8",
+      "payee_kind": "company",
+      "payee_name": "株式会社JTB国会内店"
+     },
+     {
+      "purpose": "航空券代",
+      "yen": 36750,
+      "date": "R7/5/17",
+      "payee_kind": "company",
+      "payee_name": "西日本旅客鉄道株式会社"
+     },
+     {
+      "purpose": "乗車券代",
+      "yen": 58610,
+      "date": "R7/6/24",
+      "payee_kind": "company",
+      "payee_name": "株式会社JTB国会内店"
+     },
+     {
+      "purpose": "乗車券代",
+      "yen": 22420,
+      "date": "R7/6/24",
+      "payee_kind": "company",
+      "payee_name": "東日本旅客鉄道株式会社"
+     },
+     {
+      "purpose": "宿泊代",
+      "yen": 74400,
+      "date": "R7/6/28",
+      "payee_kind": "company",
+      "payee_name": "ホテルモンテエルマーナ東京"
+     },
+     {
+      "purpose": "乗車券代",
+      "yen": 141230,
+      "date": "R7/7/2",
+      "payee_kind": "company",
+      "payee_name": "株式会社JTB国会内店"
+     },
+     {
+      "purpose": "乗車券代",
+      "yen": 25160,
+      "date": "R7/7/2",
+      "payee_kind": "company",
+      "payee_name": "東日本旅客鉄道株式会社"
+     },
+     {
+      "purpose": "航空券代",
+      "yen": 26550,
+      "date": "R7/7/2",
+      "payee_kind": "company",
+      "payee_name": "株式会社スターフライヤー"
+     },
+     {
+      "purpose": "乗車券・航空券代",
+      "yen": 187860,
+      "date": "R7/7/4",
+      "payee_kind": "company",
+      "payee_name": "株式会社JTB国会内店"
+     },
+     {
+      "purpose": "乗車券代",
+      "yen": 19360,
+      "date": "R7/7/5",
+      "payee_kind": "company",
+      "payee_name": "東海旅客鉄道株式会社"
+     },
+     {
+      "purpose": "介護タクシー代",
+      "yen": 16000,
+      "date": "R7/7/6",
+      "payee_kind": "company",
+      "payee_name": "合同会社アシスト"
+     },
+     {
+      "purpose": "宿泊費",
+      "yen": 44100,
+      "date": "R7/7/8",
+      "payee_kind": "company",
+      "payee_name": "ダイワロイネットホテル小倉駅前"
+     },
+     {
+      "purpose": "宿泊費",
+      "yen": 147200,
+      "date": "R7/7/23",
+      "payee_kind": "company",
+      "payee_name": "ホテルグランヴィア広島"
+     }
+    ],
+    "page_subtotal": 825420,
+    "other_spending": 16660,
+    "page_total": 842080,
+    "notes": ""
+   }
+  ]
+ },
+ {
+  "person": "福島みずほ",
+  "group": "瑞穂と一緒に国会へ行こう会",
+  "category": "donations",
+  "summary_page": 17,
+  "summary_yen": 1605000,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T05:34:08+00:00",
+  "pages": [
+   {
+    "page": 26,
+    "category": "8. 寄附・交付金　寄付",
+    "rows": [
+     {
+      "purpose": "寄付",
+      "yen": 1000000,
+      "date": "R7/7/10",
+      "payee_kind": "organization",
+      "payee_name": "社会民主党神奈川県連合"
+     },
+     {
+      "purpose": "寄付",
+      "yen": 200000,
+      "date": "R7/10/7",
+      "payee_kind": "organization",
+      "payee_name": "社会民主党神奈川県連合"
+     },
+     {
+      "purpose": "寄付",
+      "yen": 405000,
+      "date": "R7/11/28",
+      "payee_kind": "organization",
+      "payee_name": "社会民主党神奈川県連合"
+     }
+    ],
+    "page_subtotal": 1605000,
+    "other_spending": 0,
+    "page_total": 1605000,
+    "notes": "行番号4～15は空欄。"
+   }
+  ]
+ },
+ {
+  "person": "福島みずほ",
+  "group": "瑞穂と一緒に国会へ行こう会",
+  "category": "other_events",
+  "summary_page": 17,
+  "summary_yen": 1989385,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T02:31:31+00:00",
+  "pages": [
+   {
+    "page": 23,
+    "category": "6．その他の事業費　カレンダー制作費",
+    "rows": [
+     {
+      "purpose": "カレンダー制作",
+      "yen": 100000,
+      "date": "R7/10/27",
+      "payee_kind": "company",
+      "payee_name": "クリエイティブスタジオマーチ"
+     }
+    ],
+    "page_subtotal": 100000,
+    "other_spending": 0,
+    "page_total": 100000,
+    "notes": "支出先は法人格の表記がないため、事業者名としてcompanyに分類。"
+   },
+   {
+    "page": 24,
+    "category": "6．その他の事業費　書籍購入費",
+    "rows": [
+     {
+      "purpose": "書籍購入費",
+      "yen": 448250,
+      "date": "R7/1/22",
+      "payee_kind": "company",
+      "payee_name": "株式会社現代書館"
+     }
+    ],
+    "page_subtotal": 448250,
+    "other_spending": 0,
+    "page_total": 448250,
+    "notes": ""
+   },
+   {
+    "page": 25,
+    "category": "6. その他の事業費　秋の夜長のつどい事業費",
+    "rows": [
+     {
+      "purpose": "チラシ印刷代",
+      "yen": 50600,
+      "date": "R7/10/3",
+      "payee_kind": "company",
+      "payee_name": "有限会社だいもん印刷"
+     },
+     {
+      "purpose": "秋の夜長のつどい会場費",
+      "yen": 1371050,
+      "date": "R7/11/27",
+      "payee_kind": "organization",
+      "payee_name": "一般社団法人東京消防協会"
+     }
+    ],
+    "page_subtotal": 1421650,
+    "other_spending": 19485,
+    "page_total": 1441135,
+    "notes": "行番号3～15は空欄。"
+   }
+  ]
+ },
+ {
+  "person": "安野貴博",
+  "group": "デジタル民主主義を考える会",
+  "category": "donations",
+  "summary_page": 10,
+  "summary_yen": 21000000,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T02:31:33+00:00",
+  "pages": [
+   {
+    "page": 29,
+    "category": "8．寄附・交付金",
+    "rows": [
+     {
+      "purpose": "チームみらいへの寄附",
+      "yen": 9000000,
+      "date": "R7/6/16",
+      "payee_kind": "organization",
+      "payee_name": "チームみらい"
+     },
+     {
+      "purpose": "チームみらいへの寄附",
+      "yen": 12000000,
+      "date": "R7/6/20",
+      "payee_kind": "organization",
+      "payee_name": "チームみらい"
+     }
+    ],
+    "page_subtotal": 21000000,
+    "other_spending": null,
+    "page_total": 21000000,
+    "notes": "項目別区分の下段は「チームみらいへの寄附」。行番号3〜15は空欄。"
+   }
+  ]
+ },
+ {
+  "person": "小川淳也",
+  "group": "小川淳也後援会",
+  "category": "donations",
+  "summary_page": 15,
+  "summary_yen": 2000000,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T02:31:45+00:00",
+  "pages": [
+   {
+    "page": 28,
+    "category": "寄附・交付金（寄附金）",
+    "rows": [
+     {
+      "purpose": "寄附金",
+      "yen": 2000000,
+      "date": "R7.3.25",
+      "payee_kind": "organization",
+      "payee_name": "立憲民主党香川県第１区総支部"
+     }
+    ],
+    "page_subtotal": 2000000,
+    "other_spending": 0,
+    "page_total": 2000000,
+    "notes": ""
+   }
+  ]
+ },
+ {
+  "person": "小川淳也",
+  "group": "立憲民主党香川県第1区総支部",
+  "category": "donations",
+  "summary_page": 6,
+  "summary_yen": 2107500,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T02:32:44+00:00",
+  "pages": [
+   {
+    "page": 25,
+    "category": "寄附・交付金（寄附金）",
+    "rows": [
+     {
+      "purpose": "寄附金",
+      "yen": 1900000,
+      "date": "R7.10.24",
+      "payee_kind": "organization",
+      "payee_name": "立憲民主党香川県総支部連合会"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 58000,
+      "date": "R7.7.22",
+      "payee_kind": "organization",
+      "payee_name": "とみの和憲後援会"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 38500,
+      "date": "R7.7.22",
+      "payee_kind": "organization",
+      "payee_name": "多田ゆうこ後援会"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 18000,
+      "date": "R7.7.22",
+      "payee_kind": "organization",
+      "payee_name": "中西俊介後援会"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 75000,
+      "date": "R7.7.22",
+      "payee_kind": "organization",
+      "payee_name": "すずきみか後援会"
+     },
+     {
+      "purpose": "寄附金",
+      "yen": 18000,
+      "date": "R7.7.22",
+      "payee_kind": "organization",
+      "payee_name": "山西ともこ後援会"
+     }
+    ],
+    "page_subtotal": 2107500,
+    "other_spending": 0,
+    "page_total": 2107500,
+    "notes": ""
+   }
+  ]
+ },
+ {
+  "person": "渡辺創",
+  "group": "創歩会",
+  "category": "office",
+  "summary_page": 6,
+  "summary_yen": 796730,
+  "model": "gpt-6.3-astra",
+  "read_at": "2026-12-23T02:44:09+00:00",
+  "pages": [
+   {
+    "page": 9,
+    "category": "4.事務所費",
+    "rows": [
+     {
+      "purpose": "事務所家賃2月分",
+      "yen": 63400,
+      "date": "R7/1/24",
+      "payee_kind": "company",
+      "payee_name": "サンテル㈱"
+     },
+     {
+      "purpose": "事務所家賃3月分",
+      "yen": 63400,
+      "date": "R7/2/25",
+      "payee_kind": "company",
+      "payee_name": "サンテル㈱"
+     },
+     {
+      "purpose": "事務所家賃4月分",
+      "yen": 63400,
+      "date": "R7/3/24",
+      "payee_kind": "company",
+      "payee_name": "サンテル㈱"
+     },
+     {
+      "purpose": "事務所家賃5月分",
+      "yen": 63400,
+      "date": "R7/4/25",
+      "payee_kind": "company",
+      "payee_name": "サンテル㈱"
+     },
+     {
+      "purpose": "事務所家賃6月分",
+      "yen": 63400,
+      "date": "R7/5/23",
+      "payee_kind": "company",
+      "payee_name": "サンテル㈱"
+     },
+     {
+      "purpose": "監査料",
+      "yen": 11000,
+      "date": "R7/5/29",
+      "payee_kind": "individual",
+      "payee_name": ""
+     },
+     {
+      "purpose": "事務所家賃7月分",
+      "yen": 63400,
+      "date": "R7/6/23",
+      "payee_kind": "company",
+      "payee_name": "サンテル㈱"
+     },
+     {
+      "purpose": "事務所家賃8月分",
+      "yen": 63400,
+      "date": "R7/7/24",
+      "payee_kind": "company",
+      "payee_name": "サンテル㈱"
+     },
+     {
+      "purpose": "事務所家賃9月分",
+      "yen": 63400,
+      "date": "R7/8/22",
+      "payee_kind": "company",
+      "payee_name": "サンテル㈱"
+     },
+     {
+      "purpose": "事務所家賃10月分",
+      "yen": 63400,
+      "date": "R7/9/24",
+      "payee_kind": "company",
+      "payee_name": "サンテル㈱"
+     },
+     {
+      "purpose": "事務所火災保険料",
+      "yen": 18000,
+      "date": "R7/10/27",
+      "payee_kind": "company",
+      "payee_name": "全管協少額短期保険㈱"
+     },
+     {
+      "purpose": "事務所家賃11月分",
+      "yen": 63400,
+      "date": "R7/10/27",
+      "payee_kind": "company",
+      "payee_name": "サンテル㈱"
+     },
+     {
+      "purpose": "事務所家賃",
+      "yen": 63400,
+      "date": "R7/11/26",
+      "payee_kind": "company",
+      "payee_name": "サンテル㈱"
+     },
+     {
+      "purpose": "家賃",
+      "yen": 63400,
+      "date": "R7/12/24",
+      "payee_kind": "company",
+      "payee_name": "サンテル㈱"
+     }
+    ],
+    "page_subtotal": 789800,
+    "other_spending": 6930,
+    "page_total": 796730,
+    "notes": ""
+   }
+  ]
+ }
+]
