@@ -8,6 +8,7 @@
   python3 build_pages.py kyujin   # site/kyujin.html（求人「国会議員」。データは埋めない）
   python3 build_pages.py iryo     # site/iryo.html（医療費シミュレーター。zaisei/ の CSV を読む）
   python3 build_pages.py houan    # site/houan.html（法案の矛盾を Lean で数える。houan/ と lean/ を読む）
+  python3 build_pages.py saifu    # site/saifu.html（党首の財布。saifu/ の読み取り結果を読む）
   python3 build_pages.py sitemap  # site/sitemap.xml（site_nav.PAGES から）
 """
 import csv, datetime, json, re, sys
@@ -20,6 +21,8 @@ from tedori_payload import tedori_payload
 from iryo_payload import iryo_payload
 from houan_payload import LEAN_CROSSLAW_FILE, LEAN_FILE, houan_payload
 from zaisei_payload import pay_payload, spending_payload
+from saifu_html import page_body
+from saifu_payload import saifu_payload
 
 
 def compact_day(d):
@@ -27,9 +30,12 @@ def compact_day(d):
             "e": [[e["time"] or "", e["label"], e["category"]] for e in d["events"]]}
 
 
-def render(template_name, payload, out_name):
+def render(template_name, payload, out_name, filled=None):
+    """filled は、データを JSON で埋めずに書き出し済みの HTML を差し込む位置と中身。"""
     text = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = (TEMPLATE_DIR / template_name).read_text(encoding="utf-8")
+    for marker, html in (filled or {}).items():
+        page = page.replace(marker, html)
     page = page.replace("__STACKED_COLUMNS__\n", (TEMPLATE_DIR / "stacked_columns.js").read_text(encoding="utf-8"))
     page = page.replace("__IRYO_MODEL__\n", (TEMPLATE_DIR / "iryo_model.js").read_text(encoding="utf-8"))
     page = page.replace("__DATA__", text)
@@ -145,6 +151,26 @@ def build_houan():
     render("vue_houan_template.html", payload, "houan.html")
 
 
+def saifu_file(name):
+    path = ROOT / "saifu" / name
+    try:
+        if path.suffix == ".json":
+            return json.loads(path.read_text(encoding="utf-8"))
+        with open(path, encoding="utf-8") as f:
+            return list(csv.DictReader(f))
+    except (OSError, ValueError) as e:
+        sys.exit(f"{path} を読めない（先に saifu_llm.py と saifu_ocr.py を回す）: {e}")
+
+
+def build_saifu():
+    year = 2025
+    names = (f"groups_{year}.csv", f"pages_{year}.csv", f"llm_{year}.json", f"ocr_{year}.csv", f"checks_{year}.csv")
+    details = saifu_file(f"details_{year}.json") if (ROOT / "saifu" / f"details_{year}.json").exists() else []
+    payload = saifu_payload(*(saifu_file(n) for n in names), details, saifu_file(f"subsidy_{year}.csv"))
+    filled = {"__SAIFU_BODY__": page_body(payload), "__GENERATED__": datetime.date.today().isoformat()}
+    render("saifu_template.html", {}, "saifu.html", filled)
+
+
 def build_sitemap():
     SITE_DIR.mkdir(exist_ok=True)
     (SITE_DIR / "sitemap.xml").write_text(sitemap_xml(), encoding="utf-8")
@@ -152,4 +178,4 @@ def build_sitemap():
 
 if __name__ == "__main__":
     {"index": build_index, "multi": build_multi, "all": build_all, "zaisei": build_zaisei, "tedori": build_tedori,
-     "kyujin": build_kyujin, "iryo": build_iryo, "houan": build_houan, "sitemap": build_sitemap}[sys.argv[1]]()
+     "kyujin": build_kyujin, "iryo": build_iryo, "houan": build_houan, "saifu": build_saifu, "sitemap": build_sitemap}[sys.argv[1]]()

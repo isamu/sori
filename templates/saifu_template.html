@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>党首の財布</title>
+<meta name="description" content="各党の党首が持つ政治団体は、2025 年の 1 年間に何にお金を使ったか。画像の PDF でしか出ていない政治資金収支報告書を読み取り、使い道の割合と総額を党首ごとに並べました。読み取りのあいまいな点と、確かめ方も載せています。">
+<link rel="canonical" href="https://isamu.github.io/sori/saifu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="総理の１年">
+<meta property="og:title" content="党首の財布">
+<meta property="og:description" content="党首の政治団体は 2025 年に何にお金を使ったか。使い道の割合と総額を党首ごとに。">
+<meta property="og:url" content="https://isamu.github.io/sori/saifu.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="党首の財布">
+<meta name="twitter:description" content="党首の政治団体は 2025 年に何にお金を使ったか。使い道の割合と総額を党首ごとに。">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+/* Tailwind theme only: paper and ink tokens, the fixed color of each spending use (light / dark), and the typefaces. No Vue: the body is written out by scripts/saifu_html.py so pages that forbid eval still render. */
+@theme {
+  --color-paper: #ffffff; --color-paperd: #0d1117; --color-panel: #f6f8fa; --color-paneld: #161b22;
+  --color-ink: #1f2328; --color-inkd: #e6edf3; --color-muted: #59636e; --color-mutedd: #8b949e; --color-rule: #d1d9e0; --color-ruled: #30363d;
+  --color-link: #0969da; --color-linkd: #4493f8; --color-warn: #9a6700; --color-warnd: #d29922;
+  --color-s1: #257de0; --color-s2: #f47230; --color-s3: #00b894; --color-s4: #f2a600; --color-s5: #ee7fac; --color-s6: #008a17; --color-s7: #6a4ce2; --color-s8: #8c959f;
+  --color-s1d: #338ced; --color-s2d: #e76624; --color-s3d: #00a888; --color-s4d: #d28e05; --color-s5d: #e24d8b; --color-s6d: #0aac23; --color-s7d: #9887ef; --color-s8d: #6e7681;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+</style>
+</head>
+<body class="m-0 bg-paper font-sans text-[15px] leading-relaxed text-ink dark:bg-paperd dark:text-inkd">
+<div class="mx-auto max-w-[900px] px-4 pt-6 pb-12">
+  <header class="border-b border-rule pb-4 dark:border-ruled">
+    <h1 class="text-2xl font-semibold leading-tight">党首の財布</h1>
+    <p class="mt-1 text-[13px] text-muted dark:text-mutedd">2025 年（令和 7 年）の 1 年間に、各党の党首の政治団体が何にお金を使ったか。政治資金収支報告書から読み取りました。</p>
+    <div class="text-[13px] text-muted dark:text-mutedd">
+__SITE_NAV__
+    </div>
+  </header>
+__SAIFU_BODY__
+  <footer class="mt-10 border-t border-rule pt-4 text-[12px] text-muted dark:border-ruled dark:text-mutedd">
+    <p>出典：総務省・各都道府県選挙管理委員会が公表した政治資金収支報告書（令和 7 年分、令和 8 年公表）。個人の寄附者の名前などは載せていません。</p>
+    <p class="mt-1">数字は AI と文字認識で読み取ったもので、読み違いがありえます。正しい値は元の報告書で確かめてください。生成日 __GENERATED__。</p>
+    <p class="mt-1">コードとページは MIT ライセンス（<a class="text-link underline-offset-2 hover:underline dark:text-linkd" href="https://github.com/isamu/sori">GitHub</a>）。</p>
+  </footer>
+</div>
+</body>
+</html>

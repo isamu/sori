@@ -25,6 +25,8 @@
 | `site/houan.html` | 「法案の矛盾を Lean で数える」。第222回国会 閣法第1号の第3章（就業者負担軽減支援金）を Lean 4 で形式化し、矛盾・あいまい・読み替えによる差・衝突（解消済み）・整合・委任に分けて数える。5 節は他の法律との関係（名指しの参照・附則の書き換え・同じ事柄を決める法律）。`build_pages.py houan` で生成。計画は `plans/done/feat-houan-lean.md`・`plans/done/feat-houan-cross-law.md` |
 | `lean/` | Lean 4 のプロジェクト（core だけ、toolchain は `lean-toolchain`）。`Houan/Basic.lean` が条文の読み、`Houan/Findings.lean` が定理、`Houan/CrossLaw.lean` が附則の書き換えと施行日のかみ合い。定理名は `houan/findings.json` と `houan/amendments.json` の `theorems` と 1 対 1（テストで確かめる） |
 | `houan/` | `findings.json`（見つかったことを手で書いたもの）と `counts.json`（`houan_count.py` が条文から数えた委任・評価語・優先の言い回し）。法案本文は `raw/houan/`（手元だけ、`houan_fetch.py` で取り直せる）。他の法律との関係は `refs.json`（名指しの参照）、`amendments.json`／`amendments_result.json`（附則の書き換えの前提と、e-Gov の版ごとの結果）、`crosslaw.json`／`crosslaw_result.json`（同じ事柄を決める法律の組と引用の確かめ）。e-Gov の条文は `raw/egov/`（手元だけ） |
+| `site/saifu.html` | 「党首の財布」。各党の党首の政治団体の 2025 年の支出を、党首どうしの横棒と、党首ごとの「いちばん多い使い道」→ 円グラフと総額 → 主な支払先の順に見せ、人件費・事務所費のように中身の見えない支出の割合と団体のあいだを回るお金を説明し、党の本部の収入と政党交付金を並べてお金の少ない党が動きにくい仕組みを書く。冒頭に分析しづらい理由と、国民が確かめられないのは問題だという問題意識、末尾にあいまいな点と確かめ方。Vue を使わない静的な HTML（`scripts/saifu_html.py` と `templates/saifu_template.html`）。`build_pages.py saifu` で生成。計画は `plans/feat-tousyu-saifu.md` |
+| `saifu/` | 党首の財布の材料。`groups_2025.csv`（党首と団体と PDF の URL、手で作る）、`pages_2025.csv`（総括表のページ）、`llm_2025.json`（言語モデルの読み。モデル名と日時つき）、`ocr_2025.csv`（tesseract の 1 マス 1 桁の読み）、`checks_2025.csv`（画像を見て決めた値と理由）、`details_2025.json`（いちばん多い使い道と、寄附・交付金の明細。支払先は会社と団体だけ名前を残す）、`subsidy_2025.csv`（政党交付金、出典つき）。党の本部の報告書も `groups_2025.csv` に「政党本部」として入れるが、党首の合計には入れない。PDF と tesseract の学習データは `raw/saifu/`・`raw/ocr/`（手元だけ） |
 | `site/og-kyujin.png` | `kyujin.html` の OGP 画像（1200×630）。`templates/og_kyujin.html` をヘッドレスの Chrome で撮る（下のパイプライン） |
 | `site/sitemap.xml` | 公開ページの一覧。`build_pages.py sitemap` で `scripts/site_nav.py` の `PAGES` から生成 |
 | `scripts/` | 取り込み → 解析 → 生成。`by_year.py` は暦年への振り分け・在任区間・出来事の窓の純粋関数。`events.py` は草の色を変える出来事の一覧（選挙・震度 7 の地震・豪雨、出典 URL つき）。`site_nav.py` は公開ページの一覧（`PAGES`）と、各ページのフッター（とトップの見出し）に `__SITE_NAV__` として差し込むページ間リンク・サイトマップ。ページを足したら `PAGES` に足して全ページを作り直す |
@@ -48,6 +50,7 @@ python3 build_pages.py tedori         # site/tedori.html（記事「手取りは
 python3 build_pages.py kyujin         # site/kyujin.html（求人「国会議員」）
 python3 build_pages.py iryo           # site/iryo.html（医療費シミュレーター。zaisei/*.csv を読む）
 python3 build_pages.py houan          # site/houan.html（法案の矛盾を Lean で数える。houan/ と lean/ を読む）
+python3 build_pages.py saifu          # site/saifu.html（党首の財布。saifu/ を読む）
 python3 build_pages.py sitemap        # site/sitemap.xml
 python3 -m unittest discover -s test -p 'test_*.py'   # by_year.py・events.py・site_nav.py・iryo_payload.py・iryo_model.js（node があれば）と、生成したページのリンクの検証
 python3 houan_fetch.py                # 法案本文を raw/houan/ へ
@@ -59,6 +62,11 @@ python3 houan_crosslaw.py             # houan/crosslaw.json の両側の引用�
 (cd ../lean && lake build)            # Lean の証明を検査（elan で入れた lake。テストからも走る）
 python3 build_og.py                   # site/og-grass.png（代替 OGP 画像。og.png は手製なので触らない）
 python3 parse_days.py <raw/html/.../x.html.gz>   # 1 ページ分の解析結果を眺める（デバッグ用）
+python3 saifu_fetch.py                # 収支報告書の PDF を raw/saifu/2025/ へ、tesseract の学習データ（版固定）を raw/ocr/tessdata/ へ
+python3 saifu_llm.py pages            # 総括表のページを言語モデル（Codex CLI）に探させる → saifu/pages_2025.csv
+python3 saifu_llm.py read             # 総括表を言語モデルに読ませる → saifu/llm_2025.json（読んだページは飛ばす。団体名を渡すと読み直す）
+python3 saifu_ocr.py                  # 1 マス 1 桁の様式を tesseract で読む → saifu/ocr_2025.csv
+python3 saifu_details.py              # 党首ごとのいちばん多い使い道と寄附・交付金の明細を言語モデルに探させて読む → saifu/details_2025.json（団体名を渡すと読み直す）
 python3 zaisei_fetch.py               # 財政データの元資料を raw/zaisei/ へ（xls は soffice で xlsx に変換）
 python3 zaisei_extract.py             # raw/zaisei/ → zaisei/*.csv（pdftotext も使う）
 # kyujin.html の OGP 画像（リポジトリ直下で http.server を立ててから）
